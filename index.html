@@ -30,7 +30,7 @@
   window._hijriMonthNameRegex = function(){ return new RegExp('(' + window._hijriMonthNames + ')'); };
   /* v11: دوال صغيرة قانونية - toLat و getActiveBox فقط، من دون لمس saveCities ولا أيقونات القران/الخيرة */
   window._toLat = function(s){ return window.toWesternDigits ? window.toWesternDigits(s==null?'':s) : (s||''); };
-  window._getActiveBox = function(){ try{ var v=localStorage.getItem('liveBoxActive'); if(v===null || v===undefined || v===''){ return 'najaf'; } return v; }catch(e){ return 'najaf'; } };
+  window._getActiveBox = function(){ try{ var v=localStorage.getItem('liveBoxActive'); if(v===null || v===undefined || v==='' || v==='najaf'){ return 'city'; } return v; }catch(e){ return 'city'; } };
   /* الخطوة 15: استرجاع المدينة من Preferences قبل أي افتراضي - جراحة نظيفة، بلا تايمر وبلا مراقبة. الحفظ كان يروح لـ Preferences، بس القراءة كانت من localStorage بس، فبعد إعادة التشغيل كان يرجع للنجف. هلأ الاسترجاع بيصير مرة وحدة، قبل ما أي كود يكتب افتراضي. */
   window._cityRestorePromise = null;
   window._restoreCityFromPrefs = function(){
@@ -52,7 +52,7 @@
         }
         try{
           if(!localStorage.getItem('liveBoxActive') && !localStorage.getItem('_selectedSayeghCode') && !localStorage.getItem('_first_run_done')){
-            localStorage.setItem('liveBoxActive','najaf');
+            localStorage.setItem('liveBoxActive','city');
             localStorage.setItem('_selectedSayeghCode','107');
             localStorage.setItem('_prayer_default_city_v3','107');
             localStorage.setItem('_first_run_done','1');
@@ -1572,40 +1572,11 @@ select:disabled{opacity:0.78;pointer-events:none}
 <div class="sayegh-row"><div class="city-search-wrap" style="width:100%;position:relative"><input id="sayegh-city-search" class="city-search-input" placeholder="🔍 ابحث... (بيروت، النجف...)" style="width:100%;padding:10px 12px;border-radius:10px;background:#0f2318;border:1px solid rgba(212,175,55,0.2);color:#fff;font-size:13px" autocomplete="off" /><div id="sayegh-city-suggest" class="city-suggest" style="position:absolute;top:100%;left:0;right:0;z-index:1000;max-height:200px;overflow-y:auto;background:#0f2318;border:1px solid rgba(212,175,55,0.2);border-radius:10px;margin-top:4px;display:none"></div></div></div><select id="sayegh-city-select" style="display:none"></select><div id="sayegh-city-results" class="city-results" style="display:none"></div>
 <div id="sayegh-url-preview" style="margin-top:6px;font-size:10px;direction:ltr;color:#6b7280"></div>
 <div class="sayegh-row" style="justify-content:space-between"><div style="display:flex;gap:8px"><button class="sayegh-btn" id="btn-open-city">🔗 المصدر</button><button class="sayegh-btn primary" id="btn-fetch-city">⚡ جلب حي</button></div><button class="sayegh-btn" id="btn-toggle-edit">🛠️ تحرير مدينة</button></div>
-<div class="sayegh-row" style="margin-top:8px"><button class="sayegh-btn primary" id="btn-estehlal-city" style="width:100%;background:linear-gradient(135deg,#d4af37 0%,#8a6d1b 100%);color:#0a1f14;font-weight:900;border-color:#d4af37">🌙 إستهلال - مدينتك</button></div>
+<div class="sayegh-row" style="margin-top:8px"><button class="sayegh-btn primary" id="btn-estehlal-city" style="width:100%;background:linear-gradient(135deg,#d4af37 0%,#8a6d1b 100%);color:#0a1f14;font-weight:900;border-color:#d4af37">🌙 استهلال تقويم الصايغ</button><button class="sayegh-btn primary" id="btn-estehlal-najaf" style="width:100%;background:linear-gradient(135deg,#d4af37 0%,#8a6d1b 100%);color:#0a1f14;font-weight:900;border-color:#d4af37">🌙 استهلال مكتب السيد السيستاني دام ظله</button></div>
 <div id="sayegh-result-inside" style="display:none;background:rgba(0,0,0,0.35);border:1px solid rgba(212,175,55,0.15);border-radius:12px;padding:10px;margin-top:10px"><div style="font-weight:900;color:#e8d9a3;margin-bottom:6px">📊 نتيجة الموقع</div><div id="res-hijri">هجري الموقع: --</div><div id="res-miladi">ميلادي الموقع: --</div><div id="res-device">ميلادي جهازك: --</div><div id="res-compare" style="margin-top:6px;font-weight:800"></div><div id="res-final" style="margin-top:8px;padding:6px;background:rgba(16,185,129,0.15);border-radius:8px;color:#a7f3d0;font-weight:900"></div></div>
 <div id="edit-panel" style="display:none;background:rgba(0,0,0,0.25);border:1px dashed rgba(212,175,55,0.25);border-radius:12px;padding:12px;flex-direction:column;gap:8px;margin-top:10px"><input id="inp-city-name" placeholder="مثلاً بيروت" /><input id="inp-city-code" placeholder="مثلاً 236" /><div class="sayegh-row"><button class="sayegh-btn" id="btn-add-city">➕ إضافة</button><button class="sayegh-btn" id="btn-edit-city">✏️ تعبئة</button><button class="sayegh-btn" id="btn-delete-city">🗑️ حذف</button></div></div>
 <div class="sayegh-status" id="sayegh-beirut-status">فعل البوكس أولاً</div>
 </div>
-</div>
-</div>
-</div>
-
-<!-- بوكس 2: نطاق النجف الأشرف - محدث -->
-<div class="live-box-wrapper" data-box="najaf">
-<button class="live-box-activate-btn" data-target="najaf">تفعيل</button>
-<div class="live-box inactive" id="box-najaf">
-<div class="live-box-title">🕌 نطاق النجف الأشرف</div>
-<div class="live-box-inner">
-<div class="sayegh-controls">
-<div style="background:#0f2418;border:1px solid rgba(212,175,55,0.25);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px"><span style="color:#e8d9a3;font-size:13px">🔭 مركز البحوث والدراسات الفلكية<br><span style="font-size:10px;color:#9ca3af">arabic.nojumi.org</span></span><input type="radio" name="najaf-source" value="nojumi" id="najaf-src-nojumi" checked style="display:none"></div> <div id="najaf-url-preview" style="font-size:11px;color:#9ca3af;word-break:break-all;background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:8px;font-family:monospace">https://arabic.nojumi.org/</div>
-<div class="sayegh-row" style="justify-content:space-between">
-<div style="display:flex;gap:8px">
-<button class="sayegh-btn" id="btn-open-najaf">🔗 المصدر</button>
-<button class="sayegh-btn primary" id="btn-fetch-najaf">⚡ جلب حي</button>
-</div>
-
-</div>
-<div class="sayegh-row" style="margin-top:8px"><button class="sayegh-btn primary" id="btn-estehlal-najaf" style="width:100%;background:linear-gradient(135deg,#d4af37 0%,#8a6d1b 100%);color:#0a1f14;font-weight:900;border-color:#d4af37">🌙 إستهلال - النجف الأشرف</button></div>
-<div id="najaf-result-inside" style="background:rgba(0,0,0,0.35);border:1px solid rgba(212,175,55,0.15);border-radius:12px;padding:10px;display:none">
-<div style="font-weight:900;color:#e8d9a3;margin-bottom:6px">📊 نتيجة النجف</div>
-<div id="najaf-res-hijri" style="color:#a7f3d0">هجري الموقع: --</div>
-<div id="najaf-res-miladi" style="color:#d1d5db">ميلادي الموقع: --</div>
-<div id="najaf-res-device" style="color:#9ca3af">ميلادي جهازك: --</div>
-<div id="najaf-res-compare" style="margin:6px 0;color:#fbbf24">فرق: --</div>
-<div id="najaf-res-final" style="color:#4ade80;font-weight:700"></div>
-</div>
-<div id="najaf-status" class="sayegh-status">الحالة: مفعل جاهز - اضغط على زر الجلب ⚡</div>
 </div>
 </div>
 </div>
@@ -1653,7 +1624,7 @@ function getActiveBox(){
   }
 function setActiveBox(v){
    try{
-    if(v===null || v===undefined || v===''){ v='najaf'; }
+    if(v===null || v===undefined || v==='' || v==='najaf'){ v='city'; }
     var codeToSave = (v==='najaf') ? '107' : (function(){ try{ var _c = (window.getCurrentSayeghCode ? String(window.getCurrentSayeghCode()).trim() : ''); if(_c) return _c; var _s = localStorage.getItem('_selectedSayeghCode'); if(_s) return String(_s).trim(); var _sel=document.getElementById('sayegh-city-select'); if(_sel && _sel.value) return String(_sel.value).trim(); }catch(e){} return '107'; })();
     if(!codeToSave) codeToSave='107';
     localStorage.setItem('liveBoxActive', v);
@@ -1790,26 +1761,7 @@ function applyMuteStateForAll(){
   var ep=document.getElementById('edit-panel');
   if(ep) ep.style.display='none';
  }
- var najafOpenBtn = document.getElementById('btn-open-najaf');
- if(najafOpenBtn){
-  if(!isNajafActive || isConnecting){ najafOpenBtn.disabled=true; najafOpenBtn.style.opacity='0.78'; najafOpenBtn.style.pointerEvents='none'; najafOpenBtn.style.filter='grayscale(0.15)'; }
-  else { najafOpenBtn.disabled=false; najafOpenBtn.style.opacity='1'; najafOpenBtn.style.pointerEvents='auto'; najafOpenBtn.style.filter='none'; }
- }
- var najafFetchBtn = document.getElementById('btn-fetch-najaf');
- if(najafFetchBtn){
-  if(!isNajafActive){ najafFetchBtn.disabled=true; najafFetchBtn.style.opacity='0.78'; najafFetchBtn.style.pointerEvents='none'; najafFetchBtn.style.filter='grayscale(0.15)'; }
-  else { najafFetchBtn.disabled=false; najafFetchBtn.style.opacity='1'; najafFetchBtn.style.pointerEvents='auto'; najafFetchBtn.style.filter='none'; }
- }
- var najafRadios = document.querySelectorAll('input[name="najaf-source"]');
- najafRadios.forEach(function(r){
-  r.disabled = !isNajafActive || isConnecting;
-  var label=r.closest('label');
-  if(label){
-   label.style.opacity = (!isNajafActive || isConnecting) ? '0.78' : '1';
-   label.style.filter = (!isNajafActive || isConnecting) ? 'grayscale(0.15)' : 'none';
-   label.style.pointerEvents = (!isNajafActive || isConnecting) ? 'none' : 'auto';
-  }
- });
+
 }
 
 function toggleBox(name, e){
@@ -1820,7 +1772,7 @@ function toggleBox(name, e){
   // 1- أوقف الاتصال وامح النتيجة أولاً
   stopAndClearBox(name);
   // 2- منع إلغاء الاثنين - حول للبوكس الآخر بدل null
-  var other = (name==='city') ? 'najaf' : 'city';
+  var other = 'city';
   setActiveBox(other);
  } else {
   // عند التفعيل، أوقف البوكس الآخر وامح نتيجته
@@ -3064,49 +3016,9 @@ window.subtractOneHijriDay = function(hijriStr, source){
   return {str:newStr, day:newDay};
  }catch(e){ return {str:hijriStr}; }
 };
-window.NAJAF_URLS = { nojumi: 'https://arabic.nojumi.org/' };
-window.getSelectedNajafSource = function(){ return 'nojumi'; };
-window.getSelectedNajafUrl = function(){ return window.NAJAF_URLS.nojumi; };
-window.updateNajafPreview = function(){ var url=window.getSelectedNajafUrl(); var pre=document.getElementById('najaf-url-preview'); if(pre) pre.textContent=url; };
-document.addEventListener('change', function(e){ if(e.target && e.target.name==='najaf-source'){ window.updateNajafPreview(); } });
-window.openNajafSource = function(){ var url=window.getSelectedNajafUrl(); window.open(url,'_blank'); };
-function setNajafFetchBtnState(state){
- var btn=document.getElementById('btn-fetch-najaf'); if(!btn) return;
- if(state==='idle'){ btn.textContent='⚡ جلب حي'; btn.className='sayegh-btn primary'; btn.style.background='linear-gradient(135deg,#14532d,#166534)'; btn.style.borderColor='rgba(212,175,55,0.35)'; btn.style.color='#e8d9a3'; btn.disabled=false; btn.style.opacity='1'; }
- else if(state==='connecting'){ btn.textContent='⏹️ توقف'; btn.className='sayegh-btn'; btn.style.background='linear-gradient(135deg,#7f1d1d,#991b1b)'; btn.style.borderColor='#ef4444'; btn.style.color='#fecaca'; btn.disabled=false; btn.style.opacity='1'; }
- else if(state==='connected'){ btn.textContent='✂️ قطع'; btn.className='sayegh-btn'; btn.style.background='linear-gradient(135deg,#14532d,#166534)'; btn.style.borderColor='#22c55e'; btn.style.color='#bbf7d0'; btn.disabled=false; btn.style.opacity='1'; }
-}
-window.setNajafFetchBtnState=setNajafFetchBtnState;
-function applyNajafLinkMute(isConnecting){ return; }
-function parseNajafSpecific_Nojumi(html){
- try{
-  function clean(t){return t.replace(/\s+/g,' ').trim();}
-  var toLat=window.toLatComprehensive;
-  var raw=html;
-  var shamsi=null,qamari=null,miladi=null;
-  var reShamsi=/id=["']ctl00_lblShamsiDate["'][^>]*>([^<]+)</i;
-  var reQamari=/id=["']ctl00_lblQamariDate["'][^>]*>([^<]+)</i;
-  var reMiladi=/id=["']ctl00_lblMiladiDate["'][^>]*>([^<]+)</i;
-  var mS=raw.match(reShamsi);var mQ=raw.match(reQamari);var mM=raw.match(reMiladi);
-  if(mS)shamsi=clean(toLat(mS[1]));if(mQ)qamari=clean(toLat(mQ[1]));if(mM)miladi=clean(toLat(mM[1]));
-  if(!qamari || !miladi){
-   var txt2=toLat(raw);
-   var plain=txt2.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-   var hijriMonths=window._hijriMonths;
-   var hijriPatterns=[new RegExp('(\\d{1,2})\\s+'+hijriMonths+'\\s+(14\\d{2})','gi'),new RegExp(hijriMonths+'\\s+(\\d{1,2})[,،]?\\s+(14\\d{2})','gi')];
-   for(var pi=0; pi<hijriPatterns.length; pi++){var mm=plain.match(hijriPatterns[pi]); if(mm && mm[0]){ if(!qamari) qamari=clean(mm[0]); break; } }
-   var miladiMonthsAr='(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|كانون الثاني|كانون الأول|كانون الاول|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين الأول|تشرين الاول|تشرين الثاني|جانفي|فيفري|أفريل|ماي|جوان|جويلية|أوت|January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
-   var miladiPatterns=[new RegExp('(\\d{1,2})\\s+'+miladiMonthsAr+'\\s+(\\d{4})','gi'),new RegExp(miladiMonthsAr+'\\s+(\\d{1,2})[,،]?\\s+(\\d{4})','gi'),new RegExp('(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})','g'),new RegExp('(\\d{1,2})[-/](\\d{1,2})[-/](\\d{4})','g')];
-   for(var pj=0; pj<miladiPatterns.length; pj++){var m2=plain.match(miladiPatterns[pj]); if(m2 && m2[0]){ if(!miladi) miladi=clean(m2[0]); break; } }
-  }
-  if(qamari){return{hijri:qamari,miladi:miladi,shamsi:shamsi};}
-  return{hijri:null,miladi:null};
- }catch(e){ return{hijri:null,miladi:null}; }
-}
-function parseNajafSpecific(html, src){
-  return parseNajafSpecific_Nojumi(html);
- }
 
+
+function applyNajafLinkMute(isConnecting){ return; }
 window._nojumiFetchHtml = async function(u){
   try{
     if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
@@ -3132,177 +3044,7 @@ window._nojumiFetchHtml = async function(u){
   return null;
 };
 
-window.fetchNajaf = async function(){
-  if(window._boxState && window._boxState.boxesMuted && window._boxState.boxesMuted.najaf){ alert('فعل بوكس النجف أولاً'); return; }
-  var btn = document.getElementById('btn-fetch-najaf');
-  var isStop = (window._boxState && window._boxState.connecting) || (btn && (btn.textContent.includes('قطع') || btn.textContent.includes('توقف')));
-  if(isStop){
-   window._stopLive=true;
-   window._boxState.connecting=false;
-   setNajafFetchBtnState('idle');
-   applyNajafLinkMute(false);
-   if(window.applyConnectingMute) window.applyConnectingMute(false);
-   if(window.applyBoxMute) window.applyBoxMute();
-   if(window.hideWarningBar) window.hideWarningBar();
-   try{
-    var box=document.getElementById('najaf-result-inside'); if(box) box.style.display='none';
-    var rh=document.getElementById('najaf-res-hijri'); if(rh) rh.textContent='هجري الموقع: --';
-    var rm=document.getElementById('najaf-res-miladi'); if(rm) rm.textContent='ميلادي الموقع: --';
-    var rd=document.getElementById('najaf-res-device'); if(rd) rd.textContent='ميلادي جهازك: --';
-    var rc=document.getElementById('najaf-res-compare'); if(rc) rc.textContent='فرق: --';
-    var rf=document.getElementById('najaf-res-final'); if(rf) rf.textContent='';
-   }catch(e){}
-   var st=document.getElementById('najaf-status');
-   if(st) st.textContent='الحالة: مفعل جاهز - اضغط على زر الجلب ⚡';
-   return;
-  }
-  var selectedUrl = window.getSelectedNajafUrl();
-  var selectedSrc = window.getSelectedNajafSource();
-  var setStatus = function(t){ var el=document.getElementById('najaf-status'); if(el) el.textContent=t; };
-  window._boxState.connecting=true;
-  window._stopLive=false;
-  applyNajafLinkMute(true);
-  if(window.applyConnectingMute) window.applyConnectingMute(true);
-  if(window.applyBoxMute) window.applyBoxMute();
-  setNajafFetchBtnState('connecting');
-  try{
-   var finalHijri=null, finalMiladiSite=null;
-   var URLS=[selectedUrl];
-   setStatus('جارٍ الاتصال — محاولة واحدة - '+selectedSrc+' ['+selectedUrl+']');
-    try{ var htmlContent = await window._nojumiFetchHtml(selectedUrl); if(htmlContent){ var parsed = parseNajafSpecific(htmlContent, selectedSrc); if(parsed && parsed.hijri){ finalHijri=parsed.hijri; if(parsed.miladi) finalMiladiSite=parsed.miladi; } } }catch(e){}
-   // فحص: هل النجف لا يزال مفعلاً قبل عرض النتيجة؟
-   if(window._boxState.boxesMuted.najaf || window._stopLive){
-    try{
-     var box=document.getElementById('najaf-result-inside'); if(box) box.style.display='none';
-     var rh=document.getElementById('najaf-res-hijri'); if(rh) rh.textContent='هجري الموقع: --';
-     var rm=document.getElementById('najaf-res-miladi'); if(rm) rm.textContent='ميلادي الموقع: --';
-     var rd=document.getElementById('najaf-res-device'); if(rd) rd.textContent='ميلادي جهازك: --';
-     var rc=document.getElementById('najaf-res-compare'); if(rc) rc.textContent='فرق: --';
-     var rf=document.getElementById('najaf-res-final'); if(rf) rf.textContent='';
-    }catch(e){}
-    setStatus('⏹️ تم الإيقاف أثناء الجلب - لن يتم عرض النتيجة');
-    setNajafFetchBtnState('idle');
-    applyNajafLinkMute(false);
-    if(window.applyConnectingMute) window.applyConnectingMute(false);
-    if(window.applyBoxMute) window.applyBoxMute();
-    window._boxState.connecting=false;
-    return;
-   }
-   var resBox=document.getElementById('najaf-result-inside'); if(resBox) resBox.style.display='block';
-   var rh=document.getElementById('najaf-res-hijri'); var rm=document.getElementById('najaf-res-miladi'); var rd=document.getElementById('najaf-res-device'); var rc=document.getElementById('najaf-res-compare'); var rf=document.getElementById('najaf-res-final');
-   if(rh) rh.textContent='📅 هجري الموقع: '+(finalHijri||'--');
-   if(rm) rm.textContent='🌍 ميلادي الموقع: '+(finalMiladiSite||'--');
-   var deviceDate=new Date(); deviceDate.setHours(0,0,0,0);
-   if(rd){ try{ rd.textContent='📱 ميلادي جهازك: '+deviceDate.toLocaleDateString('ar-LB'); }catch(e){ rd.textContent='📱 ميلادي جهازك: '+deviceDate.toDateString(); } }
-   var siteMiladiDate = finalMiladiSite && window.parseGregorianDate ? window.parseGregorianDate(finalMiladiSite) : null;
-   var diffDays=0; var hasMiladi=true;
-   if(siteMiladiDate){ siteMiladiDate.setHours(0,0,0,0); diffDays=Math.round((siteMiladiDate-deviceDate)/(1000*60*60*24)); } else { hasMiladi=false; }
-   if(rc) rc.textContent='فرق: '+(hasMiladi ? diffDays+' يوم' : 'لا يوجد ميلادي');
-   var hijriToFinal=finalHijri; var send=false; var statusMsg=''; var showYellowBar=false; var yellowMsg='';
-   if(selectedSrc==='nojumi'){
-    if(!finalHijri){
-     statusMsg='❌ غير متصل بعد 2 دورات (6 محاولات) - مركز البحوث والدراسات الفلكية';
-     setStatus(statusMsg); if(rf) rf.textContent=statusMsg; send=false;
-    }else if(!hasMiladi){
-     statusMsg='⚠️ لم يتم العثور على التاريخ الميلادي - مركز البحوث والدراسات الفلكية - سيعرض بدون تحديث';
-     if(rf) rf.textContent=statusMsg; setStatus(statusMsg);
-     hijriToFinal=finalHijri; send=false;
-    }else if(diffDays===1){
-     try{ var res=window.subtractOneHijriDay(finalHijri,'nojumi'); hijriToFinal=res.str||finalHijri; }catch(e){}
-     statusMsg='⚠️ [مركز البحوث والدراسات الفلكية] الموقع متقدم يوما - تم التصحيح -1 يوم هجري - سيتم التحديث';
-     send=true; showYellowBar=false;
-    }else if(diffDays===-1){
-     try{
-      var parts=window.parseHijriParts(finalHijri);
-      var oldDay=parts ? parts.day : 0;
-      var addRes=window.addOneHijriDay(finalHijri);
-      hijriToFinal=addRes.str||finalHijri;
-      if(oldDay<28){
-       statusMsg='⏰ [مركز البحوث والدراسات الفلكية] الموقع يعرض يوم أمس (فرق -1) - هجري كان '+oldDay+' (<28) - تمت إضافة يوم -> '+addRes.day+' - سيتم التحديث';
-       send=true; showYellowBar=false;
-      }else if(oldDay===28 || oldDay===29){
-       statusMsg='⏰ [مركز البحوث والدراسات الفلكية] الموقع يعرض يوم أمس - هجري '+oldDay+' - تمت إضافة يوم -> '+addRes.day+' - سيتم التحديث مع تنبيه';
-       yellowMsg='⚠️ بانتظار الرؤية الشرعية - مركز البحوث والدراسات الفلكية عارض يوم أمس والهجري كان '+oldDay;
-       send=true; showYellowBar=true;
-      }else if(oldDay===30){
-       statusMsg='⏰ [مركز البحوث والدراسات الفلكية] الموقع يعرض يوم أمس - هجري 30 -> 1 الشهر التالي - سيتم التحديث مع تنبيه';
-       yellowMsg='⚠️ بانتظار الرؤية الشرعية - مركز البحوث والدراسات الفلكية: انتقال من 30 إلى 1 الشهر التالي';
-       send=true; showYellowBar=true;
-      }else{
-       statusMsg='⏰ [مركز البحوث والدراسات الفلكية] يوم أمس — تمت إضافة يوم';
-       send=true;
-      }
-     }catch(e){ statusMsg='⏰ [مركز البحوث والدراسات الفلكية] يوم أمس — خطأ في المعالجة'; send=false; }
-    }else if(Math.abs(diffDays)>1){
-     statusMsg='❌ [مركز البحوث والدراسات الفلكية] غير متطابق (فرق '+diffDays+' يوم) - لن يحدث';
-     send=false;
-    }else{
-     statusMsg='✅ [مركز البحوث والدراسات الفلكية] مطابق (فرق '+diffDays+') - سيتم التحديث';
-     send=true;
-    }
-   }   if(rf) rf.textContent=statusMsg;
-   var displaySrc = 'مركز البحوث والدراسات الفلكية';
-   setStatus(statusMsg+' ✓ '+displaySrc);
-   setNajafFetchBtnState('connected');
-   if(showYellowBar && yellowMsg){
-    if(window.showWarningBar) window.showWarningBar(yellowMsg);
-   }else{
-    if(window.hideWarningBar) window.hideWarningBar();
-   }
-   if(send){
-    try{
-     var mapFinal=(window._getHijriMonth1Based?window._getHijriMonth1Based():{'محرم':1,'المحرم':1,'صفر':2,'صفر المظفر':2,'صفرالمظفر':2,'Safar':2,'ربيع الأول':3,'ربيع الاول':3,'ربيع أول':3,'ربيع اول':3,'Rabi al-Awwal':3,'Rabi al-Awal':3,'ربيع الثاني':4,'Rabi al-Thani':4,'جمادى الأولى':5,'جمادى الاولى':5,'Jumada al-Ula':5,'جمادى الآخرة':6,'Jumada al-Akhirah':6,'رجب':7,'Rajab':7,'شعبان':8,'Shaban':8,'رمضان':9,'Ramadan':9,'شوال':10,'Shawwal':10,'ذو القعدة':11,'Dhu al-Qadah':11,'ذو الحجة':12,'Dhu al-Hijjah':12,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'11':11,'12':12});
-     var _pn=window.parseHijriParts?window.parseHijriParts(hijriToFinal):null; var dFinal=_pn&&_pn.day?_pn.day:parseInt((hijriToFinal.match(/\d+/)||[1])[0]); var yFinal=_pn&&_pn.year?_pn.year:parseInt((hijriToFinal.match(/14\d\d/)||[1448])[0]); var _cleanForMonth = hijriToFinal.replace(/الأحد|الإثنين|الاثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|الجمعة|الجمعه|السبت/g,'').trim();
-     var mNameFinal=_pn&&_pn.monthIdx>=0?(window.hijriMonthsCanonical[_pn.monthIdx]||null):(_cleanForMonth.match(window._hijriMonthNameRegex())||[])[0];
-     var _hmNorm2 = window._normalizeHijriMonth ? window._normalizeHijriMonth(mNameFinal) : null; var _hmFinal2 = _hmNorm2 || mapFinal[mNameFinal] || 0; if(!_hmFinal2){ setStatus('❌ شهر غير معروف: '+mNameFinal+' — لم يتم التحديث'); setNajafFetchBtnState('idle'); return; } var objFinal={hd:dFinal,hm:_hmFinal2,hy:yFinal,hmn:mNameFinal,finalStr:hijriToFinal+(hijriToFinal.includes('هـ')?'':' هـ'),dt:hijriToFinal+(hijriToFinal.includes('هـ')?'':' هـ'),len:30,hmName:mNameFinal};
-     var displaySrc2 = 'مركز البحوث والدراسات الفلكية';
-     window.applyLiveUpdate(objFinal, displaySrc2, hijriToFinal);
-      // v17: اتصال الهجري (النجف - نجومي) يحدث صلاة الصايغ للنجف 107 - بشرط التصحيح
-      // لا نكتب صلاة الصايغ من هجري النجومي، بل نجلب جسر الصايغ لـ 107 ونكتب صلاته فقط إذا كان لنفس يوم جهازك
-      // إذا كان هجري النجومي مصحح (diffDays != 0) لا نكتب الصلاة أبدا، حتى لا نخلط مبارح مع بكرا
-      try{
-        if(diffDays===0 && window.fetchSayeghBridge){
-          var brNajafSayegh = await window.fetchSayeghBridge('107');
-          if(brNajafSayegh && brNajafSayegh.prayers){
-            var sDiff = 0;
-            try{
-              if(brNajafSayegh.miladi && window.parseGregorianDate){
-                var sDate = window.parseGregorianDate(brNajafSayegh.miladi);
-                if(sDate){
-                  var devD = new Date(); devD.setHours(0,0,0,0); sDate.setHours(0,0,0,0);
-                  sDiff = Math.round((sDate-devD)/(1000*60*60*24));
-                  if(isNaN(sDiff)) sDiff = 0;
-                }
-              }
-            }catch(e){ sDiff = 0; }
-            if(sDiff===0){ window._v17_writeSayeghPrayerCache('107', brNajafSayegh, 0); }
-          }
-        }
-      }catch(e){}
-     document.getElementById('najaf-status').textContent='✅ تم التحديث النهائي ['+displaySrc2+']: '+hijriToFinal+' (موحد ✅)';
-     window._confirmFinalAndRefresh(hijriToFinal, 'najaf-status', '✅ تم التحديث النهائي ['+displaySrc2+']: '+hijriToFinal+' (موحد ✅)');
-     /* reload removed surgically - auto update via _Setters */ try{ var keepBox=document.getElementById('najaf-result-inside'); if(keepBox) keepBox.style.display='block'; }catch(e){}
-    }catch(e){
-     console.log('update final error', e);
-    }
-   }
-  }catch(e){
-   var st=document.getElementById('najaf-status'); if(st) st.textContent='خطأ: '+e.message; setNajafFetchBtnState('idle');
-  }finally{
-   if(!window._stopLive){
-    window._boxState.connecting=false;
-    applyNajafLinkMute(false);
-    if(window.applyConnectingMute) window.applyConnectingMute(false);
-    if(window.applyBoxMute) window.applyBoxMute();
-    if(!finalHijri){ setNajafFetchBtnState('idle'); } else { setNajafFetchBtnState('connected'); }
-   }
-  }
-};
-document.addEventListener('DOMContentLoaded', function(){
- var openBtn=document.getElementById('btn-open-najaf'); if(openBtn) openBtn.addEventListener('click', window.openNajafSource);
- var fetchBtn=document.getElementById('btn-fetch-najaf'); if(fetchBtn) fetchBtn.addEventListener('click', window.fetchNajaf);
- window.updateNajafPreview(); setNajafFetchBtnState('idle');
-});
+
 /* الخطوة 13: حذف الربط المكرر بعد 800ms - الربط الأصلي فوقه بـ DOMContentLoaded بيكفي. */
 </script>
 
@@ -6547,7 +6289,7 @@ async function njP_searchCity(){
 
 <script id="apk-persistent-fix-step1">
 (function(){
-  console.log('🔒 APK Persistent Fix Step1 - Najaf+Nojumi default, Tripoli for city');
+  console.log('🔒 APK Persistent Fix Step1 - city default, Tripoli for city');
   const PERSIST_KEYS = [
     'liveBoxActive',
     '_prayer_default_city_v3',
@@ -6557,13 +6299,10 @@ async function njP_searchCity(){
     '_last_successful_fetch_time',
     '_first_auto_fetch_done',
     '_selectedSayeghCode',
-    '_selectedNajafSource',
-    'najafSource',
     '_unified_user_cities_v1',
     '_prayer_cities_v3'
   ];
-  const DEFAULT_ACTIVE = 'najaf';
-  const DEFAULT_NAJAF_SRC = 'nojumi';
+  const DEFAULT_ACTIVE = 'city';
   const DEFAULT_CITY_CODE = '107'; // النجف الأشرف
   const DEFAULT_PRAYER_CITY = '107'; // النجف
 
@@ -6605,11 +6344,6 @@ async function njP_searchCity(){
       if(!active || !active.value){
         await Prefs.set({key:'liveBoxActive', value:DEFAULT_ACTIVE});
       }
-      let najafSrc = await Prefs.get({key:'_selectedNajafSource'});
-      if(!najafSrc || !najafSrc.value){
-        await Prefs.set({key:'_selectedNajafSource', value:DEFAULT_NAJAF_SRC});
-        await Prefs.set({key:'najafSource', value:DEFAULT_NAJAF_SRC});
-      }
       let cityCode = await Prefs.get({key:'_selectedSayeghCode'});
       if(!cityCode || !cityCode.value){
         // If active is city, default to Tripoli, else keep empty
@@ -6636,14 +6370,6 @@ async function njP_searchCity(){
       if(!localStorage.getItem('liveBoxActive')){
         localStorage.setItem('liveBoxActive', DEFAULT_ACTIVE);
       }
-      if(!localStorage.getItem('_selectedNajafSource') && !localStorage.getItem('najafSource')){
-        localStorage.setItem('_selectedNajafSource', DEFAULT_NAJAF_SRC);
-        localStorage.setItem('najafSource', DEFAULT_NAJAF_SRC);
-        try{
-          let r = document.querySelector('input[name="najaf-source"][value="nojumi"]');
-          if(r) r.checked=true;
-        }catch(e){}
-      }
       if(!localStorage.getItem('_prayer_default_city_v3')){
         let _sc2 = null;
         try{ _sc2 = localStorage.getItem('_selectedSayeghCode'); }catch(e){}
@@ -6654,11 +6380,6 @@ async function njP_searchCity(){
       if(active==='city' && !localStorage.getItem('_selectedSayeghCode')){
         localStorage.setItem('_selectedSayeghCode', DEFAULT_CITY_CODE);
         window._selectedSayeghCode = DEFAULT_CITY_CODE;
-      }
-      if(active==='najaf'){
-        if(!localStorage.getItem('_selectedSayeghCode')){
-          localStorage.setItem('_selectedSayeghCode', DEFAULT_CITY_CODE);
-        }
       }
     }catch(e){}
   }
@@ -6679,21 +6400,7 @@ async function njP_searchCity(){
         };
     }
 
-    // Hook Najaf source selection
-    document.addEventListener('change', function(e){
-      if(e.target && e.target.name==='najaf-source'){
-        try{
-          let src = e.target.value;
-          localStorage.setItem('_selectedNajafSource', src);
-          localStorage.setItem('najafSource', src);
-          if(hasCapacitorPrefs()){
-            window.Capacitor.Plugins.Preferences.set({key:'_selectedNajafSource', value:src});
-            window.Capacitor.Plugins.Preferences.set({key:'najafSource', value:src});
-          }
-          console.log('Persisted najaf source',src);
-        }catch(err){}
-      }
-    }, true);
+
   }
 
   // Init
@@ -6713,11 +6420,6 @@ async function njP_searchCity(){
               localStorage.setItem('liveBoxActive', DEFAULT_ACTIVE);
               if(window.setActiveBox) window.setActiveBox(DEFAULT_ACTIVE);
             }
-            let src = localStorage.getItem('_selectedNajafSource') || localStorage.getItem('najafSource');
-            if(!src){
-              let r = document.querySelector('input[name="najaf-source"][value="nojumi"]');
-              if(r) r.checked=true;
-            }
           }catch(e){}
         };
         if(window._cityRestorePromise) window._cityRestorePromise.then(_run);
@@ -6725,7 +6427,7 @@ async function njP_searchCity(){
       }catch(e){}
   });
 
-  console.log('✅ Step1 persistent fix loaded - default Najaf+Nojumi, city=Tripoli 1977');
+  console.log('✅ Step1 persistent fix loaded - default city, city=Tripoli 1977');
 })();
 </script>
 
@@ -6736,8 +6438,8 @@ async function njP_searchCity(){
   const NAJAF_CODE='107';
   function getActiveBoxSafe(){
     try{
-      return localStorage.getItem('liveBoxActive') || 'najaf';
-    }catch(e){ return 'najaf'; }
+      var _v=localStorage.getItem('liveBoxActive'); return (_v && _v!=='najaf') ? _v : 'city';
+    }catch(e){ return 'city'; }
   }
   function getCityCodeSafe(){
     try{
@@ -7250,7 +6952,7 @@ async function njP_searchCity(){
 #taq-khira-page #taq-khira-history-section.taq-khira-history-show { animation: taq-khira-fadeSlide 0.25s ease; }
 @keyframes taq-khira-fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 </style>
-</div></div></div></div>
+</div></div></div>
 <div id="taq-khira-page" dir="rtl" lang="ar" style="display:none;position:relative;width:100%;min-height:100vh;background:#0a1a0f;color:#f6e9c7;font-family:'Amiri','Traditional Arabic',serif;"><div style="position:relative;background:#0a1a0f;border-bottom:1px solid rgba(212,175,55,0.25);padding:10px 14px;display:flex;align-items:center;gap:10px"><button onclick="window.closeKhiraPage()" aria-label="رجوع للتقويم" style="height:38px;padding:0 16px;border-radius:999px;background:#132a1a;border:1px solid rgba(212,175,55,0.4);color:#D4AF37;font-weight:800;font-size:13px;cursor:pointer;font-family:'Reem Kufi'">← رجوع للتقويم</button><div style="font-weight:900;font-size:16px;color:#D4AF37;font-family:'Reem Kufi'">الخيرة المباركة</div></div><div id="taq-khira-loading" style="display:none;max-width:640px;margin:0 auto;padding:60px 16px;text-align:center"><div style="font-size:32px;margin-bottom:12px">📖</div><div style="font-size:16px;font-weight:800;color:#D4AF37">جارٍ تحميل الخيرة…</div><div style="font-size:12px;color:rgba(246,233,199,0.5);margin-top:8px">إذا بقيت هذه الرسالة، تحقق من وجود khira-data.json بجانب التقويم</div></div><div id="taq-khira-error" style="display:none;max-width:640px;margin:0 auto;padding:40px 16px;text-align:center"><div style="background:#fff;border:1px solid rgba(212,175,55,0.3);border-radius:20px;padding:24px;color:#1a2e1a"><div style="font-size:28px;margin-bottom:10px">⚠️</div><div style="font-weight:900;font-size:16px;margin-bottom:8px">تعذّر تحميل بيانات الخيرة</div><div style="font-size:13px;color:#555;line-height:1.8">تأكد من وجود ملف <b>khira-data.json</b> بجانب التقويم، ثم أعد المحاولة.</div><div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button onclick="window.openKhiraPage()" style="padding:10px 20px;border-radius:999px;background:#15803D;color:#fff;border:none;font-weight:800;cursor:pointer">إعادة المحاولة</button><button onclick="window.closeKhiraPage()" style="padding:10px 20px;border-radius:999px;background:#fff;border:1.5px solid #D4AF37;font-weight:800;cursor:pointer">رجوع للتقويم</button></div></div></div><div id="taq-khira-landing">
   <div style="max-width:640px;margin:0 auto;padding:28px 16px">
     <div style="text-align:center;padding:28px 0 20px" class="landing-anim-1">
