@@ -750,7 +750,7 @@ Error generating stack: `+u.message+`
 },
 
 Ka=(o)=>{let f=o.ownerGroupId??15;Tl(o),Ui(!1);let k=o.aamal||[],z=o.aamalEnabled!==!1;Ln({title:o.title,day:o.day,month:o.month,type:o.type,strength:o.strength,strengthDisplay:o.strength==="رواية"?"على رواية ذكرها المؤرخون":o.strength,ownerGroupId:o.ownerGroupId??f,desc:o.desc,source:o.source||"",aamalEnabled:z,aamalList:k.length>0?k:Ca(o).aamal||[]}),wt(""),Nt(""),ar(!0)},Za=()=>{Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:15,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},nd=()=>{if(!K.title.trim()){T("العنوان مطلوب");return}if(K.day<1||K.day>30){T("اليوم يجب أن يكون بين 1 و 30");return}let o=K.strengthDisplay==="صحيحة"?"صحيحة":K.strengthDisplay==="مشهورة"?"مشهورة":"رواية",f={id:Va?Va.id:Math.max(0,...ki.map((k)=>k.id),...Qr.map((k)=>k.id))+1,day:K.day,month:K.month,title:K.title.trim(),type:K.type,strength:o,desc:K.desc.trim()||"مناسبة شيعية",source:K.source.trim(),ownerGroupId:K.ownerGroupId};if(K.aamalEnabled)if(K.aamalList&&K.aamalList.length>0)f.aamal=K.aamalList,f.aamalSource=K.source||"محرر يدوياً",f.aamalEnabled=!0;else{let k=Ca(f);f.aamal=k.aamal,f.aamalSource=k.aamalSource,f.aamalEnabled=!0}else f.aamal=[],f.aamalEnabled=!1;if(Kl)Qe((k)=>[...k,f]),T("تمت إضافة المناسبة ✓");else Qe((k)=>{if(k.find(($)=>$.id===f.id))return k.map(($)=>$.id===f.id?f:$);return[...k,f]}),T("تم تحديث المناسبة ✓");ar(!1),Tl(null)},ed=(o)=>{if(!confirm(`هل أنت متأكد من حذف ${o.title}؟`))return;Ri((f)=>f.includes(o.id)?f:[...f,o.id]),Qe((f)=>f.filter((k)=>k.id!==o.id)),T(`تم حذف ${o.title} ✓`)},ah=(o)=>{let f=Math.max(0,...ki.map((z)=>z.id),...Qr.map((z)=>z.id))+1,k={...o,id:f,title:o.title+" (نسخة)"};Qe((z)=>[...z,k]),T("تم نسخ المناسبة ✓")},Ki=(o,f)=>{let k=f.includes("صحيحة")?"صحيحة":f.includes("مشهورة")?"مشهورة":"رواية",$={...o,strength:k};Qe((g)=>{if(g.find((F)=>F.id===o.id))return g.map((F)=>F.id===o.id?$:F);return[...g,$]}),T(`تم تغيير القوة إلى ${k} ✓`)},rd=()=>{ try{ var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||{events:[],sections:[],aamalByDate:{},shortcuts:[]}; var customEvents=JSON.parse(localStorage.getItem('customEvents_v2')||'[]'); var deletedIds=JSON.parse(localStorage.getItem('deletedIds_v2')||'[]'); var customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); var delSet=new Set(deletedIds); var map=new Map(); (base.events||[]).forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); customEvents.forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); var mergedEvents=Array.from(map.values()); var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json;charset=utf-8'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='taq-data.json'; a.click(); URL.revokeObjectURL(url); T('تم تصدير taq-data.json ✅ '+mergedEvents.length+' مناسبة'); }catch(e){ alert('خطأ: '+e.message); } },Wl=()=>{return cr&&cr.length>0?cr:Aa},td=()=>{if(!Fi.trim()){T("اسم القسم مطلوب");return}let o=Wl(),k={id:Math.max(0,...o.map(($)=>$.id))+1,label:Fi.trim(),icon:Fa.trim()||"\uD83D\uDCC1"},z=[...o,k];St(z),Li((f)=>{let s=new Set(f);s.add(k.id);return s}),Ia(""),Ba("\uD83D\uDCC1"),T(`تمت إضافة القسم ${k.label} ✓`)},ld=(o)=>{if(o<=37){if(!confirm("هذا قسم أساسي، هل تريد حذفه؟ سيتم نقل مناسباته إلى مناسبات عامة."))return}let k=Wl().filter((z)=>z.id!==o);St(k),Qe((z)=>z.map(($)=>$.ownerGroupId===o?{...$,ownerGroupId:15}:$)),T("تم حذف القسم ✓")},ud=(o)=>{Oi(o.id),Qi(o.label),Ii(o.icon)},id=()=>{if(!$i)return;if(!Vi.trim()){T("الاسم مطلوب");return}let f=Wl().map((k)=>k.id===$i?{...k,label:Vi.trim(),icon:Qa.trim()||"\uD83D\uDCC1"}:k);St(f),Oi(null),Qi(""),Ii(""),T("تم تعديل القسم ✓")},Wa=(o,f)=>{let k=Wl(),z=k.findIndex((F)=>F.id===o);if(z===-1)return;let $=z+f;if($<0||$>=k.length)return;let g=[...k],[L]=g.splice(z,1);g.splice($,0,L),St(g)},od=(o)=>{Pt(!1),Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:o,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},Xl=({ev:o})=>{if(!fe)return null;let f=o.strength;return s("div",{className:"mt-3 bg-gray-900/70 border border-white/10 rounded-xl p-2.5 space-y-2.5",children:[a("div",{className:"h-[1px] bg-white/10 w-full"}),a("div",{className:"text-[10px] font-bold text-white/50",children:"\uD83D\uDEE1️ لوحة الإدارة - تغيير سريع للقوة:"}),s("div",{className:"flex gap-1.5",children:[a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"صحيحة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="صحيحة"?"bg-emerald-600 border-emerald-500 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"صحيحة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"مشهورة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="مشهورة"?"bg-amber-500 border-amber-400 text-[#0a1f14] shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"مشهورة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"على رواية")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="رواية"?"bg-orange-500 border-orange-400 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"على رواية"})]}),a("div",{className:"h-[1px] bg-white/5 w-full"}),s("div",{className:"grid grid-cols-2 gap-2",children:[s("button",{onClick:(g)=>{g.stopPropagation(),Ka(o)},className:"h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black border border-blue-500/50 shadow-lg shadow-blue-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"✏️"}),a("span",{children:"تعديل"})]}),s("button",{onClick:(g)=>{g.stopPropagation(),ed(o)},className:"h-11 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-black border border-red-500/50 shadow-lg shadow-red-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"\uD83D\uDDD1️"}),a("span",{children:"حذف"})]})]})]})};N.useEffect(()=>{if(_.trim().length>=1)O(!0);else O(!1)},[_]),N.useEffect(()=>{try{let o=localStorage.getItem("hijriCorrection");if(o!==null){let f=parseInt(o,10);if(!isNaN(f)&&f>=-10&&f<=10)I(f)}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("hijriCorrection",String(U))}catch{}},[U]),N.useEffect(()=>{try{let f=localStorage.getItem("customEvents_v2");if(f){let z=JSON.parse(f);if(Array.isArray(z))Qe(z)}let k=localStorage.getItem("deletedIds_v2");if(k){let z=JSON.parse(k);if(Array.isArray(z))Ri(z.filter(($)=>typeof $==="number"))}let _cg=localStorage.getItem("customOwnerGroups_v2");if(_cg){try{let _v=JSON.parse(_cg);if(Array.isArray(_v))St(_v)}catch{}}}catch{}},[]),N.useEffect(()=>{try{void 0}catch{}},[fe]),N.useEffect(()=>{try{localStorage.setItem("customEvents_v2",JSON.stringify(Qr))}catch{}},[Qr]),N.useEffect(()=>{try{localStorage.setItem("deletedIds_v2",JSON.stringify(zt))}catch{}},[zt]),N.useEffect(()=>{try{localStorage.setItem("customOwnerGroups_v2",JSON.stringify(cr))}catch{}},[cr]),N.useEffect(()=>{try{let o=localStorage.getItem("smartReminders");if(o){let f=JSON.parse(o);if(f&&typeof f==="object")As((k)=>({master:f.master??k.master,items:{...k.items,...f.items||{}}}))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("smartReminders",JSON.stringify(_t))}catch{}},[_t]),N.useEffect(()=>{try{let o=localStorage.getItem("eventReminders");if(o){let f=JSON.parse(o);if(Array.isArray(f))Ni(f.filter((k)=>typeof k==="number"))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("eventReminders",JSON.stringify(ke))}catch{}},[ke]),N.useEffect(()=>{let o=(k)=>{k.preventDefault(),j(k)},f=()=>{Wn(!0),j(null),or(!1)};window.addEventListener("beforeinstallprompt",o),window.addEventListener("appinstalled",f);try{let k=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===!0;Wn(!!k)}catch{}return()=>{window.removeEventListener("beforeinstallprompt",o),window.removeEventListener("appinstalled",f)}},[]),N.useEffect(()=>{let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} if(!FINAL)FINAL={hd:28,hm:2,hy:1448,hmn:"صفر المظفر",dt:"28 صفر المظفر 1448 هـ"};let dev=new Date();let dY=dev.getFullYear(),dM=dev.getMonth()+1,dD=dev.getDate();c(FINAL.hy);m(FINAL.hm);C(FINAL.hd);try{u(FINAL);}catch(e){} try{t($r(dev));}catch(e){} try{e(FINAL.dt);}catch(e){} let k=FINAL;;wi({gy:dY,gm:dM,gd:dD});Oe(dY);ie(dM);Ve(dD);},[]),N.useEffect(()=>{let o=setInterval(()=>{Ds(Date.now());try{let f=new Date,k=In(f,U),z=_i(k);if(z){u(z),t($r(f)),e(ka(k));let $=ir(f),g=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(f),L=parseInt(g,10)||f.getFullYear();wi({gy:L,gm:$.month,gd:$.day})}}catch{}},60000);return()=>clearInterval(o)},[U]);let Ir=N.useMemo(()=>{let o=ki.filter((k)=>!zt.includes(k.id)),f=new Map;return o.forEach((k)=>f.set(k.id,k)),Qr.forEach((k)=>{if(!zt.includes(k.id))f.set(k.id,k)}),Array.from(f.values())},[Qr,zt]),Fr=N.useMemo(()=>{return Ir.filter((o)=>{if(E==="wilada"&&o.type!=="wilada")return!1;if(E==="wafat"&&o.type!=="wafat")return!1;if(E==="eid"&&o.type!=="eid")return!1;return!0})},[E,Ir]),ve=N.useMemo(()=>{let o=new Map;return Fr.forEach((f)=>{let k=`${f.month}-${f.day}`;if(!o.has(k))o.set(k,[]);o.get(k).push(f)}),o},[Fr]),Zi=N.useMemo(()=>{let o=(window._normalizeArabic?window._normalizeArabic(_):_.trim().toLowerCase());if(!o)return[];return Ir.filter((f)=>{if(E==="wilada"&&f.type!=="wilada")return!1;if(E==="wafat"&&f.type!=="wafat")return!1;if(E==="eid"&&f.type!=="eid")return!1;return(window._normalizeArabic?window._normalizeArabic(f.title+" "+f.desc):(f.title+" "+f.desc).toLowerCase()).includes(o)}).sort((f,k)=>f.month-k.month||f.day-k.day)},[_,E,Ir]),Jl=N.useMemo(()=>{try{
-let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){}
+let FINAL=null;try{if(l&&l.hd&&l.hm&&l.hy)FINAL=l;}catch(e){} if(!FINAL){try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){}}
 if(!FINAL)FINAL={hd:28,hm:2,hy:1448,hmn:"صفر المظفر",len:30,hmName:"صفر المظفر"};
 let devNow=new Date();
 let DEVICE={gy:devNow.getFullYear(),gm:devNow.getMonth()+1,gd:devNow.getDate(),dow:devNow.getDay()};
@@ -807,7 +807,7 @@ let o=Array.from({length:MONTH_LEN2},(f,k)=>{
 let firstDow2 = o.length>0 ? o[0].dow : 0;
 let offset2 = (firstDow2 + 2) % 7;
 return{days:o,offset:offset2,daysInMonth:MONTH_LEN2,start:new Date,firstDow:firstDow2}
-}},[i,p,U]),Ie=N.useMemo(()=>{return Jl;},[Jl]),Wi=N.useMemo(()=>{if(rn==="gregorian"){if(!Xn)return null;let o=Ie.days.find((f)=>f&&f.gd===Xn);if(!o)return null;return o.gDate}else{if(!v)return null;let o=Jl.days.find((f)=>f&&f.hd===v);if(!o)return null;return o.gDate}},[v,Xn,Jl,Ie,rn]),Al=N.useMemo(()=>{if(!Wi)return"";try{return $r(Wi)}catch{return""}},[Wi]),Br=N.useMemo(()=>{if(rn!=="gregorian"||!Xn)return null;return Ie.days.find((f)=>f&&f.gd===Xn)?.hijri||null},[rn,Xn,Ie]),pr=N.useMemo(()=>{if(rn==="gregorian"){let o=Br;if(!o)return[];let f=`${o.hm}-${o.hd}`;return ve.get(f)||[]}else{if(!v)return[];let o=`${p}-${v}`;return ve.get(o)||[]}},[v,Br,p,ve,rn]),Ml=N.useMemo(()=>{if(!l)return[];let o=`${l.hm}-${l.hd}`;return ve.get(o)||[]},[l,ve]),Xa=N.useMemo(()=>{if(rn==="gregorian"){let o=new Set,f=[];for(let k of Ie.days){if(!k)continue;let z=k.hijri;if(!z)continue;let $=`${z.hm}-${z.hd}`,g=ve.get($)||[];for(let L of g)if(!o.has(L.id))o.add(L.id),f.push(L)}return f.sort((k,z)=>k.day-z.day).slice(0,40)}return Fr.filter((o)=>o.month===p).sort((o,f)=>o.day-f.day).slice(0,40)},[Fr,p,rn,Ie,ve]),Ja=N.useMemo(()=>{if(!l)return[];let o=new Date(Ra),f=[],k=(g,L)=>{try{let F=ir(L),P=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(L),mn=parseInt(P,10)||L.getFullYear(),Fn=Date.UTC(mn,F.month-1,F.day),Fe=ir(g),Gn=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(g),cn=parseInt(Gn,10)||g.getUTCFullYear(),yn=Date.UTC(cn,Fe.month-1,Fe.day);return Math.max(0,Math.round((yn-Fn)/86400000))}catch{let F=g.getTime()-L.getTime();return Math.max(0,Math.ceil(F/86400000))}};for(let g of ha){let L=l.hy;if(g.month<l.hm||g.month===l.hm&&g.day<l.hd)L=l.hy+1;let F;try{F=$e(L,g.month,g.day),F=In(F,-U)}catch{continue}let P=k(F,o);f.push({key:g.key,month:g.month,day:g.day,hy:L,gDate:F,dl:P,title:g.shortTitle,label:g.label})}if(f.length<3){let g=new Set;for(let L of ki){let F=`${L.month}-${L.day}`;if(g.has(F))continue;g.add(F);let P=l.hy;if(L.month<l.hm||L.month===l.hm&&L.day<l.hd)P=l.hy+1;let mn;try{mn=$e(P,L.month,L.day),mn=In(mn,-U)}catch{continue}let Fn=k(mn,o);f.push({key:`ev-${L.id}`,month:L.month,day:L.day,hy:P,gDate:mn,dl:Fn,title:L.title,label:L.title})}}f.sort((g,L)=>g.dl-L.dl);let z=[],$=new Set;for(let g of f){let L=`${g.month}-${g.day}`;if($.has(L))continue;if($.add(L),z.push(g),z.length>=3)break}return z},[l,U,Ra]),Aa=(window.__TAQ_DATA__&&window.__TAQ_DATA__.sections||[]),ae=N.useMemo(()=>{return cr&&cr.length>0?cr:Aa},[cr]),Xi=(o)=>{if(o.ownerGroupId&&typeof o.ownerGroupId==="number")return o.ownerGroupId;let f=o.title;if(f.includes("فاطمة بنت أسد"))return 34;if(f.includes("عقيل بن أبي طالب")||f==="ولادة عقيل بن أبي طالب (ع)"||f.includes("عقيل")){if(f.includes("عقيل"))return 34}if(f.includes("عبد الله بن جعفر")||f.includes("عبد الله بن جعفر الطيار"))return 34;if(f.includes("إبراهيم")&&f.includes("ابن النبي")||f.includes("إبراهيم ابن النبي")||f.includes("إبراهيم بن محمد"))return 34;if(f.includes("سلمان المحمدي")||f.includes("سلمان الفارسي")||f.includes("أبو ذر")||f.includes("أبي ذر")||f.includes("المقداد")||f.includes("عمار بن ياسر")||f.includes("مالك الأشتر")||f.includes("حجر بن عدي")||f.includes("ميثم التمار")||f.includes("كميل بن زياد")||f.includes("بلال الحبشي")||f.includes("محمد بن أبي بكر")||f.includes("قنبر"))return 35;if(f.includes("زيد الشهيد")||f.includes("زيد بن علي الشهيد")||f.includes("يحيى بن زيد")||f.includes("زيد بن علي")&&!f.includes("زين العابدين")&&!f.includes("السجاد"))return 36;if(f.includes("الكليني")||f.includes("الصدوق")||f.includes("المفيد")||f.includes("الشريف الرضي")||f.includes("الشريف المرتضى")||f.includes("الشيخ الطوسي")||f.includes("العلامة الحلي")||f.includes("السيد الخوئي")||f.includes("الخوئي")||f.includes("السيد السيستاني"))return 37;if(f.includes("فاطمة المعصومة")||f.includes("المعصومة"))return 24;if(f.includes("سكينة"))return 25;if(f.includes("رقية"))return 26;if(f.includes("أم البنين"))return 21;if(f.includes("عبد المطلب"))return 27;if(f.includes("عبد الله")&&f.includes("والد النبي"))return 28;if(f.includes("آمنة بنت وهب")||f.includes("امنة بنت وهب")||f.includes("آمنة")&&f.includes("وهب"))return 29;if(f.includes("أم النبي")||f.includes("آمنة")&&!f.includes("أم البنين")){if(f.includes("آمنة")||f.includes("امنة")||f.includes("أم النبي"))return 29}if(f.includes("حمزة"))return 30;if(f.includes("جعفر الطيار")||f.includes("جعفر بن أبي طالب"))return 31;if(f.includes("القاسم بن الحسن")||f.includes("القاسم")&&f.includes("الحسن"))return 32;if(f.includes("الرضيع")||f.includes("عبد الله الرضيع")||f.includes("عبدالله الرضيع"))return 33;if(f.includes("العباس")||f.includes("أبو الفضل")||f.includes("قمر بني هاشم"))return 16;if(f.includes("زينب"))return 17;if(f.includes("خديجة"))return 18;if(f.includes("الأكبر")||f.includes("علي الأكبر"))return 19;if(f.includes("مسلم بن عقيل")||f.includes("أولاد مسلم"))return 20;if(f.includes("أبي طالب")||f.includes("أبو طالب")||f.includes("ابو طالب")||f.includes("إيمان سيدنا أبي طالب"))return 22;if((f.includes("غزوة")||f.includes("معركة")||f.includes("بدر")||f.includes("الخندق")||f.includes("الأحزاب")||f.includes("خيبر")||f.includes("فتح مكة")||f.includes("حنين")||f.includes("تبوك")||f.includes("صفين")||f.includes("الجمل"))&&!f.includes("الحسين")&&!f.includes("كربلاء")&&!f.includes("حمزة")&&!f.includes("جعفر")){if(f.includes("أحد")&&f.includes("حمزة"))return 30;return 23}if(f.includes("غزوة أحد")&&!f.includes("حمزة"))return 23;if(f.includes("أحد")&&f.includes("استشهاد حمزة"))return 30;if(f.includes("المهدي")||f.includes("المنتظر")||f.includes("النصف من شعبان")||f.includes("النصف")&&f.includes("شعبان")||f.includes("زيارة النصف"))return 14;if(f.includes("العسكري"))return 13;if(f.includes("الهادي"))return 12;if(f.includes("الجواد"))return 11;if(f.includes("الرضا"))return 10;if(f.includes("الكاظم"))return 9;if(f.includes("الصادق")||f.includes("جعفر الصادق"))return 8;if(f.includes("الباقر"))return 7;if(f.includes("السجاد")||f.includes("زين العابدين")||f.includes("العابدين")&&!f.includes("زينب"))return 6;if(f.includes("الحسين")||f.includes("عاشوراء")||f.includes("كربلاء")||f.includes("الأربعين")||f.includes("أربعين")||f.includes("السبايا")&&!f.includes("العباس")||f.includes("رأس الحسين")||f.includes("وصول رأس")||f.includes("منع الماء")||f.includes("حركة السبايا")||f.includes("دخول السبايا")||f.includes("وصول الإمام الحسين"))return 5;if(f.includes("المجتبى")||f.includes("الحسن")&&f.includes("(ع)")&&!f.includes("القاسم")&&!f.includes("الرضيع")&&!f.includes("العسكري")){if(f.includes("القاسم"))return 32;return 4}if(f.includes("فاطمة الزهراء")||f.includes("فرحة الزهراء")||f.includes("عيد البقر")||f.includes("الزهراء")&&!f.includes("فاطمة المعصومة"))return 2;if(f.includes("أمير المؤمنين")||f.includes("الإمام علي أمير")||f.includes("ضربة الإمام علي")||f.includes("شهادة الإمام علي")||f.includes("ولادة الإمام علي أمير")||f.includes("بيعة الناس للإمام علي")||f.includes("زواج الإمام علي من فاطمة")||f.includes("الإمام علي (ع)")&&!f.includes("الرضا")&&!f.includes("الهادي")&&!f.includes("السجاد")&&!f.includes("الأكبر")&&!f.includes("أم البنين")&&!f.includes("أبي طالب"))return 3;if(f.includes("النبي")||f.includes("محمد (ص)")||f.includes("المبعث")||f.includes("الإسراء")||f.includes("قباء")||f.includes("المؤاخاة")||f.includes("قدوم النبي")||f.includes("هجرة النبي")||f.includes("مبيت الإمام علي")||f.includes("بعثة"))return 1;return 15},Lt=N.useMemo(()=>{let o=(window._normalizeArabic?window._normalizeArabic(Il):Il.trim().toLowerCase());return Ir.filter((f)=>{if(Fl!=="all"&&f.type!==Fl)return!1;if(!o)return!0;let k=(window._normalizeArabic?window._normalizeArabic(f.title+" "+f.desc+" "+(f.source||"")):(f.title+" "+f.desc+" "+(f.source||"")).toLowerCase()),z=Xi(f),$=ae.find((g)=>g.id===z)?(window._normalizeArabic?window._normalizeArabic(ae.find((g)=>g.id===z).label||""):(ae.find((g)=>g.id===z).label||"").toLowerCase()):"";return k.includes(o)||$.includes(o)}).sort((f,k)=>f.month-k.month||f.day-k.day)},[Il,Fl,ae,Ir]),fd=N.useMemo(()=>{let _base=[1,18,3,2,4,5,6,7,8,9,10,11,12,13,14,17,21,20,27,28,29,22,30,31,24,25,26,16,19,32,33,23,34,35,36,37,15],o=[..._base,...ae.map(a=>a.id).filter(id=>!_base.includes(id))],f=new Map;ae.forEach(($)=>f.set($.id,[])),Lt.forEach(($)=>{let g=Xi($);if(!f.has(g))f.set(g,[]);f.get(g).push($)});let k=new Set,z=new Map;ae.forEach(($)=>z.set($.id,[]));for(let $ of o){let g=f.get($)||[];for(let L of g){let F=Bs(L);if(k.has(F))continue;if(k.add(F),!z.has($))z.set($,[]);z.get($).push(L)}}for(let[$,g]of z.entries())g.sort((L,F)=>L.month-F.month||L.day-F.day);return z},[Lt,ae]),ad=(o)=>{Li((f)=>{let k=new Set(f);if(k.has(o))k.delete(o);else k.add(o);return k})},cd=(o)=>{Ct(!1),Si("hijri"),c((f)=>f||l?.hy||1447),m(o.month),setNetworkDay({hd:o.day,gDay:`${ln[o.month-1]}`,month:o.month}),setShowNetwork(!0),T(`انتقال إلى ${o.day} ${ln[o.month-1]}: ${o.title} - بطاقة يوم الشبكة`),setTimeout(()=>{try{document.getElementById("main-calendar")?.scrollIntoView({behavior:"smooth",block:"start"})}catch{}},100)},pd=(o,f)=>{try{let k=$e(f,o.month,o.day);return In(k,-U)}catch{return null}};N.useEffect(()=>{if(Pi)La(U)},[Pi]);let sd=()=>{if(rn==="gregorian"){if(zn===1)Oe((o)=>o-1),ie(12);else ie((o)=>o-1);Ve(null),T(`تم الانتقال إلى ${ht[zn===1?11:zn-2]}`);return}if(p===1)c((o)=>o-1),m(12);else m((o)=>o-1);C(null),T(`تم الانتقال إلى ${ln[p===1?11:p-2]}`)},dd=()=>{if(rn==="gregorian"){if(zn===12)Oe((o)=>o+1),ie(1);else ie((o)=>o+1);Ve(null),T(`تم الانتقال إلى ${ht[zn===12?0:zn]}`);return}if(p===12)c((o)=>o+1),m(1);else m((o)=>o+1);C(null),T(`تم الانتقال إلى ${ln[p===12?0:p]}`)},ch=()=>{c((o)=>o-1),C(null),T("تم الرجوع سنة للخلف")},ph=()=>{c((o)=>o+1),C(null),T("تم التقدم سنة للأمام")},Ma=()=>{if(rn==="gregorian"&&oe){Oe(oe.gy),ie(oe.gm),Ve(oe.gd),y(!0),T(`اليوم: ${oe.gd} ${ht[oe.gm-1]} - تم التحديث`);return}if(l)c(l.hy),m(l.hm),C(l.hd),y(!0),T(`اليوم: ${l.hd} ${ln[l.hm-1]} - تم التحديث`);else T("تم الرجوع إلى تاريخ اليوم")},md=()=>{},qa=()=>{if(!l)return;if(typeof window<"u"&&!("Notification"in window))return;if(Notification.permission!=="granted")return;let o=new Date;
+}},[i,p,U,l]),Ie=N.useMemo(()=>{return Jl;},[Jl]),Wi=N.useMemo(()=>{if(rn==="gregorian"){if(!Xn)return null;let o=Ie.days.find((f)=>f&&f.gd===Xn);if(!o)return null;return o.gDate}else{if(!v)return null;let o=Jl.days.find((f)=>f&&f.hd===v);if(!o)return null;return o.gDate}},[v,Xn,Jl,Ie,rn]),Al=N.useMemo(()=>{if(!Wi)return"";try{return $r(Wi)}catch{return""}},[Wi]),Br=N.useMemo(()=>{if(rn!=="gregorian"||!Xn)return null;return Ie.days.find((f)=>f&&f.gd===Xn)?.hijri||null},[rn,Xn,Ie]),pr=N.useMemo(()=>{if(rn==="gregorian"){let o=Br;if(!o)return[];let f=`${o.hm}-${o.hd}`;return ve.get(f)||[]}else{if(!v)return[];let o=`${p}-${v}`;return ve.get(o)||[]}},[v,Br,p,ve,rn]),Ml=N.useMemo(()=>{if(!l)return[];let o=`${l.hm}-${l.hd}`;return ve.get(o)||[]},[l,ve]),Xa=N.useMemo(()=>{if(rn==="gregorian"){let o=new Set,f=[];for(let k of Ie.days){if(!k)continue;let z=k.hijri;if(!z)continue;let $=`${z.hm}-${z.hd}`,g=ve.get($)||[];for(let L of g)if(!o.has(L.id))o.add(L.id),f.push(L)}return f.sort((k,z)=>k.day-z.day).slice(0,40)}return Fr.filter((o)=>o.month===p).sort((o,f)=>o.day-f.day).slice(0,40)},[Fr,p,rn,Ie,ve]),Ja=N.useMemo(()=>{if(!l)return[];let o=new Date(Ra),f=[],k=(g,L)=>{try{let F=ir(L),P=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(L),mn=parseInt(P,10)||L.getFullYear(),Fn=Date.UTC(mn,F.month-1,F.day),Fe=ir(g),Gn=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(g),cn=parseInt(Gn,10)||g.getUTCFullYear(),yn=Date.UTC(cn,Fe.month-1,Fe.day);return Math.max(0,Math.round((yn-Fn)/86400000))}catch{let F=g.getTime()-L.getTime();return Math.max(0,Math.ceil(F/86400000))}};for(let g of ha){let L=l.hy;if(g.month<l.hm||g.month===l.hm&&g.day<l.hd)L=l.hy+1;let F;try{F=$e(L,g.month,g.day),F=In(F,-U)}catch{continue}let P=k(F,o);f.push({key:g.key,month:g.month,day:g.day,hy:L,gDate:F,dl:P,title:g.shortTitle,label:g.label})}if(f.length<3){let g=new Set;for(let L of ki){let F=`${L.month}-${L.day}`;if(g.has(F))continue;g.add(F);let P=l.hy;if(L.month<l.hm||L.month===l.hm&&L.day<l.hd)P=l.hy+1;let mn;try{mn=$e(P,L.month,L.day),mn=In(mn,-U)}catch{continue}let Fn=k(mn,o);f.push({key:`ev-${L.id}`,month:L.month,day:L.day,hy:P,gDate:mn,dl:Fn,title:L.title,label:L.title})}}f.sort((g,L)=>g.dl-L.dl);let z=[],$=new Set;for(let g of f){let L=`${g.month}-${g.day}`;if($.has(L))continue;if($.add(L),z.push(g),z.length>=3)break}return z},[l,U,Ra]),Aa=(window.__TAQ_DATA__&&window.__TAQ_DATA__.sections||[]),ae=N.useMemo(()=>{return cr&&cr.length>0?cr:Aa},[cr]),Xi=(o)=>{if(o.ownerGroupId&&typeof o.ownerGroupId==="number")return o.ownerGroupId;let f=o.title;if(f.includes("فاطمة بنت أسد"))return 34;if(f.includes("عقيل بن أبي طالب")||f==="ولادة عقيل بن أبي طالب (ع)"||f.includes("عقيل")){if(f.includes("عقيل"))return 34}if(f.includes("عبد الله بن جعفر")||f.includes("عبد الله بن جعفر الطيار"))return 34;if(f.includes("إبراهيم")&&f.includes("ابن النبي")||f.includes("إبراهيم ابن النبي")||f.includes("إبراهيم بن محمد"))return 34;if(f.includes("سلمان المحمدي")||f.includes("سلمان الفارسي")||f.includes("أبو ذر")||f.includes("أبي ذر")||f.includes("المقداد")||f.includes("عمار بن ياسر")||f.includes("مالك الأشتر")||f.includes("حجر بن عدي")||f.includes("ميثم التمار")||f.includes("كميل بن زياد")||f.includes("بلال الحبشي")||f.includes("محمد بن أبي بكر")||f.includes("قنبر"))return 35;if(f.includes("زيد الشهيد")||f.includes("زيد بن علي الشهيد")||f.includes("يحيى بن زيد")||f.includes("زيد بن علي")&&!f.includes("زين العابدين")&&!f.includes("السجاد"))return 36;if(f.includes("الكليني")||f.includes("الصدوق")||f.includes("المفيد")||f.includes("الشريف الرضي")||f.includes("الشريف المرتضى")||f.includes("الشيخ الطوسي")||f.includes("العلامة الحلي")||f.includes("السيد الخوئي")||f.includes("الخوئي")||f.includes("السيد السيستاني"))return 37;if(f.includes("فاطمة المعصومة")||f.includes("المعصومة"))return 24;if(f.includes("سكينة"))return 25;if(f.includes("رقية"))return 26;if(f.includes("أم البنين"))return 21;if(f.includes("عبد المطلب"))return 27;if(f.includes("عبد الله")&&f.includes("والد النبي"))return 28;if(f.includes("آمنة بنت وهب")||f.includes("امنة بنت وهب")||f.includes("آمنة")&&f.includes("وهب"))return 29;if(f.includes("أم النبي")||f.includes("آمنة")&&!f.includes("أم البنين")){if(f.includes("آمنة")||f.includes("امنة")||f.includes("أم النبي"))return 29}if(f.includes("حمزة"))return 30;if(f.includes("جعفر الطيار")||f.includes("جعفر بن أبي طالب"))return 31;if(f.includes("القاسم بن الحسن")||f.includes("القاسم")&&f.includes("الحسن"))return 32;if(f.includes("الرضيع")||f.includes("عبد الله الرضيع")||f.includes("عبدالله الرضيع"))return 33;if(f.includes("العباس")||f.includes("أبو الفضل")||f.includes("قمر بني هاشم"))return 16;if(f.includes("زينب"))return 17;if(f.includes("خديجة"))return 18;if(f.includes("الأكبر")||f.includes("علي الأكبر"))return 19;if(f.includes("مسلم بن عقيل")||f.includes("أولاد مسلم"))return 20;if(f.includes("أبي طالب")||f.includes("أبو طالب")||f.includes("ابو طالب")||f.includes("إيمان سيدنا أبي طالب"))return 22;if((f.includes("غزوة")||f.includes("معركة")||f.includes("بدر")||f.includes("الخندق")||f.includes("الأحزاب")||f.includes("خيبر")||f.includes("فتح مكة")||f.includes("حنين")||f.includes("تبوك")||f.includes("صفين")||f.includes("الجمل"))&&!f.includes("الحسين")&&!f.includes("كربلاء")&&!f.includes("حمزة")&&!f.includes("جعفر")){if(f.includes("أحد")&&f.includes("حمزة"))return 30;return 23}if(f.includes("غزوة أحد")&&!f.includes("حمزة"))return 23;if(f.includes("أحد")&&f.includes("استشهاد حمزة"))return 30;if(f.includes("المهدي")||f.includes("المنتظر")||f.includes("النصف من شعبان")||f.includes("النصف")&&f.includes("شعبان")||f.includes("زيارة النصف"))return 14;if(f.includes("العسكري"))return 13;if(f.includes("الهادي"))return 12;if(f.includes("الجواد"))return 11;if(f.includes("الرضا"))return 10;if(f.includes("الكاظم"))return 9;if(f.includes("الصادق")||f.includes("جعفر الصادق"))return 8;if(f.includes("الباقر"))return 7;if(f.includes("السجاد")||f.includes("زين العابدين")||f.includes("العابدين")&&!f.includes("زينب"))return 6;if(f.includes("الحسين")||f.includes("عاشوراء")||f.includes("كربلاء")||f.includes("الأربعين")||f.includes("أربعين")||f.includes("السبايا")&&!f.includes("العباس")||f.includes("رأس الحسين")||f.includes("وصول رأس")||f.includes("منع الماء")||f.includes("حركة السبايا")||f.includes("دخول السبايا")||f.includes("وصول الإمام الحسين"))return 5;if(f.includes("المجتبى")||f.includes("الحسن")&&f.includes("(ع)")&&!f.includes("القاسم")&&!f.includes("الرضيع")&&!f.includes("العسكري")){if(f.includes("القاسم"))return 32;return 4}if(f.includes("فاطمة الزهراء")||f.includes("فرحة الزهراء")||f.includes("عيد البقر")||f.includes("الزهراء")&&!f.includes("فاطمة المعصومة"))return 2;if(f.includes("أمير المؤمنين")||f.includes("الإمام علي أمير")||f.includes("ضربة الإمام علي")||f.includes("شهادة الإمام علي")||f.includes("ولادة الإمام علي أمير")||f.includes("بيعة الناس للإمام علي")||f.includes("زواج الإمام علي من فاطمة")||f.includes("الإمام علي (ع)")&&!f.includes("الرضا")&&!f.includes("الهادي")&&!f.includes("السجاد")&&!f.includes("الأكبر")&&!f.includes("أم البنين")&&!f.includes("أبي طالب"))return 3;if(f.includes("النبي")||f.includes("محمد (ص)")||f.includes("المبعث")||f.includes("الإسراء")||f.includes("قباء")||f.includes("المؤاخاة")||f.includes("قدوم النبي")||f.includes("هجرة النبي")||f.includes("مبيت الإمام علي")||f.includes("بعثة"))return 1;return 15},Lt=N.useMemo(()=>{let o=(window._normalizeArabic?window._normalizeArabic(Il):Il.trim().toLowerCase());return Ir.filter((f)=>{if(Fl!=="all"&&f.type!==Fl)return!1;if(!o)return!0;let k=(window._normalizeArabic?window._normalizeArabic(f.title+" "+f.desc+" "+(f.source||"")):(f.title+" "+f.desc+" "+(f.source||"")).toLowerCase()),z=Xi(f),$=ae.find((g)=>g.id===z)?(window._normalizeArabic?window._normalizeArabic(ae.find((g)=>g.id===z).label||""):(ae.find((g)=>g.id===z).label||"").toLowerCase()):"";return k.includes(o)||$.includes(o)}).sort((f,k)=>f.month-k.month||f.day-k.day)},[Il,Fl,ae,Ir]),fd=N.useMemo(()=>{let _base=[1,18,3,2,4,5,6,7,8,9,10,11,12,13,14,17,21,20,27,28,29,22,30,31,24,25,26,16,19,32,33,23,34,35,36,37,15],o=[..._base,...ae.map(a=>a.id).filter(id=>!_base.includes(id))],f=new Map;ae.forEach(($)=>f.set($.id,[])),Lt.forEach(($)=>{let g=Xi($);if(!f.has(g))f.set(g,[]);f.get(g).push($)});let k=new Set,z=new Map;ae.forEach(($)=>z.set($.id,[]));for(let $ of o){let g=f.get($)||[];for(let L of g){let F=Bs(L);if(k.has(F))continue;if(k.add(F),!z.has($))z.set($,[]);z.get($).push(L)}}for(let[$,g]of z.entries())g.sort((L,F)=>L.month-F.month||L.day-F.day);return z},[Lt,ae]),ad=(o)=>{Li((f)=>{let k=new Set(f);if(k.has(o))k.delete(o);else k.add(o);return k})},cd=(o)=>{Ct(!1),Si("hijri"),c((f)=>f||l?.hy||1447),m(o.month),setNetworkDay({hd:o.day,gDay:`${ln[o.month-1]}`,month:o.month}),setShowNetwork(!0),T(`انتقال إلى ${o.day} ${ln[o.month-1]}: ${o.title} - بطاقة يوم الشبكة`),setTimeout(()=>{try{document.getElementById("main-calendar")?.scrollIntoView({behavior:"smooth",block:"start"})}catch{}},100)},pd=(o,f)=>{try{let k=$e(f,o.month,o.day);return In(k,-U)}catch{return null}};N.useEffect(()=>{if(Pi)La(U)},[Pi]);let sd=()=>{if(rn==="gregorian"){if(zn===1)Oe((o)=>o-1),ie(12);else ie((o)=>o-1);Ve(null),T(`تم الانتقال إلى ${ht[zn===1?11:zn-2]}`);return}if(p===1)c((o)=>o-1),m(12);else m((o)=>o-1);C(null),T(`تم الانتقال إلى ${ln[p===1?11:p-2]}`)},dd=()=>{if(rn==="gregorian"){if(zn===12)Oe((o)=>o+1),ie(1);else ie((o)=>o+1);Ve(null),T(`تم الانتقال إلى ${ht[zn===12?0:zn]}`);return}if(p===12)c((o)=>o+1),m(1);else m((o)=>o+1);C(null),T(`تم الانتقال إلى ${ln[p===12?0:p]}`)},ch=()=>{c((o)=>o-1),C(null),T("تم الرجوع سنة للخلف")},ph=()=>{c((o)=>o+1),C(null),T("تم التقدم سنة للأمام")},Ma=()=>{if(rn==="gregorian"&&oe){Oe(oe.gy),ie(oe.gm),Ve(oe.gd),y(!0),T(`اليوم: ${oe.gd} ${ht[oe.gm-1]} - تم التحديث`);return}if(l)c(l.hy),m(l.hm),C(l.hd),y(!0),T(`اليوم: ${l.hd} ${ln[l.hm-1]} - تم التحديث`);else T("تم الرجوع إلى تاريخ اليوم")},md=()=>{},qa=()=>{if(!l)return;if(typeof window<"u"&&!("Notification"in window))return;if(Notification.permission!=="granted")return;let o=new Date;
  // ===== قراءة من الكل: أساسي + مضاف + مخصص =====
  let allEvents=[];
  try{
@@ -8796,202 +8796,7 @@ window._sayeghRenderMoon = function(){
     }
   };
   window._taqwimDB=api;
-  /* ===== واجهة أول تشغيل + زر GPS — كتلة مستقلة ===== */
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function getCitiesList(){
-    try{
-      if(window.MASTER_CITIES && Array.isArray(window.MASTER_CITIES) && window.MASTER_CITIES.length) return Promise.resolve(window.MASTER_CITIES);
-    }catch(e){}
-    try{
-      return fetch('./cities.json', {headers:{'Accept':'application/json'}}).then(function(r){ return r.json(); }).then(function(arr){ return Array.isArray(arr)?arr:[]; }).catch(function(){ return []; });
-    }catch(e){ return Promise.resolve([]); }
-  }
-  function distinctCountries(cities){
-    var seen={}; var out=[];
-    (cities||[]).forEach(function(c){
-      var co=String((c&&c.country_ar)||'').trim();
-      if(!co || seen[co]) return;
-      seen[co]=true; out.push(co);
-    });
-    out.sort(function(a,b){ return a<b?-1:(a>b?1:0); });
-    return out;
-  }
-  function nearestCity(cities, lat, lng){
-    var best=null; var bestD=1e12;
-    (cities||[]).forEach(function(c){
-      var la=parseFloat(c.lat), lo=parseFloat(c.lng);
-      if(!isFinite(la)||!isFinite(lo)) return;
-      var dLa=(la-lat)*Math.PI/180; var dLo=(lo-lng)*Math.PI/180;
-      var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat*Math.PI/180)*Math.cos(la*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
-      var d=2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-      if(d<bestD){ bestD=d; best=c; }
-    });
-    return best;
-  }
-  function showFirstLaunch(){
-    try{
-      if(document.getElementById('taqwim-firstlaunch')) return;
-      var db=loadDB();
-      if(db.tables.length) return;
-      var ov=document.createElement('div');
-      ov.id='taqwim-firstlaunch';
-      ov.setAttribute('dir','rtl');
-      ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;';
-      ov.innerHTML='<div style="background:#0f3218;border:1px solid rgba(212,175,55,0.4);border-radius:14px;max-width:520px;width:100%;padding:18px;color:#fff">'
-        +'<div style="font-size:18px;font-weight:900;color:#e8d9a3;text-align:center">تحديد الدولة والمدينة</div>'
-        +'<div style="font-size:13px;color:#cbd5e1;text-align:center;margin-top:6px">اختر الدولة والمدينة. تُحفظ قاعدة التقويم الشامل لحد 5 جداول.</div>'
-        +'<label style="display:block;margin-top:14px;font-size:13px;color:#e8d9a3">الدولة</label>'
-        +'<select id="njdb-country" style="width:100%;background:#0a1f14;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:10px;margin-top:6px"><option value="">جارٍ تحميل الدول...</option></select>'
-        +'<label style="display:block;margin-top:12px;font-size:13px;color:#e8d9a3">المدينة</label>'
-        +'<input id="njdb-city" placeholder="اكتب اسم المدينة" autocomplete="off" style="width:100%;background:#0a1f14;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:10px;margin-top:6px" />'
-        +'<div id="njdb-city-results" style="margin-top:8px"></div>'
-        +'<div id="njdb-coords" style="font-size:12px;color:#9ca3af;margin-top:8px">لم يتم اختيار مدينة بعد.</div>'
-        +'<div style="display:flex;gap:8px;margin-top:14px"><button id="njdb-gps" style="flex:1;background:#1a3a2a;border:1px solid rgba(212,175,55,0.4);color:#e8d9a3;border-radius:8px;padding:10px;font-weight:800">📍 استخدام GPS</button><button id="njdb-build" style="flex:1;background:#d4af37;border:1px solid #d4af37;color:#0a1f14;border-radius:8px;padding:10px;font-weight:900">حفظ</button></div>'
-        +'<div id="njdb-status" style="font-size:13px;color:#e8d9a3;margin-top:12px;min-height:20px"></div>'
-        +'</div>';
-      document.body.appendChild(ov);
-      var countryEl=document.getElementById('njdb-country');
-      var cityEl=document.getElementById('njdb-city');
-      var resultsEl=document.getElementById('njdb-city-results');
-      var coordsEl=document.getElementById('njdb-coords');
-      var statusEl=document.getElementById('njdb-status');
-      var chosen={lat:null, lng:null, name:''};
-      var allCities=[];
-      var countryCities=[];
-      function setStatus(msg){ if(statusEl) statusEl.textContent=msg; }
-      function setCoords(lat,lng,name){
-        chosen.lat=lat; chosen.lng=lng; chosen.name=name||'';
-        if(coordsEl) coordsEl.textContent='المدينة: '+(name||'')+' — '+lat+' ، '+lng;
-      }
-      function renderCityResults(list){
-        if(!resultsEl) return;
-        resultsEl.innerHTML='';
-        if(!list.length){ setStatus('لا توجد مدينة مطابقة.'); return; }
-        setStatus('اختر المدينة من القائمة.');
-        list.slice(0,8).forEach(function(r){
-          var la=parseFloat(r.lat), lo=parseFloat(r.lng);
-          var div=document.createElement('div');
-          div.style.cssText='background:rgba(0,0,0,0.35);border:1px solid rgba(212,175,55,0.25);border-radius:8px;padding:8px;margin-top:6px;cursor:pointer';
-          div.textContent=(r.name||'')+' — '+la+' ، '+lo;
-          div.onclick=function(){
-            if(!isFinite(la)||!isFinite(lo)) return;
-            setCoords(la,lo,r.name||'');
-            if(cityEl) cityEl.value=r.name||'';
-            if(resultsEl) resultsEl.innerHTML='';
-            setStatus('تم تحديد المدينة.');
-          };
-          resultsEl.appendChild(div);
-        });
-      }
-      function onCountryChange(){
-        var co=countryEl?countryEl.value:'';
-        chosen={lat:null, lng:null, name:''};
-        if(coordsEl) coordsEl.textContent='لم يتم اختيار مدينة بعد.';
-        if(cityEl) cityEl.value='';
-        if(resultsEl) resultsEl.innerHTML='';
-        if(!co){ countryCities=[]; return; }
-        countryCities=allCities.filter(function(c){ return String(c.country_ar||'')===co; });
-        setStatus('اختر المدينة. اكتب أول حروفها واختر من القائمة.');
-        if(countryCities.length) renderCityResults(countryCities);
-      }
-      if(countryEl) countryEl.addEventListener('change', onCountryChange);
-      var _flTimer=null;
-      function renderCityResultsLive(list){
-        if(!resultsEl) return;
-        resultsEl.innerHTML='';
-        if(!list.length){ setStatus('لا توجد مدينة مطابقة.'); return; }
-        setStatus('اختر المدينة من القائمة.');
-        list.slice(0,8).forEach(function(it){
-          var la=it.lat, lo=it.lng;
-          var div=document.createElement('div');
-          div.style.cssText='background:rgba(0,0,0,0.35);border:1px solid rgba(212,175,55,0.25);border-radius:8px;padding:8px;margin-top:6px;cursor:pointer';
-          div.textContent=it.short+' — '+la+' ، '+lo;
-          div.onclick=function(){
-            if(!isFinite(la)||!isFinite(lo)) return;
-            setCoords(la,lo,it.short);
-            if(cityEl) cityEl.value=it.short;
-            if(resultsEl) resultsEl.innerHTML='';
-            setStatus('تم تحديد المدينة.');
-          };
-          resultsEl.appendChild(div);
-        });
-      }
-      if(cityEl){
-        cityEl.addEventListener('input', function(){
-          var q=String(cityEl.value||'').trim();
-          if(!countryEl || !countryEl.value){ setStatus('اختر الدولة أولا.'); return; }
-          if(_flTimer) clearTimeout(_flTimer);
-          if(q.length<2){ renderCityResults(countryCities); return; }
-          setStatus('جارٍ البحث الحي...');
-          _flTimer=setTimeout(function(){
-            var url='https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&featuretype=settlement&limit=20&accept-language=ar&q='+encodeURIComponent(q+' '+(countryEl.value||''));
-            fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); }).then(function(arr){ var f=window._filterSettlements49(arr); if(!f.length){ renderCityResults(countryCities); return; } renderCityResultsLive(f); }).catch(function(){ renderCityResults(countryCities); });
-          }, 400);
-        });
-      }
-      getCitiesList().then(function(arr){
-        allCities=arr||[];
-        if(!allCities.length){ setStatus('تعذر تحميل قائمة المدن.'); return; }
-        var countries=distinctCountries(allCities);
-        if(countryEl){
-          countryEl.innerHTML='<option value="">اختر الدولة</option>'+countries.map(function(co){ return '<option value="'+co.replace(/"/g,'&quot;')+'">'+co+'</option>'; }).join('');
-        }
-        setStatus('اختر الدولة ثم المدينة.');
-      });
-      var gpsBtn=document.getElementById('njdb-gps');
-      if(gpsBtn){
-        gpsBtn.onclick=function(){
-          setStatus('جارٍ جلب إحداثيات GPS...');
-          if(!navigator.geolocation){ setStatus('GPS غير متوفر في هذا الجهاز.'); return; }
-          navigator.geolocation.getCurrentPosition(function(pos){
-            var la=pos.coords.latitude, lo=pos.coords.longitude;
-            var near=nearestCity(allCities, la, lo);
-            if(near){
-              var co=String(near.country_ar||'');
-              if(countryEl && co){
-                countryEl.value=co;
-                onCountryChange();
-              }
-              setCoords(parseFloat(near.lat), parseFloat(near.lng), near.name||'');
-              if(cityEl) cityEl.value=near.name||'';
-              if(resultsEl) resultsEl.innerHTML='';
-              setStatus('تم تحديد أقرب مدينة.');
-            } else {
-              setCoords(la,lo,'موقع GPS');
-              setStatus('تم جلب إحداثيات GPS. اختر الدولة والمدينة من القائمة.');
-            }
-          }, function(err){
-            setStatus('تعذر جلب GPS: '+(err&&err.message?err.message:String(err)));
-          });
-        };
-      }
-      var buildBtn=document.getElementById('njdb-build');
-      if(buildBtn){
-        buildBtn.onclick=async function(){
-          var country=countryEl?countryEl.value.trim():'';
-          var city=cityEl?cityEl.value.trim():'';
-          if(!country){ setStatus('اختر الدولة من القائمة.'); return; }
-          if(!city){ setStatus('اختر المدينة من القائمة.'); return; }
-          if(!isFinite(chosen.lat)||!isFinite(chosen.lng)){ setStatus('اختر المدينة من القائمة، لا تكتبها كتابة.'); return; }
-          buildBtn.disabled=true;
-          try{
-            var cr=api.create(country, city, chosen.lat, chosen.lng);
-            if(!cr.ok){ setStatus(cr.reason||'تعذر إنشاء الجدول.'); buildBtn.disabled=false; return; }
-            var tb=cr.table;
-            setStatus('جارٍ تعبئة السنة الحالية...');
-            var fr=await api.fillCurrentYearThenBackground(tb.id, function(p){
-              if(p.phase==='current') setStatus('جارٍ تعبئة السنة الحالية...');
-            });
-            if(!fr.ok){ setStatus('تعذر الجلب: '+(fr.reason||'فشل الجلب')); buildBtn.disabled=false; return; }
-            setStatus('تم حفظ السنة الحالية. باقي السنوات تُعبَّأ بالخلفية.');
-            try{ ov.remove(); }catch(e){}
-          }catch(e){ setStatus('فشل: '+(e&&e.message?e.message:String(e))); }
-          buildBtn.disabled=false;
-        };
-      }
-    }catch(e){}
-  }
-  function addGpsToPrayerTab(){
+  /* ===== زر GPS في تبويب الصلاة — نافذة أول تشغيل محذوفة ===== */   function addGpsToPrayerTab(){
     try{
       var toggle=document.getElementById('nj-p-auto-toggle');
       if(!toggle) return;
@@ -9017,12 +8822,10 @@ window._sayeghRenderMoon = function(){
     }catch(e){}
   }
   function init(){
-    try{ showFirstLaunch(); }catch(e){}
     try{ addGpsToPrayerTab(); }catch(e){}
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); }
   else { init(); }
-  window._taqwimDB_showFirstLaunch=showFirstLaunch;
 })();
 </script>
 
