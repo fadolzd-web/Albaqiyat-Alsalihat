@@ -5732,7 +5732,29 @@ async function njP_getTimes(force){
       </div>
      </div>
 
-     <input type="file" id="dm-file-input" accept=".json,application/json" style="display:none;" />
+           <!-- Accordion: Databases -->
+      <div style="margin:12px 12px 0 12px;border:1px solid rgba(212,175,55,0.18);border-radius:14px;overflow:hidden;background:rgba(0,0,0,0.18);">
+       <button id="dm-accordion-db" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 14px;background:linear-gradient(135deg,rgba(212,175,55,0.14),rgba(212,175,55,0.04));border:none;color:#e8d9a0;font-weight:900;font-size:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:8px;"><span style="font-size:18px;">🗄️</span> قواعد البيانات المحفوظة <span id="dm-db-count" style="background:rgba(212,175,55,0.2);padding:3px 8px;border-radius:8px;font-size:11px;color:#d4af37;">...</span></span>
+        <span id="dm-arrow-db" style="transition:transform 0.25s;">▼</span>
+       </button>
+       <div id="dm-content-db" style="display:none;padding:14px;background:rgba(0,0,0,0.15);">
+        <div style="background:rgba(212,175,55,0.07);border:1px solid rgba(212,175,55,0.12);border-radius:12px;padding:10px 12px;display:flex;gap:10px;margin-bottom:12px;">
+         <div style="font-size:16px;">💾</div>
+         <div>
+          <p style="color:#e8d9a0;font-size:11px;margin:0 0 3px 0;font-weight:700;">النجومي: مواقيت + أبراج + هجري — 11 سنة (سنة قبل + 10 بعد)</p>
+          <p style="color:#8ab08a;font-size:11px;margin:0;line-height:1.5;">الصايغ: هجري + طول الشهر + مواقيت + أبراج — سنة واحدة. الحذف يدوي فقط، ولا حذف تلقائي.</p>
+         </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+         <button id="dm-db-add-nj" style="flex:1;padding:11px 8px;border-radius:12px;background:rgba(212,175,55,0.15);color:#e8d9a0;font-weight:800;font-size:12px;border:1px solid rgba(212,175,55,0.3);cursor:pointer;">＋ مدينتي الحالية (نجومي)</button>
+         <button id="dm-db-add-sg" style="flex:1;padding:11px 8px;border-radius:12px;background:rgba(212,175,55,0.15);color:#e8d9a0;font-weight:800;font-size:12px;border:1px solid rgba(212,175,55,0.3);cursor:pointer;">＋ مدينتي الحالية (صايغ)</button>
+        </div>
+        <div id="dm-db-rows"></div>
+        <div id="dm-db-status" style="margin-top:10px;padding:0 2px;font-size:11px;color:#7a9a78;min-height:16px;word-break:break-word;"></div>
+       </div>
+      </div>
+      <input type="file" id="dm-file-input" accept=".json,application/json" style="display:none;" />
      
      <div style="padding:10px 16px 14px 16px;border-top:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.2);display:flex;justify-content:center;">
       <span style="color:#5a7a5a;font-size:10px;">🔒 | accordion</span>
@@ -5765,36 +5787,138 @@ async function njP_getTimes(force){
     var cc=0; try{ var rawC=localStorage.getItem('sayegh_dynamic_cities_v3'); if(rawC) cc=JSON.parse(rawC).length; else { var rawU=localStorage.getItem('_unified_user_cities_v1'); if(rawU) cc=JSON.parse(rawU).length; } }catch(e){}
     var elE=document.getElementById('dm-events-count'); if(elE) elE.textContent=ce+' مضافة';
     var elC=document.getElementById('dm-cities-count'); if(elC) elC.textContent=cc+' مدينة';
+    var elD=document.getElementById('dm-db-count'); if(elD){ var dn=0; try{ dn+=(window._taqwimDB?window._taqwimDB.list().length:0); }catch(e){} try{ dn+=(window._sayeghDB?window._sayeghDB.list().length:0); }catch(e){} elD.textContent=dn+' جدول'; }
    }catch(e){}
   }
 
   function toggleAccordion(which){
    var contentE=document.getElementById('dm-content-events');
    var contentC=document.getElementById('dm-content-cities');
+   var contentD=document.getElementById('dm-content-db');
    var arrowE=document.getElementById('dm-arrow-events');
    var arrowC=document.getElementById('dm-arrow-cities');
+   var arrowD=document.getElementById('dm-arrow-db');
    if(which==='events'){
     var isOpen = contentE.style.display!=='none' && contentE.style.display!=='';
     contentE.style.display=isOpen?'none':'block';
     contentC.style.display='none';
+    if(contentD) contentD.style.display='none';
     if(arrowE) arrowE.style.transform=isOpen?'rotate(0deg)':'rotate(180deg)';
     if(arrowC) arrowC.style.transform='rotate(0deg)';
+    if(arrowD) arrowD.style.transform='rotate(0deg)';
     if(!isOpen) try{ updateCounts(); }catch(e){}
+   }else if(which==='db'){
+    var isOpen = contentD.style.display!=='none' && contentD.style.display!=='';
+    contentD.style.display=isOpen?'none':'block';
+    contentE.style.display='none';
+    contentC.style.display='none';
+    if(arrowD) arrowD.style.transform=isOpen?'rotate(0deg)':'rotate(180deg)';
+    if(arrowE) arrowE.style.transform='rotate(0deg)';
+    if(arrowC) arrowC.style.transform='rotate(0deg)';
+    if(!isOpen) try{ renderDbSection(); updateCounts(); }catch(e){}
    }else{
     var isOpen = contentC.style.display!=='none' && contentC.style.display!=='';
     contentC.style.display=isOpen?'none':'block';
     contentE.style.display='none';
+    if(contentD) contentD.style.display='none';
     if(arrowC) arrowC.style.transform=isOpen?'rotate(0deg)':'rotate(180deg)';
     if(arrowE) arrowE.style.transform='rotate(0deg)';
+    if(arrowD) arrowD.style.transform='rotate(0deg)';
     if(!isOpen) try{ updateCounts(); }catch(e){}
    }
   }
   function switchTab(tab){ toggleAccordion(tab); }
 
+  function dbEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function dbFmtDate(ts){ try{ if(!ts) return ''; return new Date(ts).toLocaleDateString('ar-LB'); }catch(e){ return ''; } }
+  function dbSetStatus(msg){ var el=document.getElementById('dm-db-status'); if(el) el.textContent=msg||''; }
+  function renderDbSection(){
+   var box=document.getElementById('dm-db-rows'); if(!box) return;
+   var rowCss='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(212,175,55,0.15);border-radius:12px;background:rgba(0,0,0,0.2);';
+   var btnCss='padding:7px 10px;border-radius:9px;font-weight:800;font-size:11px;cursor:pointer;border:1px solid rgba(212,175,55,0.3);';
+   var html='';
+   var njTables=[]; try{ njTables=(window._taqwimDB?window._taqwimDB.list():[])||[]; }catch(e){ njTables=[]; }
+   html+='<div style="color:#d4af37;font-weight:900;font-size:12px;margin:4px 0 8px 0;">النجومي — 11 سنة</div>';
+   if(njTables.length===0) html+='<div style="color:#7a9a78;font-size:11px;margin-bottom:12px;">لا جداول بعد.</div>';
+   njTables.forEach(function(tb){
+    var yrs=tb.years||{}; var done=Object.keys(yrs).filter(function(y){ return yrs[y]&&yrs[y].status==='ok'; }).length;
+    html+='<div style="'+rowCss+'"><div style="color:#e8d9a0;font-size:12px;"><b>'+dbEsc(tb.cityName||'')+'</b> — '+dbEsc(tb.country||'')+'<br><span style="color:#8ab08a;font-size:11px;">'+done+' من 11 سنة مكتملة'+(tb.updatedAt?(' — آخر تحديث '+dbFmtDate(tb.updatedAt)):'')+'</span></div><div style="display:flex;gap:6px;"><button data-db-act="nj-fill" data-db-id="'+tb.id+'" style="'+btnCss+'background:rgba(212,175,55,0.18);color:#e8d9a0;">تعبئة</button><button data-db-act="nj-del" data-db-id="'+tb.id+'" style="'+btnCss+'background:rgba(255,80,80,0.12);color:#ff9a9a;">حذف</button></div></div>';
+   });
+   var sgTables=[]; try{ sgTables=(window._sayeghDB?window._sayeghDB.list():[])||[]; }catch(e){ sgTables=[]; }
+   html+='<div style="color:#d4af37;font-weight:900;font-size:12px;margin:10px 0 8px 0;">الصايغ — سنة واحدة</div>';
+   if(sgTables.length===0) html+='<div style="color:#7a9a78;font-size:11px;margin-bottom:4px;">لا جداول بعد.</div>';
+   sgTables.forEach(function(tb){
+    var yrs=tb.years||{}; var keys=Object.keys(yrs);
+    var st=keys.length?('سنة '+keys[0]+' — '+(yrs[keys[0]].count||0)+' يوم'):'بلا سنوات';
+    html+='<div style="'+rowCss+'"><div style="color:#e8d9a0;font-size:12px;"><b>'+dbEsc(tb.name||'')+'</b> — '+dbEsc(tb.country||'')+' ('+dbEsc(tb.code||'')+')<br><span style="color:#8ab08a;font-size:11px;">'+st+(tb.updatedAt?(' — آخر تحديث '+dbFmtDate(tb.updatedAt)):'')+'</span></div><div style="display:flex;gap:6px;"><button data-db-act="sg-fill" data-db-id="'+tb.id+'" style="'+btnCss+'background:rgba(212,175,55,0.18);color:#e8d9a0;">تعبئة</button><button data-db-act="sg-del" data-db-id="'+tb.id+'" style="'+btnCss+'background:rgba(255,80,80,0.12);color:#ff9a9a;">حذف</button></div></div>';
+   });
+   box.innerHTML=html;
+  }
   var accE=rootDiv.querySelector('#dm-accordion-events');
   var accC=rootDiv.querySelector('#dm-accordion-cities');
   if(accE) accE.onclick=function(){ toggleAccordion('events'); };
   if(accC) accC.onclick=function(){ toggleAccordion('cities'); };
+  var accD=rootDiv.querySelector('#dm-accordion-db');
+  if(accD) accD.onclick=function(){ toggleAccordion('db'); };
+  var dbRowsEl=rootDiv.querySelector('#dm-db-rows');
+  if(dbRowsEl) dbRowsEl.onclick=async function(ev){
+   try{
+    var btn=ev.target && ev.target.closest ? ev.target.closest('[data-db-act]') : null;
+    if(!btn) return;
+    var act=btn.getAttribute('data-db-act'); var id=btn.getAttribute('data-db-id');
+    if(act==='nj-del'){
+     var tb=window._taqwimDB?window._taqwimDB.get(id):null;
+     if(!tb) return;
+     if(!confirm('حذف جدول «'+(tb.cityName||'')+'» من قاعدة النجومي؟ لا يمكن التراجع.')) return;
+     window._taqwimDB.remove(id); renderDbSection(); updateCounts(); dbSetStatus('تم حذف الجدول.');
+    } else if(act==='sg-del'){
+     var tb2=window._sayeghDB?window._sayeghDB.get(id):null;
+     if(!tb2) return;
+     if(!confirm('حذف جدول «'+(tb2.name||'')+'» من قاعدة الصايغ؟ لا يمكن التراجع.')) return;
+     window._sayeghDB.remove(id); renderDbSection(); updateCounts(); dbSetStatus('تم حذف الجدول.');
+    } else if(act==='nj-fill'){
+     dbSetStatus('جارٍ تعبئة قاعدة النجومي — السنة الحالية أولا…');
+     var r=await window._taqwimDB.fillCurrentYearThenBackground(id, function(p){ try{ dbSetStatus('جارٍ تعبئة سنة '+p.year+'…'); }catch(e){} });
+     if(!r.ok) dbSetStatus('تعذرت التعبئة: '+(r.reason||'فشل الجلب'));
+     else dbSetStatus('تمت تعبئة السنة الحالية، والباقي يكمل بالخلفية.');
+     renderDbSection(); updateCounts();
+    } else if(act==='sg-fill'){
+     dbSetStatus('جارٍ تعبئة قاعدة الصايغ…');
+     var r2=await window._sayeghDB.fillCurrentYear(id);
+     dbSetStatus(r2.ok?('تمت التعبئة: '+(r2.count||0)+' يوم.'):'تعذرت التعبئة: '+(r2.reason||'فشل الجلب'));
+     renderDbSection(); updateCounts();
+    }
+   }catch(e){ dbSetStatus('خطأ: '+(e&&e.message?e.message:String(e))); }
+  };
+  var dbAddNj=rootDiv.querySelector('#dm-db-add-nj');
+  if(dbAddNj) dbAddNj.onclick=async function(){
+   try{
+    var pin=null; try{ pin=(window._v19_nojumiBridge && window._v19_nojumiBridge.getPin)?window._v19_nojumiBridge.getPin():null; }catch(e){ pin=null; }
+    if(!pin || !isFinite(pin.lat) || !isFinite(pin.lng)){ dbSetStatus('لا توجد مدينة حالية للنجومي. اختر دبوسا أولا.'); return; }
+    var cr=window._taqwimDB.create(pin.country||'', pin.name||'', pin.lat, pin.lng);
+    if(!cr.ok && cr.needDelete){ dbSetStatus('قاعدة النجومي ممتلئة (5 مدن) — احذف مدينة أولا.'); return; }
+    if(!cr.ok){ dbSetStatus('تعذر الإضافة: '+(cr.reason||'')); return; }
+    dbSetStatus(cr.existed?'المدينة موجودة أصلا. جارٍ التعبئة…':'تمت إضافة المدينة. جارٍ التعبئة…');
+    await window._taqwimDB.fillCurrentYearThenBackground(cr.table.id, function(p){ try{ dbSetStatus('جارٍ تعبئة سنة '+p.year+'…'); }catch(e){} });
+    dbSetStatus('تمت تعبئة السنة الحالية، والباقي يكمل بالخلفية.');
+    renderDbSection(); updateCounts();
+   }catch(e){ dbSetStatus('خطأ: '+(e&&e.message?e.message:String(e))); }
+  };
+  var dbAddSg=rootDiv.querySelector('#dm-db-add-sg');
+  if(dbAddSg) dbAddSg.onclick=async function(){
+   try{
+    var code=''; try{ code=window.getCurrentSayeghCode?window.getCurrentSayeghCode():(window._selectedSayeghCode||'107'); }catch(e){ code='107'; }
+    var list=(window._sayeghCities&&window._sayeghCities.length?window._sayeghCities:(window.MASTER_CITIES||window.MASTER_CITIES_FALLBACK||[]));
+    var found=null; for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ found=list[i]; break; } }
+    var cr2=window._sayeghDB.create(code, found?found.name:'', found?found.country_ar:'', found?found.lat:0, found?found.lng:0);
+    if(!cr2.ok && cr2.needDelete){ dbSetStatus('قاعدة الصايغ ممتلئة (5 مدن) — احذف مدينة أولا.'); return; }
+    if(!cr2.ok){ dbSetStatus('تعذر الإضافة: '+(cr2.reason||'')); return; }
+    dbSetStatus(cr2.existed?'المدينة موجودة أصلا. جارٍ التعبئة…':'تمت إضافة المدينة. جارٍ التعبئة…');
+    var r3=await window._sayeghDB.fillCurrentYear(cr2.table.id);
+    dbSetStatus(r3.ok?('تمت التعبئة: '+(r3.count||0)+' يوم.'):'تعذرت التعبئة: '+(r3.reason||'فشل الجلب'));
+    renderDbSection(); updateCounts();
+   }catch(e){ dbSetStatus('خطأ: '+(e&&e.message?e.message:String(e))); }
+  };
   // backward compat for old tab ids if exist
   var oldTabE=rootDiv.querySelector('#dm-tab-events'); if(oldTabE) oldTabE.onclick=function(){ toggleAccordion('events'); };
   var oldTabC=rootDiv.querySelector('#dm-tab-cities'); if(oldTabC) oldTabC.onclick=function(){ toggleAccordion('cities'); };
@@ -5997,6 +6121,146 @@ async function njP_getTimes(force){
  }
 })();
 </script>
+
+
+<script> /* ===== قاعدة الصايغ — كتلة مستقلة جديدة ===== */
+ /* القاعدة: لحد 5 جداول. كل جدول = مدينة الصايغ + رمزها. كل يوم = هجري + مواقيت صلاة + برج. */
+ /* المدى: سنة ميلادية واحدة (الحالية). المصدر فقط: سيرفر الصايغ. لا حساب محلي ولا أرقام مخترعة. */
+ /* التخزين: localStorage. لا حذف تلقائي. الحفظ بعد نجاح الجلب فقط، والفشل لا يمسح السليم. */
+ (function(){
+  if(window._sayeghDB) return;
+  var DB_KEY='sayegh_db_v1';
+  var MAX_TABLES=5;
+  var API_BASE='https://api.sayeghcalendar.com';
+  var BORJ_MAP_KEY='_sayeghMoonBorjMap';
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function loadDB(){ try{ var s=localStorage.getItem(DB_KEY); if(!s) return {version:1,tables:[],activeTableId:null}; var o=JSON.parse(s); if(!o||!Array.isArray(o.tables)) return {version:1,tables:[],activeTableId:null}; return o; }catch(e){ return {version:1,tables:[],activeTableId:null}; } }
+  function saveDB(db){ try{ localStorage.setItem(DB_KEY, JSON.stringify(db)); return true; }catch(e){ return false; } }
+  function newId(){ try{ return 'sg_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*100000).toString(36); }catch(e){ return 'sg_'+Date.now(); } }
+  function findTable(db, code){ for(var i=0;i<db.tables.length;i++){ if(String(db.tables[i].code)===String(code)) return db.tables[i]; } return null; }
+  var HIJRI_NAMES=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  function parseHijri(dayObj){
+    try{
+      var raw=String(dayObj.hijriDate!=null?dayObj.hijriDate:'').trim();
+      var m=raw.match(/^(14\d{2})[\/\-](\d{1,2})[\/\-](\d{1,2})$/)||raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](14\d{2})$/);
+      var day=null, mo=null, yr=null;
+      if(m){
+        if(m[1].length===4){ yr=parseInt(m[1],10); mo=parseInt(m[2],10); day=parseInt(m[3],10); }
+        else { day=parseInt(m[1],10); mo=parseInt(m[2],10); yr=parseInt(m[3],10); }
+      } else {
+        day=parseInt((raw.match(/^\s*\d+/)||[''])[0],10); if(isNaN(day)) day=null;
+        var yrm=raw.match(/14\d\d/); yr=yrm?parseInt(yrm[0],10):null;
+        var mName=String(dayObj.hijriMonthAr||dayObj.hijriMonth||'');
+        for(var k=0;k<HIJRI_NAMES.length;k++){ if(mName && mName.indexOf(HIJRI_NAMES[k])!==-1){ mo=k+1; break; } }
+      }
+      var moName=(mo&&mo>=1&&mo<=12)?HIJRI_NAMES[mo-1]:String(dayObj.hijriMonthAr||dayObj.hijriMonth||'');
+      var text=raw||((day!=null&&moName)?(day+' '+moName+(yr?(' '+yr):'')):'');
+      return {text:text, day:day, month:mo, monthName:moName, year:yr};
+    }catch(e){ return {text:'', day:null, month:null, monthName:'', year:null}; }
+  }
+  async function fetchCityJson(code){
+    var url=API_BASE+'/city/'+encodeURIComponent(code);
+    try{
+      if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
+        var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url, headers:{Accept:'application/json'}, connectTimeout:20000, readTimeout:20000, responseType:'json'});
+        if(r && r.status>=200 && r.status<300 && r.data) return (typeof r.data==='string')?JSON.parse(r.data):r.data;
+      }
+    }catch(e){}
+    try{
+      var res=await fetch(url, {headers:{'Accept':'application/json'}, cache:'no-store'});
+      if(res && res.ok) return await res.json();
+    }catch(e){}
+    return null;
+  }
+  async function fetchBorjMap(){
+    try{
+      var m=window[BORJ_MAP_KEY];
+      if(m && Object.keys(m).length>0) return m;
+      if(typeof window._sayeghFetchMoonBorj==='function'){ try{ await window._sayeghFetchMoonBorj(); }catch(e){} }
+      return window[BORJ_MAP_KEY]||{};
+    }catch(e){ return {}; }
+  }
+  async function fillYearInternal(tb, gy){
+    var j=await fetchCityJson(tb.code);
+    if(!j || !Array.isArray(j.months) || j.months.length===0) return {ok:false, reason:'تعذر جلب مدينة الصايغ.'};
+    var borjMap=await fetchBorjMap();
+    var days={}; var groups={}; var count=0;
+    for(var i=0;i<j.months.length;i++){
+      var mObj=j.months[i]||{}; var gm=parseInt(mObj.month,10); if(isNaN(gm)||gm<1||gm>12) continue;
+      var arr=mObj.days||[];
+      for(var k=0;k<arr.length;k++){
+        var d=arr[k]||{}; var gd=parseInt(d.day,10); if(isNaN(gd)||gd<1||gd>31) continue;
+        var key=gy+'-'+pad2(gm)+'-'+pad2(gd);
+        var hj=parseHijri(d);
+        if(hj.day==null || !hj.month || !hj.year) continue;
+        var pr=null; try{ pr=(window._sayeghMapDayToPrayers)?window._sayeghMapDayToPrayers(d):null; }catch(e){ pr=null; }
+        var borj=borjMap[key]||borjMap[pad2(gm)+'-'+pad2(gd)]||'';
+        days[key]={hijri:hj.text, hijriDay:hj.day, hijriMonth:hj.month, hijriMonthName:hj.monthName, hijriYear:hj.year, prayers:pr, borj:borj};
+        var gk=hj.year+'|'+hj.month;
+        if(!groups[gk]) groups[gk]={hy:hj.year, hm:hj.month, hmName:hj.monthName, days:{}, count:0};
+        groups[gk].days[hj.day]=true; groups[gk].count++;
+        count++;
+      }
+    }
+    if(count===0) return {ok:false, reason:'السيرفر رجع بلا أيام.'};
+    var months=[];
+    Object.keys(groups).forEach(function(gk){
+      var g=groups[gk];
+      var nextHy=g.hm===12?g.hy+1:g.hy; var nextHm=g.hm===12?1:g.hm+1;
+      var nextKey=nextHy+'|'+nextHm;
+      var complete=!!(g.days[1] && groups[nextKey] && groups[nextKey].days[1]);
+      months.push({hy:g.hy, hm:g.hm, hmName:g.hmName, len:g.count, complete:complete});
+    });
+    months.sort(function(a,b){ return (a.hy-b.hy)||(a.hm-b.hm); });
+    return {ok:true, days:days, months:months, count:count};
+  }
+  var api={
+    key:DB_KEY,
+    maxTables:MAX_TABLES,
+    list:function(){ return loadDB().tables; },
+    get:function(id){ var db=loadDB(); for(var i=0;i<db.tables.length;i++){ if(db.tables[i].id===id) return db.tables[i]; } return null; },
+    setActive:function(id){ var db=loadDB(); db.activeTableId=id; saveDB(db); return true; },
+    create:function(code, name, country, lat, lng){
+      var db=loadDB();
+      var existing=findTable(db, code);
+      if(existing){ db.activeTableId=existing.id; saveDB(db); return {ok:true, table:existing, existed:true}; }
+      if(db.tables.length>=MAX_TABLES) return {ok:false, reason:'وصلت إلى الحد الأقصى: 5 جداول. احذف جدولا يدويا قبل إضافة جدول جديد.', needDelete:true};
+      var tb={id:newId(), code:String(code), name:String(name||'').trim(), country:String(country||'').trim(), lat:parseFloat(lat), lng:parseFloat(lng), createdAt:Date.now(), updatedAt:Date.now(), years:{}};
+      db.tables.push(tb); db.activeTableId=tb.id;
+      if(!saveDB(db)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
+      return {ok:true, table:tb, existed:false};
+    },
+    remove:function(id){
+      var db=loadDB();
+      db.tables=db.tables.filter(function(x){ return x.id!==id; });
+      if(db.activeTableId===id) db.activeTableId=db.tables.length?db.tables[0].id:null;
+      saveDB(db); return true;
+    },
+    getDay:function(tableId, gy, gm, gd){
+      var tb=api.get(tableId); if(!tb) return null;
+      var key=gy+'-'+pad2(gm)+'-'+pad2(gd);
+      var yObj=tb.years[String(gy)]; if(!yObj||!yObj.days) return null;
+      return yObj.days[key]||null;
+    },
+    fillYear:async function(tableId, gy){
+      var db=loadDB(); var tb=null;
+      for(var i=0;i<db.tables.length;i++){ if(db.tables[i].id===tableId) tb=db.tables[i]; }
+      if(!tb) return {ok:false, reason:'الجدول غير موجود.'};
+      var r=await fillYearInternal(tb, gy);
+      if(!r.ok) return r;
+      var db2=loadDB(); var tb2=null;
+      for(var j=0;j<db2.tables.length;j++){ if(db2.tables[j].id===tableId) tb2=db2.tables[j]; }
+      if(!tb2) return {ok:false, reason:'الجدول غير موجود.'};
+      tb2.years[String(gy)]={status:'ok', days:r.days, months:r.months, count:r.count, updatedAt:Date.now()};
+      tb2.updatedAt=Date.now();
+      if(!saveDB(db2)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
+      return r;
+    },
+    fillCurrentYear:async function(tableId){ return api.fillYear(tableId, new Date().getFullYear()); }
+  };
+  window._sayeghDB=api;
+ })();
+ </script>
 
 
 <script>
@@ -8298,7 +8562,7 @@ window._sayeghRenderMoon = function(){
   function yearRange(){
     var cy=new Date().getFullYear();
     var arr=[];
-    for(var y=cy-5;y<=cy+5;y++) arr.push(y);
+    for(var y=cy-1;y<=cy+10;y++) arr.push(y);
     return arr;
   }
   async function fetchRangeSingle(lat,lng,startStr,endStr,zoneName){
