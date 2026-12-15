@@ -150,6 +150,7 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
     try{ FINAL = JSON.parse(existing); }catch(e){ localStorage.setItem('taqweem_final_unified',JSON.stringify(FINAL)); }
    }
   }catch(e){}
+  try{var _cn=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];var _hmn=_cn[((parseInt(FINAL.hm,10)||2)-1+12)%12]||FINAL.hmn||'صفر المظفر';FINAL.hmn=_hmn;FINAL.hmName=_hmn;FINAL.finalStr=FINAL.hd+' '+_hmn+' '+FINAL.hy+' هـ';FINAL.dt=FINAL.finalStr;try{localStorage.setItem('taqweem_final_unified',JSON.stringify(FINAL));}catch(e){}}catch(e){}
   window.FINAL_HIJRI=FINAL;
   /* v4: toWesternDigits القانوني في الأعلى (سطر 9) - حُذف التكرار */
   window.wd=window.toWesternDigits;
@@ -285,7 +286,7 @@ html,body{background:#0a1f14;margin:0;padding:0;min-height:100vh}
  }catch(e){}
  
  // 4. fallback ديناميكي
- window.getFallbackHijri=function(){ try{ let h=window.getFinalHijri?window.getFinalHijri():null; if(h) return h.finalStr; }catch{} return '28 صفر 1448 هـ'; };
+ window.getFallbackHijri=function(){ try{ let h=window.getFinalHijri?window.getFinalHijri():null; if(h) return h.finalStr; }catch{} return '28 صفر المظفر 1448 هـ'; };
  // 6. تنظيف deletedIds
  try{
   let del=localStorage.getItem('deletedIds_v2');
@@ -362,8 +363,8 @@ html,body{background:#0a1f14;margin:0;padding:0;min-height:100vh}
 try{
  window.In = function(n,e){return n;};
  window.Sa = function(n){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} return FINAL?{hy:FINAL.hy,hm:FINAL.hm,hd:FINAL.hd}:null;};
- window._i = function(n){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} if(!FINAL)FINAL={hd:28,hm:2,hy:1448,hmn:"صفر المظفر"}; return {hy:FINAL.hy,hm:FINAL.hm,hd:FINAL.hd,hmName:FINAL.hmn};};
- window.ka = function(n){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} return FINAL?FINAL.dt:"28 صفر المظفر 1448 هـ";};
+ window._i = function(n){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} if(!FINAL)FINAL={hd:28,hm:2,hy:1448,hmn:"صفر المظفر"}; let _cn=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام']; let _hmn=_cn[((parseInt(FINAL.hm,10)||2)-1+12)%12]||FINAL.hmn||'صفر المظفر'; return {hy:FINAL.hy,hm:FINAL.hm,hd:FINAL.hd,hmName:_hmn};};
+ window.ka = function(n){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} if(!FINAL) return "28 صفر المظفر 1448 هـ"; let _cn=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام']; let _hmn=_cn[((parseInt(FINAL.hm,10)||2)-1+12)%12]||FINAL.hmn||'صفر المظفر'; return FINAL.hd+' '+_hmn+' '+FINAL.hy+' هـ';};
  window.$r = function(n){try{return n.toLocaleDateString("ar-LB");}catch{return "";}};
  window.$e = function(n,e,r){let FINAL=null;try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){} let base=new Date(); return new Date(base.getFullYear(),base.getMonth(),base.getDate()-(FINAL?FINAL.hd-(r||1):0));};
  window.ir = function(n){try{return{day:n.getDate(),month:n.getMonth()+1};}catch{return{day:1,month:1}};};
@@ -424,7 +425,7 @@ try{
     var hd=parseInt(d.hijriDay,10), hm=parseInt(d.hijriMonth,10), hy=parseInt(d.hijriYear,10);
     if(!hd||!hm||!hy) return null;
     var names=window.hijriMonthsCanonical||[];
-    var hmn=d.hijriMonthName||(window.hijriMonthsCanonical||[])[(hm-1+12)%12]||names[(hm-1+12)%12]||'';
+    var hmn=(window.hijriMonthsCanonical||[])[(hm-1+12)%12]||d.hijriMonthName||names[(hm-1+12)%12]||'';
     var fs=hd+' '+hmn+' '+hy+' هـ';
     return {hd:hd, hm:hm, hy:hy, hmName:hmn, hmn:hmn, borj:d.borj||'', src:src, finalStr:fs, dt:fs};
   }
@@ -1189,7 +1190,7 @@ ev.id
  }
 
  function getMonthName(m){
-  let names=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  let names=(window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام']);
   return names[m-1]||m;
  }
 
@@ -2440,7 +2441,7 @@ window._sayeghHijriMonthLen = function(hm, hy){
 
 window.buildUnifiedFinalObj = function(hd, hm, hy, hmn){
  var canonical = window.hijriMonthsCanonical;
- var name = hmn || canonical[(hm-1+12)%12] || 'صفر المظفر';
+ var name = (canonical||[])[(hm-1+12)%12] || hmn || 'صفر المظفر';
  var cleanHd = parseInt(hd)||hd;
  var cleanHy = parseInt(hy)||hy;
  var str = cleanHd + ' ' + name + ' ' + cleanHy;
@@ -3944,12 +3945,12 @@ let fetching=false;
        <div class="sayegh-row" style="margin-top:12px"><button class="sayegh-btn" id="nj-p-share-img" style="flex:1;background:linear-gradient(135deg,#0f3218,#132a1a);border:1px solid rgba(212,175,55,0.4);color:#d4af37">📸 مشاركة كصورة</button></div>
      </div>
      <div id="nj-p-view-month" style="display:none">
-       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">السنة</label><select id="nj-p-year-select-month" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
+       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
        <div id="nj-p-month-status" class="prayer-status" style="display:none"></div>
        <div id="nj-p-month-cards"></div>
      </div>
      <div id="nj-p-view-year" style="display:none">
-       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select-year" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">السنة</label><select id="nj-p-year-select" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
+       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select-year" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
        <div id="nj-p-year-status" class="prayer-status" style="display:none"></div>
        <div id="nj-p-year-cards"></div>
      </div>
@@ -4445,8 +4446,8 @@ async function njP_getTimes(force){
        var prevM=(njP_monthSelect && njP_monthSelect.value) ? njP_monthSelect.value : String(curM);
        var prevY=(njP_yearSelectMonth && njP_yearSelectMonth.value) ? njP_yearSelectMonth.value : ((njP_yearSelect && njP_yearSelect.value) ? njP_yearSelect.value : String(curY));
        if(NJP_YEARS.indexOf(parseInt(prevY,10))===-1) prevY=String(curY);
-       if(njP_monthSelect){ njP_monthSelect.innerHTML=''; NJP_MONTH_NAMES.forEach(function(nm,idx){ if(!idx) return; var o=document.createElement('option'); o.value=String(idx); o.textContent=nm; if(String(idx)===String(prevM)) o.selected=true; njP_monthSelect.appendChild(o); }); }
-       if(njP_monthSelectYear){ njP_monthSelectYear.innerHTML=''; NJP_MONTH_NAMES.forEach(function(nm,idx){ if(!idx) return; var o=document.createElement('option'); o.value=String(idx); o.textContent=nm; if(String(idx)===String(prevM)) o.selected=true; njP_monthSelectYear.appendChild(o); }); }
+       if(njP_monthSelect){ njP_monthSelect.innerHTML=''; NJP_MONTH_NAMES.forEach(function(nm,idx){ if(!idx) return; var o=document.createElement('option'); o.value=String(idx); o.textContent=nm+' '+curY; if(String(idx)===String(prevM)) o.selected=true; njP_monthSelect.appendChild(o); }); }
+       if(njP_monthSelectYear){ njP_monthSelectYear.innerHTML=''; NJP_MONTH_NAMES.forEach(function(nm,idx){ if(!idx) return; var o=document.createElement('option'); o.value=String(idx); o.textContent=nm+' '+curY; if(String(idx)===String(prevM)) o.selected=true; njP_monthSelectYear.appendChild(o); }); }
        [njP_yearSelectMonth, njP_yearSelect].forEach(function(sel){ if(!sel) return; sel.innerHTML=''; NJP_YEARS.forEach(function(yy){ var o=document.createElement('option'); o.value=String(yy); o.textContent=String(yy); if(String(yy)===String(prevY)) o.selected=true; sel.appendChild(o); }); });
        if(njP_monthSelect && !njP_monthSelect._njBound){ njP_monthSelect._njBound=true; njP_monthSelect.addEventListener('change', function(){ njP_monthLoadedKey=''; njP_loadMonth(); }); }
        if(njP_yearSelectMonth && !njP_yearSelectMonth._njBound){ njP_yearSelectMonth._njBound=true; njP_yearSelectMonth.addEventListener('change', function(){ try{ if(njP_yearSelect) njP_yearSelect.value=njP_yearSelectMonth.value; }catch(e){} njP_monthLoadedKey=''; njP_loadMonth(); }); }
@@ -6018,7 +6019,7 @@ async function njP_getTimes(force){
        var d=days[key]||{};
        if(d.hijriDay==null || !d.hijriMonth || !d.hijriYear) return;
        var gk=d.hijriYear+'|'+d.hijriMonth;
-       if(!groups[gk]) groups[gk]={hy:d.hijriYear, hm:d.hijriMonth, hmName:(d.hijriMonthName||(window.hijriMonthsCanonical||[])[(d.hm-1+12)%12]||''), days:{}, count:0};
+       if(!groups[gk]) groups[gk]={hy:d.hijriYear, hm:d.hijriMonth, hmName:((window.hijriMonthsCanonical||[])[(d.hijriMonth-1+12)%12]||d.hijriMonthName||''), days:{}, count:0};
        groups[gk].days[d.hijriDay]=true; groups[gk].count++;
      });
      var months=[];
@@ -7907,7 +7908,7 @@ window._sayeghRenderMoon = function(){
         var st = window._calParseMiladi(src[i].start);
         if(!st) return null;
         var en = window._calAddDays(st, src[i].len-1);
-        out.push({ n: src[i].n, name: src[i].name, len: src[i].len, start: st, end: en, source: 'أم القرى' });
+        out.push({ n: src[i].n, name: (window.hijriMonthsCanonical||[])[src[i].n-1] || src[i].name, len: src[i].len, start: st, end: en, source: 'أم القرى' });
       }
       return out;
     }catch(e){ return null; }
@@ -9086,7 +9087,7 @@ var hijriCmp = (!_sgN||!_njN) ? 'لا يمكن المقارنة — يوم نا�
           if(gm!==mi) continue;
           var d=yObj.days[key]||{};
           var p=d.prayers||{};
-          var hmName=d.hijriMonthName||'';
+          var hmName=(function(n){try{var m=window.hijriMonthsMap||{};var i=m[String(n||'').trim()];var c=window.hijriMonthsCanonical||[];return c[i]||n||'';}catch(e){return n||'';}})(d.hijriMonthName);
           var dayObj={
             day: gd,
             date: yy+'/'+pad2(gm)+'/'+pad2(gd),
@@ -9149,12 +9150,13 @@ var hijriCmp = (!_sgN||!_njN) ? 'لا يمكن المقارنة — يوم نا�
       for(var k=0;k<keys.length;k++){
         var d=yObj.days[keys[k]]||{};
         if(d.hijriDay==null || !d.hijriMonthName || d.hijriYear==null) continue;
+        var _hmnCanon=(function(n){try{var m=window.hijriMonthsMap||{};var i=m[String(n||'').trim()];var c=window.hijriMonthsCanonical||[];return c[i]||n||'';}catch(e){return n||'';}})(d.hijriMonthName);
         days.push({
           hijri_day: d.hijriDay,
           hijri_year: d.hijriYear,
-          hijri_month_ar: d.hijriMonthName,
-          hijriMonthAr: d.hijriMonthName,
-          hijriMonth: d.hijriMonthName,
+          hijri_month_ar: _hmnCanon,
+          hijriMonthAr: _hmnCanon,
+          hijriMonth: _hmnCanon,
           miladi_date: keys[k].replace(/-/g,'/'),
           date: keys[k].replace(/-/g,'/')
         });
