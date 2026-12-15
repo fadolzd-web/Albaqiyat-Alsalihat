@@ -424,7 +424,7 @@ try{
     var hd=parseInt(d.hijriDay,10), hm=parseInt(d.hijriMonth,10), hy=parseInt(d.hijriYear,10);
     if(!hd||!hm||!hy) return null;
     var names=window.hijriMonthsCanonical||[];
-    var hmn=names[(hm-1+12)%12]||d.hijriMonthName||'';
+    var hmn=d.hijriMonthName||(window.hijriMonthsCanonical||[])[(hm-1+12)%12]||names[(hm-1+12)%12]||'';
     var fs=hd+' '+hmn+' '+hy+' هـ';
     return {hd:hd, hm:hm, hy:hy, hmName:hmn, hmn:hmn, borj:d.borj||'', src:src, finalStr:fs, dt:fs};
   }
@@ -1825,42 +1825,7 @@ function saveCities(arr){
 window./* V74: تعبئة مدينة واحدة — القاعدتان موجودتان بلا قسم إدارة. القاعدة: عبّئ الجديدة أولاً، وإذا نجحت احذف القديمة. */
 window._refillSingleCityDatabases = async function(kind, target){
   try{
-    /* V102: الصايغ ونجومي بالتوازي — تُطلق تعبئة نجومي أولاً كوعد، ثم تُعبَّأ الصايغ، ثم يُنتظر الاثنان. فشل أحدهما لا يمنع الآخر. */
-    var _njPromise=null;
-    try{ _njPromise=(async function(){
-/* --- قاعدة مركز البحوث: لمدينة التطبيق فقط — الدبوس جلب حي ولا يمسّها --- */
-    if(window._taqwimDB){
-      var njTarget = null;
-      if(kind==='sayegh') njTarget = target;
-      if(njTarget && isFinite(njTarget.lat) && isFinite(njTarget.lng) && (Number(njTarget.lat)!==0 || Number(njTarget.lng)!==0)){
-        var nj = window._taqwimDB;
-        var njList = []; try{ njList = nj.list()||[]; }catch(e){ njList=[]; }
-        /* V90: جدول الزومبي 0 ، 0 لا يُحذف — تُحدَّث إحداثياته في مكانه إلى الهدف الصحيح، ثم يُعبَّأ من جديد فتُستبدل بيانات خط الاستواء. */
-        try{ for(var _zi=0;_zi<njList.length;_zi++){ var _zt=njList[_zi]; if(_zt && Number(_zt.lat)===0 && Number(_zt.lng)===0 && nj.updateCoords){ nj.updateCoords(_zt.id, njTarget.lat, njTarget.lng); break; } } njList = nj.list()||[]; }catch(e){}
-        var njExisting = null;
-        for(var m=0;m<njList.length;m++){ var tb=njList[m]; if(tb && Number(tb.lat)===Number(njTarget.lat) && Number(tb.lng)===Number(njTarget.lng)){ njExisting=tb; break; } }
-        var njOk = false;
-        if(njExisting){
-          try{ var r3 = await nj.fillCurrentYearThenBackground(njExisting.id, null); njOk = !!(r3 && r3.ok); }catch(e){ njOk=false; }
-        } else {
-          var cr2 = null;
-          try{ cr2 = nj.create(njTarget.country||'', njTarget.name||'', njTarget.lat, njTarget.lng); }catch(e){ cr2=null; }
-          if(cr2 && !cr2.ok && cr2.needDelete){
-            try{ var olds2 = nj.list()||[]; if(olds2.length) nj.remove(olds2[0].id); }catch(e){}
-            try{ cr2 = nj.create(njTarget.country||'', njTarget.name||'', njTarget.lat, njTarget.lng); }catch(e){ cr2=null; }
-          }
-          if(cr2 && cr2.ok && cr2.table){
-            try{ var r4 = await nj.fillCurrentYearThenBackground(cr2.table.id, null); njOk = !!(r4 && r4.ok); }catch(e){ njOk=false; }
-          }
-        }
-        if(njOk){
-          try{ var after2 = nj.list()||[]; for(var p=0;p<after2.length;p++){ if(!(Number(after2[p].lat)===Number(njTarget.lat) && Number(after2[p].lng)===Number(njTarget.lng))) nj.remove(after2[p].id); } }catch(e){}
-        }
-      }
-    }
-  }
-  })(); }catch(e){ _njPromise=Promise.resolve(); }
-/* --- قاعدة الصايغ: فقط عند تغيير مدينة الصايغ --- */
+    /* --- قاعدة الصايغ: فقط عند تغيير مدينة الصايغ --- */
     if(kind==='sayegh' && window._sayeghDB && target && target.code){
       var api = window._sayeghDB;
       var sgList = []; try{ sgList = api.list()||[]; }catch(e){ sgList=[]; }
@@ -1893,12 +1858,39 @@ window._refillSingleCityDatabases = async function(kind, target){
         window._sayeghLastFillReason = sgReason || '';
          try{ var st = document.getElementById('sayegh-beirut-status'); if(st) st.textContent = 'تعذرت تعبئة قاعدة تقويم الصايغ — ' + (sgReason || 'تحقق من الاتصال ثم غيّر المدينة مجدداً.'); }catch(e){}
     }
-    
-    /* V102: عرض الصايغ فور وصوله — إعادة رسم على وصول السنة الحالية من الصايغ، بلا انتظار نجومي. */
     try{ if(sgOk) window.dispatchEvent(new Event('sayegh-fill-ready')); }catch(e){}
-    /* V102: انتظار تعبئة نجومي (المرحلة الأولى + إطلاق الخلفية). */
-    try{ await _njPromise; }catch(e){}
-}catch(e){}
+    /* --- قاعدة مركز البحوث: لمدينة التطبيق فقط — الدبوس جلب حي ولا يمسّها --- */
+    if(window._taqwimDB){
+      var njTarget = null;
+      if(kind==='sayegh') njTarget = target;
+      if(njTarget && isFinite(njTarget.lat) && isFinite(njTarget.lng) && (Number(njTarget.lat)!==0 || Number(njTarget.lng)!==0)){
+        var nj = window._taqwimDB;
+        var njList = []; try{ njList = nj.list()||[]; }catch(e){ njList=[]; }
+        /* V90: جدول الزومبي 0 ، 0 لا يُحذف — تُحدَّث إحداثياته في مكانه إلى الهدف الصحيح، ثم يُعبَّأ من جديد فتُستبدل بيانات خط الاستواء. */
+        try{ for(var _zi=0;_zi<njList.length;_zi++){ var _zt=njList[_zi]; if(_zt && Number(_zt.lat)===0 && Number(_zt.lng)===0 && nj.updateCoords){ nj.updateCoords(_zt.id, njTarget.lat, njTarget.lng); break; } } njList = nj.list()||[]; }catch(e){}
+        var njExisting = null;
+        for(var m=0;m<njList.length;m++){ var tb=njList[m]; if(tb && Number(tb.lat)===Number(njTarget.lat) && Number(tb.lng)===Number(njTarget.lng)){ njExisting=tb; break; } }
+        var njOk = false;
+        if(njExisting){
+          try{ var r3 = await nj.fillCurrentYearThenBackground(njExisting.id, null); njOk = !!(r3 && r3.ok); }catch(e){ njOk=false; }
+        } else {
+          var cr2 = null;
+          try{ cr2 = nj.create(njTarget.country||'', njTarget.name||'', njTarget.lat, njTarget.lng); }catch(e){ cr2=null; }
+          if(cr2 && !cr2.ok && cr2.needDelete){
+            try{ var olds2 = nj.list()||[]; if(olds2.length) nj.remove(olds2[0].id); }catch(e){}
+            try{ cr2 = nj.create(njTarget.country||'', njTarget.name||'', njTarget.lat, njTarget.lng); }catch(e){ cr2=null; }
+          }
+          if(cr2 && cr2.ok && cr2.table){
+            try{ var r4 = await nj.fillCurrentYearThenBackground(cr2.table.id, null); njOk = !!(r4 && r4.ok); }catch(e){ njOk=false; }
+          }
+        }
+        if(njOk){
+          try{ var after2 = nj.list()||[]; for(var p=0;p<after2.length;p++){ if(!(Number(after2[p].lat)===Number(njTarget.lat) && Number(after2[p].lng)===Number(njTarget.lng))) nj.remove(after2[p].id); } }catch(e){}
+        }
+      }
+    }
+  }
+  }catch(e){}
 };
 /* V79 — الخطوة 4: التحقق من القاعدتين مع السيرفرين. بلا مؤقتات: يُستدعى عند الفتح/العودة/الزر، والاستحقاق يُحسب من طابع زمني: يوم هجري 28/29/30 ← كل 30 دقيقة، غيرها ← كل 24 ساعة. يجلب السنة كاملة (السيرفر لا يعطي يوماً واحداً)، يقارن يوماً بيوم، ويكتب فقط الأيام المتغيرة. الفشل لا يمسّ السليم ولا يحدّث الطابع. */
   window._verifyDatabases = async function(opts){
@@ -1956,14 +1948,7 @@ window._refillForCurrentSayeghCity = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
-    if(!city){
-      /* المدينة غير موجودة في القائمة المحمّلة بعد (الكاش فارغ وcities.json لم يكتمل): أعد المحاولة مرة واحدة بعد اكتمال جلب المدن، بدل العودة الصامتة بلا تعبئة. */
-      if(!window._cityLookupRetry){
-        window._cityLookupRetry=true;
-        try{ Promise.resolve(fetchMasterCities()).then(function(){ try{ if(window._refillForCurrentSayeghCity) window._refillForCurrentSayeghCity(); }catch(e){} }); }catch(e){}
-      }
-      return;
-    }
+    if(!city){ if(window._refillRetryTimer) clearTimeout(window._refillRetryTimer); window._refillRetryTimer=setTimeout(function(){ if(window._refillForCurrentSayeghCity) window._refillForCurrentSayeghCity(); },2500); return; }
     if(window._refillSingleCityDatabases) window._refillSingleCityDatabases('sayegh', {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0});
   }catch(e){}
 };
@@ -1975,14 +1960,7 @@ window._fillSingleCityOnFirstOpen = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
-    if(!city){
-      /* المدينة غير موجودة في القائمة المحمّلة بعد (الكاش فارغ وcities.json لم يكتمل): أعد المحاولة مرة واحدة بعد اكتمال جلب المدن، بدل العودة الصامتة بلا جداول. */
-      if(!window._cityLookupRetry){
-        window._cityLookupRetry=true;
-        try{ Promise.resolve(fetchMasterCities()).then(function(){ try{ if(window._fillSingleCityOnFirstOpen) window._fillSingleCityOnFirstOpen(); }catch(e){} }); }catch(e){}
-      }
-      return;
-    }
+    if(!city){ if(window._firstOpenRetryTimer) clearTimeout(window._firstOpenRetryTimer); window._firstOpenRetryTimer=setTimeout(function(){ if(window._fillSingleCityOnFirstOpen) window._fillSingleCityOnFirstOpen(); },2500); return; }
     var target = {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0};
     /* هل قاعدة الصايغ ناقصة مدينة اليوم؟ */
     var needSayegh = true;
@@ -2260,7 +2238,7 @@ window.renderSayeghCities=function(){
 
 window.updateSayeghPreview=function(){var code=window._selectedSayeghCode||'236';var disp=document.getElementById('sayegh-city-name-display');if(disp){var cur=(window._sayeghCities||[]).find(function(c){return c.code===code;});if(cur) disp.textContent=cur.name;}};
 window.getCurrentSayeghCode=function(){try{var _c=window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'107'; return String(_c).trim();}catch(e){return '107';}};
-window.openDynamicSayegh=function(){var code='';try{code=window.getCurrentSayeghCode?window.getCurrentSayeghCode():'107';}catch(e){code='107';}if(!code) return;var _u='https://taqwimalsayegh.com/city/'+code;if(window.openSource){window.openSource(_u);return;}window.open(_u,'_blank');};
+window.openDynamicSayegh=function(){var code='';try{code=window.getCurrentSayeghCode?window.getCurrentSayeghCode():'107';}catch(e){code='107';}if(!code) return;if(window.openSource) window.openSource('https://taqwimalsayegh.com/city/'+code,'موقع تقويم الصايغ'); else window.open('https://taqwimalsayegh.com/city/'+code,'_blank');};
 
 
 /* ===== جسر الصايغ - بلا بروكسي - عملية جراحية نظيفة =====
@@ -2754,7 +2732,7 @@ function bindAll(){
  
  
  
- /* V78: بحث النطاق من ليبل المدينة — الاختيار الوحيد للمدينة. يحفظ عبر _saveSayeghCityAtomic: الصايغ من النطاق، ونجومي من الصايغ (تلقائي) أو الدبوس. */
+ /* V104 — مبنية على V101 الشغّالة (102/103 متروكتان). V78: بحث النطاق من ليبل المدينة — الاختيار الوحيد للمدينة. يحفظ عبر _saveSayeghCityAtomic: الصايغ من النطاق، ونجومي من الصايغ (تلقائي) أو الدبوس. */
     (function(){
       var disp=document.getElementById('sayegh-city-name-display');
       var row=document.getElementById('sayegh-scope-search-row');
@@ -2762,7 +2740,7 @@ function bindAll(){
       var res=document.getElementById('sayegh-scope-results');
       if(!disp||!row||!inp||!res) return;
       function hide(){ row.style.display='none'; res.style.display='none'; res.innerHTML=''; inp.value=''; }
-      disp.addEventListener('click',function(){ if(row.style.display==='none'){ row.style.display='flex'; try{ row.scrollIntoView({block:'nearest'}); }catch(e){} inp.focus(); } else hide(); });
+      disp.addEventListener('click',function(){ if(row.style.display==='none'){ row.style.display='flex'; try{ row.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} inp.focus(); } else hide(); });
       inp.addEventListener('input',function(){
         var q=String(inp.value||'').trim();
         res.innerHTML='';
@@ -6040,7 +6018,7 @@ async function njP_getTimes(force){
        var d=days[key]||{};
        if(d.hijriDay==null || !d.hijriMonth || !d.hijriYear) return;
        var gk=d.hijriYear+'|'+d.hijriMonth;
-       if(!groups[gk]) groups[gk]={hy:d.hijriYear, hm:d.hijriMonth, hmName:((window.hijriMonthsCanonical||[])[(d.hijriMonth-1+12)%12]||d.hijriMonthName||''), days:{}, count:0};
+       if(!groups[gk]) groups[gk]={hy:d.hijriYear, hm:d.hijriMonth, hmName:(d.hijriMonthName||(window.hijriMonthsCanonical||[])[(d.hm-1+12)%12]||''), days:{}, count:0};
        groups[gk].days[d.hijriDay]=true; groups[gk].count++;
      });
      var months=[];
@@ -6103,7 +6081,7 @@ async function fetchCityJson(code){
         if(hj.day==null || !hj.month || !hj.year) continue;
         var pr=null; try{ pr=(window._sayeghMapDayToPrayers)?window._sayeghMapDayToPrayers(d):null; }catch(e){ pr=null; }
         var borj=borjMap[key]||borjMap[pad2(gm)+'-'+pad2(gd)]||'';
-        days[key]={hijri:hj.text, hijriDay:hj.day, hijriMonth:hj.month, hijriMonthName:((window.hijriMonthsCanonical||[])[(hj.month-1+12)%12]||hj.monthName), hijriYear:hj.year, prayers:pr, borj:borj, moonriseTime:d.moonriseTime||null, moonsetTime:d.moonsetTime||null, farsiDate:d.farsiDate||null, trueZodiacName:d.trueZodiacName||null, commonZodiacName:d.commonZodiacName||null, anwaaName:d.anwaaName||null, mawasemName:d.mawasemName||null, copticDate:d.copticDate||null, hebrewDate:d.hebrewDate||null, julianDate:d.julianDate||null, longDateAr:d.longDateAr||null};
+        days[key]={hijri:hj.text, hijriDay:hj.day, hijriMonth:hj.month, hijriMonthName:(window.hijriMonthsCanonical?window.hijriMonthsCanonical[((parseInt(hj.month,10)||1)-1+12)%12]:hj.monthName), hijriYear:hj.year, prayers:pr, borj:borj, moonriseTime:d.moonriseTime||null, moonsetTime:d.moonsetTime||null, farsiDate:d.farsiDate||null, trueZodiacName:d.trueZodiacName||null, commonZodiacName:d.commonZodiacName||null, anwaaName:d.anwaaName||null, mawasemName:d.mawasemName||null, copticDate:d.copticDate||null, hebrewDate:d.hebrewDate||null, julianDate:d.julianDate||null, longDateAr:d.longDateAr||null};
         
         count++;
       }
@@ -8798,8 +8776,8 @@ window._sayeghRenderMoon = function(){
       if(!saveDB(db2)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
       return {ok:true, changed:changed, count:yObj2.count};
     },
-fillCurrentYearThenBackground:async function(tableId, onProgress, phase1Extra){
-      /* V102: المرحلة الأولى — السنة الحالية + سنتا الحواف (cy-1 و cy+1) بالتوازي، ثم باقي السنوات في الخلفية. كل سنة تُحفظ فور وصولها وتعيد الرسم. التقدم محفوظ ويُستأنف. */
+fillCurrentYearThenBackground:async function(tableId, onProgress){
+      /* V92: السنة الحالية أولاً وتُعرض فوراً، ثم القادمة ثم السابقة، بالتوازي مع حفظ كل سنة فور وصولها. التقدم محفوظ ويُستأنف. */
       var cy=new Date().getFullYear();
       var tb0=null;
       try{ var db0=loadDB(); for(var q=0;q<db0.tables.length;q++){ if(db0.tables[q].id===tableId) tb0=db0.tables[q]; } }catch(e){ tb0=null; }
@@ -8833,34 +8811,17 @@ fillCurrentYearThenBackground:async function(tableId, onProgress, phase1Extra){
         if(done.indexOf(y)===-1) done.push(y);
         saveFillProgress(tableId, tb0, done);
       };
-      /* V102: المرحلة الأولى — السنة الحالية + سنتا الحواف (cy-1 و cy+1) بالتوازي. كل سنة ناجحة تُحفظ فوراً وتعيد الرسم. فشل سنة لا يمنع أخواتها. */
-      var phase1Years=[];
-      try{
-        var _p1=[cy, cy-1, cy+1];
-        if(Array.isArray(phase1Extra) && phase1Extra.length) _p1=_p1.concat(phase1Extra);
-        _p1.forEach(function(_y){ _y=parseInt(_y,10); if(isFinite(_y) && phase1Years.indexOf(_y)===-1 && done.indexOf(_y)===-1) phase1Years.push(_y); });
-      }catch(e){ phase1Years=[]; }
-      if(!phase1Years.length){
+      if(done.indexOf(cy)===-1){
+        var rc=await api.fillYear(tableId, cy);
+        results.push({year:cy, ok:!!(rc&&rc.ok), reason:(rc&&rc.reason)||'', count:(rc&&rc.count)||0});
+        current=rc;
+        if(rc&&rc.ok){ markDone(cy); report(cy); }
+        else return {ok:false, reason:'تعذرت السنة الحالية '+cy+': '+((rc&&rc.reason)||'فشل الجلب'), results:results, current:current};
+      } else {
         current={ok:true, skipped:true};
         results.push({year:cy, ok:true, skipped:true, count:0});
-      } else {
-        var _p1Results=await Promise.all(phase1Years.map(function(_y){
-          return api.fillYear(tableId, _y).then(function(_r){
-            results.push({year:_y, ok:!!(_r&&_r.ok), reason:(_r&&_r.reason)||'', count:(_r&&_r.count)||0});
-            if(_r&&_r.ok){ markDone(_y); report(_y); }
-            return {year:_y, ok:!!(_r&&_r.ok), reason:(_r&&_r.reason)||''};
-          }).catch(function(_e){
-            results.push({year:_y, ok:false, reason:String(_e&&_e.message||_e), count:0});
-            return {year:_y, ok:false, reason:String(_e&&_e.message||_e)};
-          });
-        }));
-        var _cyRes=null;
-        _p1Results.forEach(function(_r){ if(_r.year===cy) _cyRes=_r; });
-        if(_cyRes) current=_cyRes;
-        else { current={ok:true, skipped:true}; results.push({year:cy, ok:true, skipped:true, count:0}); }
-        /* V102: فشل السنة الحالية لا يوقف الحواف ولا الخلفية — يُسجَّل وتُكمل. */
       }
-      var rest=order.filter(function(y){ return done.indexOf(y)===-1 && phase1Years.indexOf(y)===-1; });
+      var rest=order.filter(function(y){ return done.indexOf(y)===-1; });
       if(rest.length && !_bgFillRunning[tableId]){
         _bgFillRunning[tableId]=true;
         (async function(){
@@ -8877,7 +8838,7 @@ fillCurrentYearThenBackground:async function(tableId, onProgress, phase1Extra){
           _bgFillRunning[tableId]=false;
         })();
       }
-      return {ok:!!(current&&current.ok), reason:(current&&current.reason)||'', results:results, current:current};
+      return {ok:true, results:results, current:current};
     },
     /* V92: استئناف التعبئة الناقصة للجدول النشط — بعد إطفاء الشاشة أو مغادرة النافذة. لا يبدأ تعبئة جديدة إن لم يكن هناك تقدّم ناقص محفوظ. */
     resumeFill:async function(){
