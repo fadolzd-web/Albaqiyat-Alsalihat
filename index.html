@@ -8243,6 +8243,20 @@ window._sayeghRenderMoon = function(){
     }catch(e){}
     return '';
   }
+  /* V91: تفسير نص التاريخ الهجري إلى حقول رقمية، حتى يراه باني الشهر الهجري وقارئ اليوم. */
+  function parseHijriTriple(str){
+    try{
+      var nums=String(str||'').match(/\d+/g);
+      if(!nums || nums.length!==3) return null;
+      var n0=parseInt(nums[0],10), n1=parseInt(nums[1],10), n2=parseInt(nums[2],10);
+      var y=null, d=null, mo=null;
+      if(n0>=1000 && n0<=2000){ y=n0; mo=n1; d=n2; }
+      else if(n2>=1000 && n2<=2000){ y=n2; d=n0; mo=n1; }
+      else return null;
+      if(!d || d<1 || d>30 || !mo || mo<1 || mo>12 || !y) return null;
+      return {day:d, month:mo, year:y};
+    }catch(e){ return null; }
+  }
   function cleanD(d){
     if(typeof d==='object' && d!==null) return d;
     var s=String(d||'').replace(/^[\uFEFF\xA0\s]+/,'').trim();
@@ -8376,7 +8390,7 @@ window._sayeghRenderMoon = function(){
   function yearRange(){
     var cy=new Date().getFullYear();
     var arr=[];
-    arr.push(cy);
+    for(var k=-5;k<=5;k++){ arr.push(cy+k); }
     return arr;
   }
   async function fetchRangeSingle(lat,lng,startStr,endStr,zoneName){
@@ -8448,8 +8462,9 @@ window._sayeghRenderMoon = function(){
       var t={fajr:pick(p, ['fajr','fajr_time','azan_fajr']), sunrise:pick(p, ['sunrise','sun_rise','tulou']), dhuhr:pick(p, ['dhuhr','zuhr','dhuhr_time','azan_dhuhr','azan_zuhr']), sunset:pick(p, ['sunset','ghurub','sun_set']), maghreb:pick(p, ['maghrib','maghreb','maghrib_time','azan_maghrib']), midnight:pick(p, ['midnight','nisf_allayl','half_night']), astronomicalMidnight:pick(p, ['astronomicalmidnight','astronomical_midnight','midnight_astronomical','nisf_falaki','sharee_midnight'])};
       var b=borjForDate(borjMap.entries||[], nd);
       var hijri=hijriFromDayObj(p)||(b?b.hijri:'')||'';
+      var hj=parseHijriTriple(hijri);
       var key=yy+'-'+pad2(mm)+'-'+pad2(dd);
-      daysObj[key]={g:yy+'/'+pad2(mm)+'/'+pad2(dd), hijri:hijri, borj:(b?b.borj:''), isScorpio:!!(b&&b.isScorpio), times:t};
+      daysObj[key]={g:yy+'/'+pad2(mm)+'/'+pad2(dd), hijri:hijri, hijriDay:(hj?hj.day:null), hijriMonth:(hj?hj.month:null), hijriYear:(hj?hj.year:null), borj:(b?b.borj:''), isScorpio:!!(b&&b.isScorpio), times:t};
       count++;
     });
     if(!count) return {ok:false, reason:'الخادم لم يرجع أي يوم.'};
@@ -8483,8 +8498,9 @@ window._sayeghRenderMoon = function(){
       var t={fajr:pick(p, ['fajr','fajr_time','azan_fajr']), sunrise:pick(p, ['sunrise','sun_rise','tulou']), dhuhr:pick(p, ['dhuhr','zuhr','dhuhr_time','azan_dhuhr','azan_zuhr']), sunset:pick(p, ['sunset','ghurub','sun_set']), maghreb:pick(p, ['maghrib','maghreb','maghrib_time','azan_maghrib']), midnight:pick(p, ['midnight','nisf_allayl','half_night']), astronomicalMidnight:pick(p, ['astronomicalmidnight','astronomical_midnight','midnight_astronomical','nisf_falaki','sharee_midnight'])};
       var b=borjForDate(borjMap.entries||[], nd);
       var hijri=hijriFromDayObj(p)||(b?b.hijri:'')||'';
+      var hj=parseHijriTriple(hijri);
       var key=yy+'-'+pad2(mm)+'-'+pad2(dd);
-      daysObj[key]={g:yy+'/'+pad2(mm)+'/'+pad2(dd), hijri:hijri, borj:(b?b.borj:''), isScorpio:!!(b&&b.isScorpio), times:t};
+      daysObj[key]={g:yy+'/'+pad2(mm)+'/'+pad2(dd), hijri:hijri, hijriDay:(hj?hj.day:null), hijriMonth:(hj?hj.month:null), hijriYear:(hj?hj.year:null), borj:(b?b.borj:''), isScorpio:!!(b&&b.isScorpio), times:t};
       count++;
     });
     if(!count) return {ok:false, reason:'الخادم لم يرجع أي يوم.'};
@@ -8556,7 +8572,7 @@ window._sayeghRenderMoon = function(){
       var db2=loadDB();
       var tb2=null; for(var j=0;j<db2.tables.length;j++){ if(db2.tables[j].id===tableId) tb2=db2.tables[j]; }
       if(!tb2) return {ok:false, reason:'الجدول غير موجود.'};
-      tb2.years[String(year)]={status:'ok', days:r.days, count:r.count, updatedAt:Date.now()}; Object.keys(tb2.years).forEach(function(k){ if(k!==String(year)) delete tb2.years[k]; });
+      tb2.years[String(year)]={status:'ok', days:r.days, count:r.count, updatedAt:Date.now()};
       tb2.updatedAt=Date.now();
       if(!saveDB(db2)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
       return r;
@@ -8605,34 +8621,20 @@ window._sayeghRenderMoon = function(){
       return {ok:true, changed:changed, count:yObj2.count};
     },
 fillCurrentYearThenBackground:async function(tableId, onProgress){
+      /* V91: تعبئة 11 سنة (خمس قبل وخمس بعد) باتصال واحد لكل سنة، بلا حذف للسنوات الأخرى، مع نتيجة صريحة لكل سنة. */
       var cy=new Date().getFullYear();
-      try{ if(onProgress) onProgress({year:cy, index:0, total:2, phase:'current'}); }catch(e){}
-      var cur=await api.fillYear(tableId, cy);
-      if(!cur.ok) return {ok:false, reason:cur.reason||'فشل الجلب', current:cur};
-      /* V90: السنة التالية تُعبَّأ فعلاً — شعبان 1448 كله في 2027، والشبكة تقرأ غير 2026 من نجومي. fillYear يحذف السنوات الأخرى، لذلك تُكتب السنة التالية مباشرة بلا حذف، وفشلها لا يمسّ الحالية. */
-      var nxt={ok:false, reason:''};
-      try{ if(onProgress) onProgress({year:cy+1, index:1, total:2, phase:'background'}); }catch(e){}
-      try{
-        var db0=loadDB(); var tb0=null;
-        for(var i0=0;i0<db0.tables.length;i0++){ if(db0.tables[i0].id===tableId) tb0=db0.tables[i0]; }
-        if(!tb0) nxt={ok:false, reason:'الجدول غير موجود.'};
-        else {
-          var rNext=await fillYearInternal(tb0, cy+1);
-          if(!rNext.ok) nxt=rNext;
-          else {
-            var db2=loadDB(); var tb2=null;
-            for(var j2=0;j2<db2.tables.length;j2++){ if(db2.tables[j2].id===tableId) tb2=db2.tables[j2]; }
-            if(!tb2) nxt={ok:false, reason:'الجدول غير موجود.'};
-            else {
-              tb2.years[String(cy+1)]={status:'ok', days:rNext.days, count:rNext.count, updatedAt:Date.now()};
-              tb2.updatedAt=Date.now();
-              if(!saveDB(db2)) nxt={ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
-              else nxt={ok:true, count:rNext.count};
-            }
-          }
-        }
-      }catch(e){ nxt={ok:false, reason:String((e&&e.message)||e)}; }
-      return {ok:true, current:cur, next:nxt};
+      var years=yearRange();
+      var results=[];
+      var current=null;
+      for(var i=0;i<years.length;i++){
+        var y=years[i];
+        try{ if(onProgress) onProgress({year:y, index:i, total:years.length, phase:(y===cy?'current':'background')}); }catch(e){}
+        var r=await api.fillYear(tableId, y);
+        results.push({year:y, ok:!!(r&&r.ok), reason:(r&&r.reason)||'', count:(r&&r.count)||0});
+        if(y===cy) current=r;
+      }
+      var allOk=results.every(function(x){ return x.ok; });
+      return {ok:allOk, current:current, results:results};
     },
     fillCurrentMonth:async function(tableId){
       var now=new Date();
