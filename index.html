@@ -162,11 +162,7 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
     var hDay=String(wd(hd)).replace(/^0+/, '')||wd(hd);
     if(hDay==='') hDay='0';
     var hMonth=lnFull[(parseInt(hm)-1+12)%12]||"";
-    // تبسيط: فقط اسم قصير مثل محرم بدل محرم الحرام إذا طلب
-    // لكن المستخدم قال 10 محرم 1448 - نستخدم الاسم كما هو مع إزالة الحرام للاختصار
-    hMonth = hMonth.replace(" الحرام","").replace(" المظفر","").replace(" المكرم","").replace(" المعظم","").replace(" المبارك","").replace(" الأصب","");
     var hYear=String(wd(hy)).replace(/^0+/, '')||wd(hy);
-    // الصيغة القصيرة فقط: 10 محرم 1448
     return hDay+" "+hMonth+" "+hYear;
    }catch(e){ return (hd||"")+" "+(hm||"")+" "+(hy||""); }
   };
@@ -1382,7 +1378,7 @@ function openManualHijri(){
   var baseY=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hy)?window.FINAL_HIJRI.hy:1448;
   var baseM=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hm)?window.FINAL_HIJRI.hm:2;
   var baseD=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hd)?window.FINAL_HIJRI.hd:28;
-  var months=['محرم','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var months=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];
   var baseMName=months[baseM-1]||'صفر المظفر';
   // اذا لم يكن محدد مسبقاً، ضع القيم الذهبية كافتراضية
   if(!window._manualSel) window._manualSel={y:null,m:null,d:null};
@@ -1423,7 +1419,7 @@ function renderManualGrids(){
   b.onclick=(function(v){return function(){selectManual('y',v);};})(y);
   yC.appendChild(b);
  }
- var months=['محرم','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+ var months=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];
  var baseM=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hm)?window.FINAL_HIJRI.hm:2;
  months.forEach(function(name,idx){
   var b=document.createElement('button');
@@ -1468,7 +1464,7 @@ function updateManualPreview(){
    var baseY=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hy)?window.FINAL_HIJRI.hy:1448;
    var baseM=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hm)?window.FINAL_HIJRI.hm:2;
    var baseD=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hd)?window.FINAL_HIJRI.hd:28;
-   var months=['محرم','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+   var months=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];
    var baseMName=months[baseM-1]||'صفر المظفر';
    if(!s.y) s.y=baseY;
    if(!s.m) s.m=baseMName;
@@ -1487,7 +1483,7 @@ function applyManualHijri(){
   var baseY=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hy)?window.FINAL_HIJRI.hy:1448;
   var baseM=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hm)?window.FINAL_HIJRI.hm:2;
   var baseD=(window.FINAL_HIJRI&&window.FINAL_HIJRI.hd)?window.FINAL_HIJRI.hd:28;
-  var months=window.hijriMonthsCanonical||['محرم','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var months=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];
   var baseMName=months[baseM-1]||'صفر المظفر';
   if(!window._manualSel) window._manualSel={y:null,m:null,d:null};
   s=window._manualSel;
@@ -2384,6 +2380,18 @@ window.hijriMonthsCanonical = window.hijriMonthsCanonical || ['محرم الحر
 window.HIJRI_MONTHS = window.hijriMonthsCanonical;
 window.ln = window.hijriMonthsCanonical;
 
+window._normHijriMonthName = function(str){
+  try{
+    var s2=String(str||''); if(!s2) return s2;
+    var cn=window.hijriMonthsCanonical||[];
+    for(var i=0;i<cn.length;i++){ if(cn[i] && s2.indexOf(cn[i])!==-1) return s2; }
+    var aliases=[['صفر الخير',1],['المحرم',0],['ربيع الآخر',3],['ربيع الاخر',3],['ربيع ثاني',3],['ربيع الاول',2],['ربيع اول',2],['جمادي الأولى',4],['جمادي الاولى',4],['جمادي الآخرة',5],['جمادي الاخرة',5],['جمادى الاولى',4],['جمادى الاخرة',5],['ذو القعده',10],['ذو الحجه',11],['محرم',0],['صفر',1],['ربيع الأول',2],['ربيع الثاني',3],['جمادى الأولى',4],['جمادى الآخرة',5],['رجب',6],['شعبان',7],['رمضان',8],['شوال',9],['ذو القعدة',10],['ذو الحجة',11],['Muharram',0],['Safar',1],['Rabi al-Awwal',2],['Rabi al-Thani',3],['Jumada al-Ula',4],['Jumada al-Akhirah',5],['Rajab',6],['Shaban',7],['Ramadan',8],['Shawwal',9]];
+    aliases.sort(function(a,b){return b[0].length-a[0].length;});
+    for(var k=0;k<aliases.length;k++){ if(s2.indexOf(aliases[k][0])!==-1){ var idx=aliases[k][1]; if(cn[idx]) return s2.replace(aliases[k][0], cn[idx]); break; } }
+  }catch(e){}
+  return str;
+};
+
 // طول الشهر الهجري من الصايغ فقط: عدّ الأيام المميزة لذلك الشهر في جلبة المدينة الواحدة.
 // يرجع 29 أو 30 عند الاكتمال فقط، ويرجع null عند عدم الاكتمال، فلا يخمن.
 // الاكتمال = وجود اليوم 1 من الشهر نفسه + وجود اليوم 1 من الشهر التالي في الجلبة نفسها.
@@ -2679,10 +2687,10 @@ window.fetchSayeghBeirut=async function(){
   try{ hijriFinal=_adjustHijriDay(finalHijri,1); }catch(e){}
   msg='الموقع متأخر يوم - تم التصحيح +1 مع تنبيه'; warningMsg='⚠️ بانتظار الرؤية الشرعية - اليوم '+hijriDay+' قد يكتمل 30'; send=true;
   } else if(hijriDay===30){
-  var nextMonthMap={'محرم':'صفر','صفر':'ربيع الأول','صفر المظفر':'ربيع الأول','ربيع الأول':'ربيع الثاني','ربيع الثاني':'جمادى الأولى','جمادى الأولى':'جمادى الآخرة','جمادى الآخرة':'رجب','رجب':'شعبان','شعبان':'رمضان','رمضان':'شوال','شوال':'ذو القعدة','ذو القعدة':'ذو الحجة','ذو الحجة':'محرم'};
-  var curMonthName=(finalHijri.match(/محرم|صفر المظفر|صفر|ربيع الأول|ربيع الثاني|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة/)||['صفر المظفر'])[0];
-  var nextMon=nextMonthMap[curMonthName]||'ربيع الأول';
-  hijriFinal=finalHijri.replace(/^\s*\d+/, '1').replace(curMonthName, nextMon); 
+  var _normed=(window._normHijriMonthName?window._normHijriMonthName(finalHijri):finalHijri);
+  var _cnE=window.hijriMonthsCanonical||['محرم الحرام','صفر المظفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب الأصب','شعبان المعظم','رمضان المبارك','شوال المكرم','ذو القعدة الحرام','ذو الحجة الحرام'];
+  var _ciE=-1; for(var _kE=0;_kE<_cnE.length;_kE++){ if(_normed.indexOf(_cnE[_kE])!==-1){ _ciE=_kE; break; } }
+  hijriFinal=_normed.replace(/^\s*\d+/, '1'); if(_ciE>=0){ hijriFinal=hijriFinal.replace(_cnE[_ciE], _cnE[(_ciE+1)%12]); } 
   msg='الموقع متأخر يوم - 30 -> 1 الشهر التالي'; warningMsg='⚠️ بانتظار الرؤية الشرعية - بداية شهر جديد'; send=true;
   }
  } else if(diff===0){ if(finalMethod==='api'){msg='من API - دون فحص الوقت';} else {msg='مطابق - سيتم التحديث';} send=true;}
@@ -3436,7 +3444,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
   try{
    if(window.FINAL_HIJRI){
     let h=window.FINAL_HIJRI;let hd=h.hd||10;let hmName=h.hmName||h.hmn||'ربيع الأول';
-    hmName=hmName.replace(' الحرام','').replace(' المظفر','').replace(' المكرم','').replace(' المعظم','').replace(' المبارك','').replace(' الأصب','');
+    
     let hy=h.hy||1448;hijri=dayName+' '+hd+' '+hmName+' '+hy+' هـ';
    }
   }catch(e){}
@@ -3501,14 +3509,14 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
    // إذا كان raw بالفعل يحتوي يوم، استخرجه
    let parsed=normalizeHijriRaw(raw);
    if(parsed){
-    return dayName+' '+parsed.day+' '+parsed.month+' '+parsed.year+' هـ';
+    return dayName+' '+parsed.day+' '+(window._normHijriMonthName?window._normHijriMonthName(parsed.month):parsed.month)+' '+parsed.year+' هـ';
    }
    // إذا فشل، جرّب استخدام FINAL_HIJRI
    if(window.FINAL_HIJRI){
     let h=window.FINAL_HIJRI;
     let hd=h.hd||'10';
     let hmName=h.hmName||h.hmn||'ربيع الأول';
-    hmName=hmName.replace(' الحرام','').replace(' المظفر','').replace(' المكرم','').replace(' المعظم','').replace(' المبارك','').replace(' الأصب','');
+    
     let hy=h.hy||'1448';
     return dayName+' '+hd+' '+hmName+' '+hy+' هـ';
    }
@@ -3945,12 +3953,12 @@ let fetching=false;
        <div class="sayegh-row" style="margin-top:12px"><button class="sayegh-btn" id="nj-p-share-img" style="flex:1;background:linear-gradient(135deg,#0f3218,#132a1a);border:1px solid rgba(212,175,55,0.4);color:#d4af37">📸 مشاركة كصورة</button></div>
      </div>
      <div id="nj-p-view-month" style="display:none">
-       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
+       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><select id="nj-p-month-select" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
        <div id="nj-p-month-status" class="prayer-status" style="display:none"></div>
        <div id="nj-p-month-cards"></div>
      </div>
      <div id="nj-p-view-year" style="display:none">
-       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><label style="font-size:13px;color:#e8d9a3;white-space:nowrap">الشهر</label><select id="nj-p-month-select-year" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
+       <div style="display:flex;gap:8px;align-items:center;margin:10px 0"><select id="nj-p-month-select-year" style="flex:1;background:#0f3218;color:#fff;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:8px"></select></div>
        <div id="nj-p-year-status" class="prayer-status" style="display:none"></div>
        <div id="nj-p-year-cards"></div>
      </div>
@@ -4311,7 +4319,7 @@ async function njP_getTimes(force){
        }
        var day=null;
        try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, date); }catch(e){}
-       if(!day || !day.times){
+       if(!day || !day.times || !day.borj){
          try{ if(window._nojumiRefillForCurrent) await window._nojumiRefillForCurrent(); }catch(e){}
          try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, date); }catch(e){}
        }
@@ -7550,6 +7558,7 @@ async function fetchCityJson(code){
     html += '<div style="font-weight:900;color:#fde68a;font-size:13px">القمر اليوم</div>';
     html += '<div style="margin-top:8px;font-size:15px;font-weight:900;color:'+(isScorpio?'#fbbf24':'#ffffff')+'">القمر في '+borjText+'</div>';
     html += '<div style="margin-top:6px;font-size:13px;color:#e8d9a3">طلوع القمر '+num(moonrise || '-')+'<span style="color:#9ca3af;margin:0 8px">•</span>غروب القمر '+num(moonset || '-')+'</div>';
+    if(ex && ex.mawasemName) html += '<div style="margin-top:6px;font-size:13px;color:#e8d9a3">المواسم '+esc(ex.mawasemName)+'</div>';
     html += '</div>';
     box.innerHTML = html;
     if(det) det.innerHTML = '';
@@ -7723,7 +7732,7 @@ async function fetchCityJson(code){
         var from = window._sayeghFmtMiladi(window._calFmtISO(mm.start));
         var to = window._sayeghFmtMiladi(window._calFmtISO(mm.end));
         var range = 'من ' + esc(from) + ' إلى ' + esc(to);
-        out += '<div class="sg-year-card" data-month="'+mm.n+'"><div><b>'+esc(mm.name)+' '+num(hy)+'</b><small>'+esc(range)+'</small></div><div style="text-align:left"><span>'+num(mm.len)+' يوم</span><div class="sg-year-num">'+num(mm.n)+'</div></div></div>';
+        out += '<div class="sg-year-card" data-month="'+mm.n+'"><div><b>'+esc((window.hijriMonthsCanonical||[])[mm.n-1]||mm.name)+' '+num(hy)+'</b><small>'+esc(range)+'</small></div><div style="text-align:left"><span>'+num(mm.len)+' يوم</span><div class="sg-year-num">'+num(mm.n)+'</div></div></div>';
       }
       out += '<div style="font-size:12px;color:#9ca3af;margin-top:8px">المصدر: ' + esc(resolved.source) + ' - السنة الحالية من تقويم الصايغ، وإذا تعذر تقويم الصايغ فمن أم القرى. السنوات السابقة واللاحقة من أم القرى.</div>';
       grid.innerHTML = out;
