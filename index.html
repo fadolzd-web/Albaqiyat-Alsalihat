@@ -8199,11 +8199,23 @@ window._sayeghRenderMoon = function(){
     for(var i=0;i<keys.length;i++){ var v=lower[keys[i]]; if(v!==undefined && v!==null && v!=='') return v; }
     return null;
   }
+  /* V92: يقبل كل صيغ تاريخ السيرفر — YYYY/MM/DD و DD/MM/YYYY و DD-MM-YYYY وأسماء الشهور — لأن بطاقات القمر قد تأتي بأي منها. حارس السنة 1900-2100 يمنع قراءة تاريخ هجري كأنه ميلادي. */
   function extractGregorian(s){
     try{
       var txt=String(s||'').replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));});
       var all=txt.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/g)||[];
       for(var i=0;i<all.length;i++){ var mm=all[i].match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/); if(mm && +mm[1]>=1900 && +mm[1]<=2100) return mm[1]+'/'+pad2(mm[2])+'/'+pad2(mm[3]); }
+      var all2=txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/g)||[];
+      for(var i2=0;i2<all2.length;i2++){ var m2=all2[i2].match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(m2 && +m2[3]>=1900 && +m2[3]<=2100) return m2[3]+'/'+pad2(m2[2])+'/'+pad2(m2[1]); }
+      var months={'كانون الثاني':1,'شباط':2,'آذار':3,'نيسان':4,'أيار':5,'حزيران':6,'تموز':7,'آب':8,'أيلول':9,'تشرين الأول':10,'تشرين الثاني':11,'كانون الأول':12,'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12};
+      var keys=Object.keys(months);
+      for(var k=0;k<keys.length;k++){
+        var idx=txt.indexOf(keys[k]);
+        if(idx===-1) continue;
+        var dm=txt.slice(0,idx).match(/(\d{1,2})\s*$/);
+        var ym=txt.slice(idx+keys[k].length).match(/^\s*(\d{4})/);
+        if(dm && ym && +ym[1]>=1900 && +ym[1]<=2100) return ym[1]+'/'+pad2(months[keys[k]])+'/'+pad2(dm[1]);
+      }
     }catch(e){}
     return '';
   }
@@ -8383,6 +8395,36 @@ window._sayeghRenderMoon = function(){
   }
   function saveDB(db){
     try{ localStorage.setItem(DB_KEY, JSON.stringify(db)); return true; }catch(e){ return false; }
+  }
+  /* V92: تقدّم التعبئة محفوظ لكل جدول — يُستأنف بعد إطفاء الشاشة أو مغادرة النافذة. وطابور حفظ واحد يمنع ضياع سنة عندما تُحفظ سنوات متوازية. */
+  var _saveChain=Promise.resolve();
+  function enqueueSave(fn){
+    var p=_saveChain.then(fn, fn);
+    _saveChain=p.catch(function(){});
+    return p;
+  }
+  var _bgFillRunning={};
+  var FILL_PROGRESS_PREFIX='_nojumi_fill_progress_v1_';
+  function fillProgressKey(tableId){ return FILL_PROGRESS_PREFIX+String(tableId); }
+  function hasFillProgress(tableId){
+    try{ return localStorage.getItem(fillProgressKey(tableId))!==null; }catch(e){ return false; }
+  }
+  function loadFillProgress(tableId, tb){
+    try{
+      var raw=localStorage.getItem(fillProgressKey(tableId));
+      if(!raw) return [];
+      var p=JSON.parse(raw);
+      if(!p || p.tableId!==tableId) return [];
+      if(Number(p.lat)!==Number(tb.lat) || Number(p.lng)!==Number(tb.lng)) return [];
+      if(!Array.isArray(p.done)) return [];
+      return p.done.filter(function(y){ return isFinite(Number(y)); }).map(function(y){ return Number(y); });
+    }catch(e){ return []; }
+  }
+  function saveFillProgress(tableId, tb, done){
+    try{ localStorage.setItem(fillProgressKey(tableId), JSON.stringify({tableId:tableId, lat:tb.lat, lng:tb.lng, done:done.slice(), updatedAt:Date.now()})); }catch(e){}
+  }
+  function clearFillProgress(tableId){
+    try{ localStorage.removeItem(fillProgressKey(tableId)); }catch(e){}
   }
   function newId(){
     try{ return 'nj_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*100000).toString(36); }catch(e){ return 'nj_'+Date.now(); }
@@ -8569,12 +8611,16 @@ window._sayeghRenderMoon = function(){
       if(!tb) return {ok:false, reason:'الجدول غير موجود.'};
       var r=await fillYearInternal(tb, year);
       if(!r.ok) return r;
-      var db2=loadDB();
-      var tb2=null; for(var j=0;j<db2.tables.length;j++){ if(db2.tables[j].id===tableId) tb2=db2.tables[j]; }
-      if(!tb2) return {ok:false, reason:'الجدول غير موجود.'};
-      tb2.years[String(year)]={status:'ok', days:r.days, count:r.count, updatedAt:Date.now()};
-      tb2.updatedAt=Date.now();
-      if(!saveDB(db2)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
+      var saved=await enqueueSave(function(){
+        var db2=loadDB();
+        var tb2=null; for(var j=0;j<db2.tables.length;j++){ if(db2.tables[j].id===tableId) tb2=db2.tables[j]; }
+        if(!tb2) return {ok:false, reason:'الجدول غير موجود.'};
+        tb2.years[String(year)]={status:'ok', days:r.days, count:r.count, updatedAt:Date.now()};
+        tb2.updatedAt=Date.now();
+        if(!saveDB(db2)) return {ok:false, reason:'تعذر الحفظ. التخزين ممتلئ.'};
+        return {ok:true};
+      });
+      if(!saved.ok) return saved;
       return r;
     },
     fillAll:async function(tableId, onProgress){
@@ -8621,20 +8667,75 @@ window._sayeghRenderMoon = function(){
       return {ok:true, changed:changed, count:yObj2.count};
     },
 fillCurrentYearThenBackground:async function(tableId, onProgress){
-      /* V91: تعبئة 11 سنة (خمس قبل وخمس بعد) باتصال واحد لكل سنة، بلا حذف للسنوات الأخرى، مع نتيجة صريحة لكل سنة. */
+      /* V92: السنة الحالية أولاً وتُعرض فوراً، ثم القادمة ثم السابقة، بالتوازي مع حفظ كل سنة فور وصولها. التقدم محفوظ ويُستأنف. */
       var cy=new Date().getFullYear();
-      var years=yearRange();
+      var tb0=null;
+      try{ var db0=loadDB(); for(var q=0;q<db0.tables.length;q++){ if(db0.tables[q].id===tableId) tb0=db0.tables[q]; } }catch(e){ tb0=null; }
+      if(!tb0) return {ok:false, reason:'الجدول غير موجود.', results:[], current:null};
+      var order=[cy];
+      for(var k=1;k<=5;k++) order.push(cy+k);
+      for(var k2=1;k2<=5;k2++) order.push(cy-k2);
+      var total=order.length;
+      var done=loadFillProgress(tableId, tb0);
       var results=[];
       var current=null;
-      for(var i=0;i<years.length;i++){
-        var y=years[i];
-        try{ if(onProgress) onProgress({year:y, index:i, total:years.length, phase:(y===cy?'current':'background')}); }catch(e){}
-        var r=await api.fillYear(tableId, y);
-        results.push({year:y, ok:!!(r&&r.ok), reason:(r&&r.reason)||'', count:(r&&r.count)||0});
-        if(y===cy) current=r;
+      var report=function(y){
+        try{ if(onProgress) onProgress({year:y, done:done.length, total:total, phase:(y===cy?'current':'background')}); }catch(e){}
+        try{
+          var st=document.getElementById('sayegh-beirut-status');
+          if(st) st.textContent=(done.length>=total) ? 'اكتملت تعبئة نجومي: '+total+' سنوات.' : 'نجومي: تمت تعبئة سنة '+y+' ('+done.length+' من '+total+')…';
+        }catch(e){}
+      };
+      var markDone=function(y){
+        if(done.indexOf(y)===-1) done.push(y);
+        saveFillProgress(tableId, tb0, done);
+      };
+      if(done.indexOf(cy)===-1){
+        var rc=await api.fillYear(tableId, cy);
+        results.push({year:cy, ok:!!(rc&&rc.ok), reason:(rc&&rc.reason)||'', count:(rc&&rc.count)||0});
+        current=rc;
+        if(rc&&rc.ok){ markDone(cy); report(cy); }
+        else return {ok:false, reason:'تعذرت السنة الحالية '+cy+': '+((rc&&rc.reason)||'فشل الجلب'), results:results, current:current};
+      } else {
+        current={ok:true, skipped:true};
+        results.push({year:cy, ok:true, skipped:true, count:0});
       }
-      var allOk=results.every(function(x){ return x.ok; });
-      return {ok:allOk, current:current, results:results};
+      var rest=order.filter(function(y){ return done.indexOf(y)===-1; });
+      if(rest.length && !_bgFillRunning[tableId]){
+        _bgFillRunning[tableId]=true;
+        (async function(){
+          try{
+            await Promise.all(rest.map(function(y){
+              return api.fillYear(tableId, y).then(function(r){
+                results.push({year:y, ok:!!(r&&r.ok), reason:(r&&r.reason)||'', count:(r&&r.count)||0});
+                if(r&&r.ok){ markDone(y); report(y); }
+                return r;
+              }).catch(function(e){ return {ok:false, reason:String(e&&e.message||e)}; });
+            }));
+          }catch(e){}
+          if(done.length>=total) clearFillProgress(tableId);
+          _bgFillRunning[tableId]=false;
+        })();
+      }
+      return {ok:true, results:results, current:current};
+    },
+    /* V92: استئناف التعبئة الناقصة للجدول النشط — بعد إطفاء الشاشة أو مغادرة النافذة. لا يبدأ تعبئة جديدة إن لم يكن هناك تقدّم ناقص محفوظ. */
+    resumeFill:async function(){
+      try{
+        var act=api.getActive();
+        if(!act) return {ok:false, reason:'لا جدول نشط.'};
+        if(_bgFillRunning[act.id]) return {ok:true, resumed:false, reason:'تعبئة جارية.'};
+        if(!hasFillProgress(act.id)) return {ok:true, resumed:false, reason:'لا تقدّم ناقص.'};
+        var done0=loadFillProgress(act.id, act);
+        var cy0=new Date().getFullYear();
+        var order0=[cy0];
+        for(var a=1;a<=5;a++) order0.push(cy0+a);
+        for(var b=1;b<=5;b++) order0.push(cy0-b);
+        var remaining=order0.filter(function(y){ return done0.indexOf(y)===-1; });
+        if(!remaining.length){ clearFillProgress(act.id); return {ok:true, resumed:false}; }
+        var r=await api.fillCurrentYearThenBackground(act.id, null);
+        return {ok:!!(r&&r.ok), resumed:true, result:r};
+      }catch(e){ return {ok:false, reason:String(e&&e.message||e)}; }
     },
     fillCurrentMonth:async function(tableId){
       var now=new Date();
@@ -8658,6 +8759,17 @@ fillCurrentYearThenBackground:async function(tableId, onProgress){
     }
   };
   window._taqwimDB=api;
+  /* V92: استئناف التعبئة عند العودة إلى النافذة، وعند أول فتح إن بقي تقدّم ناقص محفوظ. */
+  (function(){
+    function tryResume(){
+      try{ if(window._taqwimDB && window._taqwimDB.resumeFill) window._taqwimDB.resumeFill(); }catch(e){}
+    }
+    try{ document.addEventListener('visibilitychange', function(){ if(!document.hidden) tryResume(); }); }catch(e){}
+    try{
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', tryResume); }
+      else { tryResume(); }
+    }catch(e){}
+  })();
   /* ===== زر GPS في تبويب الصلاة — نافذة أول تشغيل محذوفة ===== */   function addGpsToPrayerTab(){
     try{
       var toggle=document.getElementById('nj-p-auto-toggle');
