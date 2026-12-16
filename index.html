@@ -425,61 +425,137 @@ try{
     var fs=hd+' '+hmn+' '+hy+' هـ';
     return {hd:hd, hm:hm, hy:hy, hmName:hmn, hmn:hmn, borj:d.borj||'', src:src, finalStr:fs, dt:fs};
   }
-  /* يوم ميلادي واحد -> اليوم الهجري من القاعدة: 2026 من الصايغ، غيرها من نجومي. لا شيء غير القاعدة. */
+  /* يوم ميلادي واحد -> اليوم الهجري من القاعدة: 2026 من الصايغ، غيرها من نجومي. لا شيء غير القاعدة.
+     V109: إذا وقع اليوم داخل شهر درزة مختلف عليه، يُقدَّم يوم الشهر المحلول بقاعدة الدرزة. */
   window._taqwimGridDay=function(gy,gm,gd){
     try{
       var y=parseInt(gy,10), m=parseInt(gm,10), d=parseInt(gd,10);
       if(!y||!m||!d) return null;
       var raw=(y===2026) ? sayeghDay(y,m,d) : nojumiDay(y,m,d);
-      return normDay(raw, y===2026?'sayegh':'nojumi');
+      var base=normDay(raw, y===2026?'sayegh':'nojumi');
+      if(!base) return null;
+      if(m!==12 && m!==1) return base;
+      try{
+        var res=seamMonthDays(base.hm, base.hy);
+        if(res && res.seam){
+          for(var i=0;i<res.days.length;i++){
+            var dd=res.days[i];
+            if(dd.gy===y && dd.gm===m && dd.gd===d){
+              return normDay({hijriDay:dd.hd, hijriMonth:dd.hm, hijriYear:dd.hy, borj:dd.borj||''}, dd.src||'sayegh');
+            }
+          }
+        }
+      }catch(e){}
+      return base;
     }catch(e){ return null; }
   };
-  /* شهر هجري كامل مخيوط: نجومي للسنوات غير 2026، والصايغ يكتب فوق نجومي داخل 2026 — الصايغ مرجع سنته. */
+  /* V109 — قاعدة الدرزة: الشهر الهجري الذي يعبر رأس السنة الميلادية نصفه من الصايغ ونصفه من نجومي.
+     - اتفق المصدران على الدرزة (أيام متتالية) = لا مشكلة، يُعاد الدمج كما كان.
+     - اختلفا = الصايغ مستقل تماماً بالهجري: بداية الشهر من الصايغ هي المرجع، ويُعتمد الشهر 30 يوماً.
+       آخر السنة: البداية من الصايغ (يوم 1، أو أول يوم معروف ناقصاً رقمه ناقص 1).
+       أول السنة: النهاية من الصايغ، والبداية بالعدّ العكسي؛ وإن كان اليوم الحالي داخل جزء الصايغ من الشهر فالبداية = اليوم - (رقمه الهجري - 1) والطول من النهاية ناقص البداية زائد 1.
+       الأبراج دائماً من نجومي حيث وُجدت، وإلا من الصايغ. لا يُخترع برج ولا يوم. */
+  function seamMonthDays(hm, hy){
+    var m=parseInt(hm,10), y=parseInt(hy,10);
+    if(!m||!y) return {days:[], seam:false};
+    var njMap={}, sgMap={};
+    try{
+      var exp=nojumiTarget();
+      var nlist=window._taqwimDB ? (window._taqwimDB.list()||[]) : [];
+      for(var i=0;i<nlist.length;i++){
+        var tb=nlist[i];
+        if(exp && Number(tb.lat)===Number(parseFloat(exp.lat)) && Number(tb.lng)===Number(parseFloat(exp.lng))){
+          var years=tb.years||{};
+          Object.keys(years).forEach(function(yk){
+            if(parseInt(yk,10)===2026) return;
+            var days=(years[yk]||{}).days||{};
+            Object.keys(days).forEach(function(k){
+              var d=days[k]||{};
+              if(parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
+                var parts=k.split('-');
+                njMap[k]={gy:parseInt(parts[0],10), gm:parseInt(parts[1],10), gd:parseInt(parts[2],10), hd:parseInt(d.hijriDay,10), hm:m, hy:y, src:'nojumi', borj:d.borj||''};
+              }
+            });
+          });
+          break;
+        }
+      }
+    }catch(e){}
+    try{
+      var dc=displayCity();
+      var slist=window._sayeghDB ? (window._sayeghDB.list()||[]) : [];
+      for(var j=0;j<slist.length;j++){
+        if(String(slist[j].code)===String(dc.code)){
+          var yObj=((slist[j].years||{})['2026'])||{};
+          var sdays=yObj.days||{};
+          Object.keys(sdays).forEach(function(k){
+            var d=sdays[k]||{};
+            if(parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
+              var parts=k.split('-');
+              sgMap[k]={gy:parseInt(parts[0],10), gm:parseInt(parts[1],10), gd:parseInt(parts[2],10), hd:parseInt(d.hijriDay,10), hm:m, hy:y, src:'sayegh', borj:d.borj||''};
+            }
+          });
+          break;
+        }
+      }
+    }catch(e){}
+    var merged={};
+    Object.keys(njMap).forEach(function(k){ merged[k]=njMap[k]; });
+    Object.keys(sgMap).forEach(function(k){ merged[k]=sgMap[k]; });
+    var mergedDays=Object.keys(merged).sort().map(function(k){ return merged[k]; });
+    var njKeys=Object.keys(njMap).sort(), sgKeys=Object.keys(sgMap).sort();
+    if(!njKeys.length || !sgKeys.length) return {days:mergedDays, seam:false};
+    function toTime(dd){ return Date.UTC(dd.gy, dd.gm-1, dd.gd); }
+    var njSorted=njKeys.map(function(k){ return njMap[k]; }).sort(function(a,b){ return toTime(a)-toTime(b); });
+    var sgSorted=sgKeys.map(function(k){ return sgMap[k]; }).sort(function(a,b){ return toTime(a)-toTime(b); });
+    var sayeghFirst = toTime(sgSorted[0]) < toTime(njSorted[0]);
+    var earlier = sayeghFirst ? sgSorted : njSorted;
+    var later = sayeghFirst ? njSorted : sgSorted;
+    var eLast=earlier[earlier.length-1], lFirst=later[0];
+    var gapDays=Math.round((toTime(lFirst)-toTime(eLast))/86400000);
+    if(gapDays===1 && lFirst.hd===eLast.hd+1) return {days:mergedDays, seam:false};
+    var ONE=86400000;
+    function fmtKey(t){ var dt=new Date(t); return dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate()); }
+    var startTime, len;
+    if(sayeghFirst){
+      var one=null;
+      for(var a=0;a<sgSorted.length;a++){ if(sgSorted[a].hd===1){ one=sgSorted[a]; break; } }
+      if(one) startTime=toTime(one);
+      else { var f=sgSorted[0]; startTime=toTime(f)-(f.hd-1)*ONE; }
+      len=30;
+    }else{
+      var last=sgSorted[sgSorted.length-1];
+      var endTime=toTime(last);
+      var now=new Date();
+      var todayKey=now.getFullYear()+'-'+pad2(now.getMonth()+1)+'-'+pad2(now.getDate());
+      if(sgMap[todayKey]){
+        var tHd=sgMap[todayKey].hd;
+        startTime=Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())-(tHd-1)*ONE;
+        len=Math.round((endTime-startTime)/ONE)+1;
+        if(len<29||len>30){ startTime=endTime-29*ONE; len=30; }
+      }else{
+        startTime=endTime-29*ONE; len=30;
+      }
+    }
+    var out=[];
+    for(var h=1; h<=len; h++){
+      var t=startTime+(h-1)*ONE;
+      var k=fmtKey(t);
+      var dt=new Date(t);
+      var borj='';
+      if(njMap[k] && njMap[k].borj) borj=njMap[k].borj;
+      else if(sgMap[k] && sgMap[k].borj) borj=sgMap[k].borj;
+      out.push({gy:dt.getUTCFullYear(), gm:dt.getUTCMonth()+1, gd:dt.getUTCDate(), hd:h, hm:m, hy:y, src:'sayegh', borj:borj, seam:'sayegh30'});
+    }
+    return {days:out, seam:true};
+  }
+  /* شهر هجري كامل مخيوط: نجومي للسنوات غير 2026، والصايغ يكتب فوق نجومي داخل 2026 — الصايغ مرجع سنته.
+     V109: عند الدرزة المختلفة، الصايغ مستقل بالهجري ويُعتمد الشهر 30 يوماً (انظر seamMonthDays). */
   window._taqwimHijriMonthDays=function(hm, hy){
     try{
       var m=parseInt(hm,10), y=parseInt(hy,10); if(!m||!y) return [];
-      var byKey={};
-      try{
-        var exp=nojumiTarget();
-        var nlist=window._taqwimDB ? (window._taqwimDB.list()||[]) : [];
-        for(var i=0;i<nlist.length;i++){
-          var tb=nlist[i];
-          if(exp && Number(tb.lat)===Number(parseFloat(exp.lat)) && Number(tb.lng)===Number(parseFloat(exp.lng))){
-            var years=tb.years||{};
-            Object.keys(years).forEach(function(yk){
-              if(parseInt(yk,10)===2026) return;
-              var days=(years[yk]||{}).days||{};
-              Object.keys(days).forEach(function(k){
-                var d=days[k]||{};
-                if(parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
-                  var parts=k.split('-');
-                  byKey[k]={gy:parseInt(parts[0],10), gm:parseInt(parts[1],10), gd:parseInt(parts[2],10), hd:parseInt(d.hijriDay,10), hm:m, hy:y, src:'nojumi', borj:d.borj||''};
-                }
-              });
-            });
-            break;
-          }
-        }
-      }catch(e){}
-      try{
-        var dc=displayCity();
-        var slist=window._sayeghDB ? (window._sayeghDB.list()||[]) : [];
-        for(var j=0;j<slist.length;j++){
-          if(String(slist[j].code)===String(dc.code)){
-            var yObj=((slist[j].years||{})['2026'])||{};
-            var sdays=yObj.days||{};
-            Object.keys(sdays).forEach(function(k){
-              var d=sdays[k]||{};
-              if(parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
-                var parts=k.split('-');
-                byKey[k]={gy:2026, gm:parseInt(parts[1],10), gd:parseInt(parts[2],10), hd:parseInt(d.hijriDay,10), hm:m, hy:y, src:'sayegh', borj:d.borj||''};
-              }
-            });
-            break;
-          }
-        }
-      }catch(e){}
-      var _out=Object.keys(byKey).sort().map(function(k){ return byKey[k]; });
+      var res=seamMonthDays(m, y);
+      var _out=(res&&res.days)||[];
       /* V96: شهر هجري بلا أيام في القاعدة = سنة ناقصة — اطلب إكمال التعبئة فوراً بدل الشبكة الفارغة الصامتة. مخنوق مرة كل 10 ثوانٍ. عند وصول السنة، حدث nojumi-fill-ready يعيد رسم الشبكة. */
       if(!_out.length){
         try{
@@ -5404,7 +5480,9 @@ async function njP_getTimes(force){
       }
      }
 
-     // ===== 3- تذكيرات =====
+     // ===== 2b - تحديث القاعدتين بالخلفية (V110): مباشر، غير مربوط ببوابة التحديث الحي — _verifyDatabases يفحص استحقاقه بنفسه (30 دقيقة آخر الشهر، 24 ساعة غيره)، ويكتب الأيام المتغيرة فقط =====
+      try{ if(typeof window._verifyDatabases==='function'){ var _bgV = await window._verifyDatabases({refreshDisplay:false}); try{ localStorage.setItem('_bg_last_verify', JSON.stringify({at:Date.now(), ok:!!(_bgV&&_bgV.ok), skipped:!!(_bgV&&_bgV.skipped), changedToday:!!(_bgV&&_bgV.changedToday)})); }catch(e){} } }catch(e){ console.log('db verify bg err',e); }
+      // ===== 3- تذكيرات =====
      if(typeof window.qaGlobal==='function') try{ window.qaGlobal(); }catch(e){}
      window.dispatchEvent(new Event('taqweem_bg_fetch'));
     }catch(e){ console.log('bg fetch err',e); }
