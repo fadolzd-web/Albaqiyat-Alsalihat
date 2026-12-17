@@ -1115,6 +1115,18 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
     out.finalStr=hd+' '+name+' '+hy+' هـ'; out.dt=out.finalStr; out.len=mLen(hy,hm);
     return out;
   };
+  /* V154: مفتاح الصف الواحد. التصحيح +1 يعني اليوم صار بكرا بالحساب، فالبرج والمواقيت والقمر من صف بكرا. */
+  window._taqDayOffset=function(){
+    try{ var o=JSON.parse(localStorage.getItem('taq_day_offset')||'null'); var s=window.FINAL_HIJRI;
+      if(o&&o.off&&s&&Number(o.hy)===Number(s.hy)&&Number(o.hm)===Number(s.hm)) return Number(o.off)||0;
+    }catch(e){}
+    return 0;
+  };
+  window._taqEffDate=function(base){
+    var d=base?new Date(base.getTime()):new Date();
+    var off=window._taqDayOffset(); if(off) d.setDate(d.getDate()+off);
+    return d;
+  };
   window.displayHijriText=function(){
     var d=window.getDisplayHijri(); if(!d) return '';
     var days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -1364,6 +1376,13 @@ try{
       var raw=(y===2026) ? sayeghDay(y,m,d) : nojumiDay(y,m,d);
       var base=normDay(raw, y===2026?'sayegh':'nojumi');
       if(!base) return null;
+      /* V154: برج الخلية من صف اليوم المنزاح، فقط داخل شهر قفل التصحيح */
+      try{ var _off=window._taqDayOffset?window._taqDayOffset():0; var _fin=window.FINAL_HIJRI;
+        if(_off&&_fin&&Number(base.hy)===Number(_fin.hy)&&Number(base.hm)===Number(_fin.hm)){
+          var _ed=new Date(y,m-1,d+_off);
+          var _raw2=(_ed.getFullYear()===2026)?sayeghDay(_ed.getFullYear(),_ed.getMonth()+1,_ed.getDate()):nojumiDay(_ed.getFullYear(),_ed.getMonth()+1,_ed.getDate());
+          if(_raw2&&_raw2.borj) base.borj=_raw2.borj;
+        } }catch(e){}
       if(m!==12 && m!==1) return base;
       try{
         var res=seamMonthDays(base.hm, base.hy);
@@ -3091,11 +3110,16 @@ window.fetchSayeghBridge = async function(code){
     try{ if(j && j.months && j.months.length){ window._sayeghFullCity = j; window._sayeghFullCode = c; try{ if(window._sayeghRenderYearViews) window._sayeghRenderYearViews(); }catch(e){} } }catch(e){}
     var now = new Date();
     var m = now.getMonth() + 1, dy = now.getDate();
+    var _eff = window._taqEffDate ? window._taqEffDate(now) : now;
     var md = null;
     for(var i=0;i<months.length;i++){ if(months[i] && months[i].month === m){ md = months[i]; break; } }
     var dayObj = null;
     if(md && md.days){ for(var k=0;k<md.days.length;k++){ if(md.days[k] && md.days[k].day === dy){ dayObj = md.days[k]; break; } } }
     if(!dayObj) return null;
+    var _effObj = dayObj;
+    try{ var _em=_eff.getMonth()+1, _ed2=_eff.getDate();
+      for(var _i=0;_i<months.length;_i++){ if(months[_i] && months[_i].month===_em && months[_i].days){ for(var _k=0;_k<months[_i].days.length;_k++){ if(months[_i].days[_k] && months[_i].days[_k].day===_ed2){ _effObj=months[_i].days[_k]; break; } } break; } }
+    }catch(e){}
     
     var _hdRaw = (dayObj.hijriDate != null ? String(dayObj.hijriDate).trim() : '');
      var _hmRaw = (dayObj.hijriMonthAr != null ? String(dayObj.hijriMonthAr).trim() : (dayObj.hijriMonth != null ? String(dayObj.hijriMonth).trim() : ''));
@@ -3124,8 +3148,8 @@ window.fetchSayeghBridge = async function(code){
      var miladiStr = dayObj.longDateEn || dayObj.date || '';
     var miladiArStr = dayObj.longDateAr || '';
     if(!miladiStr) return null;
-    var pr = window._sayeghMapDayToPrayers(dayObj);
-    var extras = { farsiDate: dayObj.farsiDate || null, trueZodiacName: dayObj.trueZodiacName || null, commonZodiacName: dayObj.commonZodiacName || null, moonriseTime: dayObj.moonriseTime || null, moonsetTime: dayObj.moonsetTime || null, anwaaName: dayObj.anwaaName || null, mawasemName: dayObj.mawasemName || null, copticDate: dayObj.copticDate || null, hebrewDate: dayObj.hebrewDate || null, julianDate: dayObj.julianDate || null, longDateAr: dayObj.longDateAr || null, longDateEn: dayObj.longDateEn || null, hijriDate: dayObj.hijriDate || null, hijriMonthAr: dayObj.hijriMonthAr || null, hijriYear: _hyRaw || null, hijriDay: (isNaN(_hdNum) ? null : _hdNum), miladiAr: miladiArStr || null };
+    var pr = window._sayeghMapDayToPrayers(_effObj);
+    var extras = { farsiDate: _effObj.farsiDate || null, trueZodiacName: _effObj.trueZodiacName || null, commonZodiacName: _effObj.commonZodiacName || null, moonriseTime: _effObj.moonriseTime || null, moonsetTime: _effObj.moonsetTime || null, anwaaName: _effObj.anwaaName || null, mawasemName: _effObj.mawasemName || null, copticDate: _effObj.copticDate || null, hebrewDate: _effObj.hebrewDate || null, julianDate: _effObj.julianDate || null, longDateAr: _effObj.longDateAr || null, longDateEn: _effObj.longDateEn || null, hijriDate: _effObj.hijriDate || null, hijriMonthAr: _effObj.hijriMonthAr || null, hijriYear: _hyRaw || null, hijriDay: (isNaN(_hdNum) ? null : _hdNum), miladiAr: miladiArStr || null };
     window._sayeghLastExtras = extras;     try{ if(window._sayeghRenderYearViews) window._sayeghRenderYearViews(); }catch(e){}     if(!hijriStr) return null; 
     return { hijri: hijriStr, miladi: miladiStr, miladiAr: miladiArStr, prayers: pr, extras: extras, hijriDay: (isNaN(_hdNum) ? null : _hdNum), hijriMonthAr: _hmRaw || null, hijriYear: (window._extractHijriYear ? window._extractHijriYear(_hyRaw) : (_hyRaw ? parseInt((_hyRaw.match(/14\d\d/) || [_hyRaw])[0], 10) : null)), rawDay: dayObj, rawCity: j, source: 'api.sayeghcalendar.com/city/' + c, method: 'api' };
   };
@@ -4162,8 +4186,8 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
  function getDef(){try{return localStorage.getItem(LS_DEFAULT)||null;}catch(e){return null;}}
  function setDef(c){try{localStorage.setItem(LS_DEFAULT,c);}catch(e){} try{ var _cs=String(c||'').trim(); if(_cs && _cs!=='107' && window._saveSayeghCityAtomic){ var _curS=String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim(); if(_curS!==_cs) window._saveSayeghCityAtomic(_cs); } }catch(e){} }
  function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
- function getCache(code){try{let k=LS_CACHE+code+'_'+todayKey();let s=localStorage.getItem(k);if(s)return JSON.parse(s);}catch(e){}return null;}
- function setCache(code,data){try{let k=LS_CACHE+code+'_'+todayKey();localStorage.setItem(k,JSON.stringify({data:data}));}catch(e){}}
+ function getCache(code){try{let k=LS_CACHE+code+'_'+todayKey()+'_o'+(window._taqDayOffset?window._taqDayOffset():0);let s=localStorage.getItem(k);if(s)return JSON.parse(s);}catch(e){}return null;}
+ function setCache(code,data){try{let k=LS_CACHE+code+'_'+todayKey()+'_o'+(window._taqDayOffset?window._taqDayOffset():0);localStorage.setItem(k,JSON.stringify({data:data}));}catch(e){}}
 
  // تحويل الأرقام الهندية والعربية إلى إنجليزية
  /* v4: toWesternDigits القانوني في الأعلى - حُذف التكرار الذي كان يغطيه */
@@ -4791,7 +4815,7 @@ let fetching=false;
   try{ if(window._sayeghRenderYearViews) window._sayeghRenderYearViews(); }catch(e){}
   let shareBtn=document.getElementById('p-share-img'); if(shareBtn) shareBtn.onclick=()=>{ if(window.sharePrayerAsImage) window.sharePrayerAsImage(); };
   
-  if(!cached){
+  if(!cached || !window._sayeghFullCity || String(window._sayeghFullCode||'')!==String(code)){
    (async()=>{
     let r=await fetchPrayers(code);
     let still=document.getElementById('prayer-main-overlay');
@@ -4868,7 +4892,7 @@ let fetching=false;
    function njP_todayStr(){let d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');}    function njP_dayNameOf(dateStr){ try{ var p=String(dateStr||'').split('/'); var d=new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)); var names=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; return names[d.getDay()]||''; }catch(e){ return ''; } }    function njP_fmtDayDate(day, m, y){ var mn=['','كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']; return String(day)+' '+(mn[m]||m)+' '+y+' م'; }
    function njP_todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
    function njP_dateKey(){ try{ var v=(njP_dateInp&&njP_dateInp.value||'').trim(); if(v){ return v.replace(/\//g,'-').replace(/\s+/g,''); } }catch(e){} return njP_todayKey(); }
-    function njP_cacheKey(){return '_prayer_nojumi_cache_v1_'+njP_cur.lat+'_'+njP_cur.lng+'_'+njP_dateKey();} // v17: الكاش حسب التاريخ المختار، حتى لا تكتب أوقات بكرا فوق كاش اليوم
+    function njP_cacheKey(){return '_prayer_nojumi_cache_v1_'+njP_cur.lat+'_'+njP_cur.lng+'_'+njP_dateKey()+'_o'+(window._taqDayOffset?window._taqDayOffset():0);} // v17: الكاش حسب التاريخ المختار، حتى لا تكتب أوقات بكرا فوق كاش اليوم
    function njP_getCache(){try{let s=localStorage.getItem(njP_cacheKey());if(s)return JSON.parse(s);}catch(e){}return null;}
    function njP_setCache(v){try{localStorage.setItem(njP_cacheKey(), JSON.stringify(v));}catch(e){}}
    function njP_shortName(full){try{let s=String(full||'').split(',')[0].trim();return s||full;}catch(e){return full;}}
@@ -5092,6 +5116,8 @@ async function njP_searchCity(){
 async function njP_getTimes(force){
      var mySeq=++njP_fetchSeq;
      var date=(njP_dateInp&&njP_dateInp.value.trim())||njP_todayStr();
+     var effDate=date;
+     try{ if(date===njP_todayStr()&&window._taqEffDate){ var _ed4=window._taqEffDate(); effDate=_ed4.getFullYear()+'/'+String(_ed4.getMonth()+1).padStart(2,'0')+'/'+String(_ed4.getDate()).padStart(2,'0'); } }catch(e){}
      var lat=njP_cur.lat, lng=njP_cur.lng;
      var cityName=njP_cur.name||'';
      var fresh=!!force; if(njP_isManual()) fresh=true; /* يدوي: جلب حي دائماً، بلا كاش */
@@ -5111,32 +5137,32 @@ async function njP_getTimes(force){
      try{
        /* V77: العرض يقرأ من قاعدة مركز البحوث — لا جلب مباشر من العرض. اليدوي استثناء واحد: جلب حي لمواقيت الصلاة فقط. */
        if(njP_isManual()){
-         var _liveDay = await njP_fetchRangeSingle(lat, lng, date, date);
+         var _liveDay = await njP_fetchRangeSingle(lat, lng, effDate, effDate);
          if(!_liveDay || !_liveDay.ok || !_liveDay.days || !_liveDay.days.length){
            try{ if(typeof njP_showStatus==='function') njP_showStatus('⚠️ تعذر الجلب الحي لـ '+njP_esc(cityName)+' — '+((_liveDay && _liveDay.reason) ? _liveDay.reason : 'الخادم لم يرجع الجدول')); }catch(e){}
            return;
          }
          var _tLive = njP_timesFromLiveDay(_liveDay.days[0]);
-         var _appDay = null; try{ var _acD = njP_appCity(); if(_acD && window._nojumiDayFromDB) _appDay = window._nojumiDayFromDB(_acD.lat, _acD.lng, date); }catch(e){}
+         var _appDay = null; try{ var _acD = njP_appCity(); if(_acD && window._nojumiDayFromDB) _appDay = window._nojumiDayFromDB(_acD.lat, _acD.lng, effDate); }catch(e){}
          if(mySeq!==njP_fetchSeq) return;
          njP_render(_tLive, null);
          try{ if(_appDay && _appDay.borj && typeof njP_renderDayBorj==='function') njP_renderDayBorj(_appDay.borj, ''); }catch(e){}
          if(njP_hijriEl) njP_hijriEl.textContent=(date===njP_todayStr()&&window.displayHijriText)?window.displayHijriText():(window.formatHijriUnified?window.formatHijriUnified(_appDay.hijri, njP_dayNameOf(date)):_appDay.hijri);
-         if(njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified((_appDay && _appDay.g ? _appDay.g : date), njP_dayNameOf(date)):(_appDay && _appDay.g ? _appDay.g : date));
+         if(njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified(date, njP_dayNameOf(date)):date);
          return;
        }
        var day=null;
-       try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, date); }catch(e){}
+       try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, effDate); }catch(e){}
        if(!day || !day.times || !day.borj){
          try{ if(window._nojumiRefillForCurrent) await window._nojumiRefillForCurrent(); }catch(e){}
-         try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, date); }catch(e){}
+         try{ if(window._nojumiDayFromDB) day=window._nojumiDayFromDB(lat, lng, effDate); }catch(e){}
        }
        if(!day || !day.times){ return; }
        if(mySeq!==njP_fetchSeq) return;
        njP_render(day.times, null);
        try{ if(day.borj && typeof njP_renderDayBorj==='function') njP_renderDayBorj(day.borj, ''); }catch(e){}
-       if(njP_hijriEl) njP_hijriEl.textContent=(date===njP_todayStr()&&window.displayHijriText)?window.displayHijriText():(window.formatHijriUnified?window.formatHijriUnified(day.hijri, njP_dayNameOf(date)):day.hijri); if(njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified((day.g||date), njP_dayNameOf(date)):(day.g||date));
-       var save={times:day.times, extra:null, hijri:day.hijri||'', miladi:(day.g||date)};
+       if(njP_hijriEl) njP_hijriEl.textContent=(date===njP_todayStr()&&window.displayHijriText)?window.displayHijriText():(window.formatHijriUnified?window.formatHijriUnified(day.hijri, njP_dayNameOf(date)):day.hijri); if(njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified(date, njP_dayNameOf(date)):date);
+       var save={times:day.times, extra:null, hijri:day.hijri||'', miladi:date};
        njP_setCache(save);
        
        
@@ -5830,12 +5856,12 @@ async function njP_getTimes(force){
  function todayKeyLocal(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
  function todayKeyGMT(){var d=new Date();return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();}
  function toWestern(s){ if(s==null) return s; return window.toWesternDigits ? window.toWesternDigits(s) : String(s); }
- function setCacheAuto(code,data){try{var k=CACHE_PREFIX+toWestern(code)+'_'+todayKeyLocal();localStorage.setItem(k,JSON.stringify({data:data}));}catch(e){}}
+ function setCacheAuto(code,data){try{var k=CACHE_PREFIX+toWestern(code)+'_'+todayKeyLocal()+'_o'+(window._taqDayOffset?window._taqDayOffset():0);localStorage.setItem(k,JSON.stringify({data:data}));}catch(e){}}
  async function fetchPrayersAuto(code){
    // v17: إذا كان كاش الصلاة لليوم موجودا من جلبة الهجري، لا نعمل اتصالا ثانيا
    try{
      var _tc = new Date(); var _tk = _tc.getFullYear()+'-'+(_tc.getMonth()+1)+'-'+_tc.getDate();
-     var _ck = CACHE_PREFIX+toWestern(code)+'_'+_tk;
+     var _ck = CACHE_PREFIX+toWestern(code)+'_'+_tk+'_o'+(window._taqDayOffset?window._taqDayOffset():0);
      var _cs = localStorage.getItem(_ck);
      if(_cs){ var _cj = JSON.parse(_cs); if(_cj && _cj.data && _cj.data.prayers) return _cj.data; }
    }catch(e){}
@@ -8359,6 +8385,7 @@ async function fetchCityJson(code){
     var moonrise = ex ? ex.moonriseTime : null;
     var moonset = ex ? ex.moonsetTime : null;
     var borj = window._sayeghMoonBorj || null;
+    try{ var _bm2=window._sayeghMoonBorjMap; if(_bm2&&window._taqEffDate){ var _ed3=window._taqEffDate(); var _ek=_ed3.getFullYear()+'-'+String(_ed3.getMonth()+1).padStart(2,'0')+'-'+String(_ed3.getDate()).padStart(2,'0'); if(_bm2[_ek]) borj=_bm2[_ek]; } }catch(e){}
     var isScorpio = !!(borj && String(borj).indexOf('عقرب')!==-1);
     var borjText = borj ? esc(borj) : (window._sayeghMoonBorjTried ? 'غير متوفر' : 'جارٍ الجلب…');
     if(!borj && !window._sayeghMoonBorjTried && !window._sayeghMoonBorjFetching && typeof window._sayeghFetchMoonBorj==='function'){
@@ -8508,20 +8535,26 @@ async function fetchCityJson(code){
     }
     var rows = '';
     var _todayD = new Date(); var _todayKey = _todayD.getFullYear()+'-'+_p2(_todayD.getMonth()+1)+'-'+_p2(_todayD.getDate());
+    var _offM = window._taqDayOffset ? window._taqDayOffset() : 0;
+    var _byKey = {}; allDays.forEach(function(x){ _byKey[x.gy+'-'+_p2(x.gm)+'-'+_p2(x.gd)]=x; });
     for(var k=0;k<days.length;k++){
       var it = days[k]; var d = it.d;
-      var detail = dayPrayerRows(d);
       var _dk = it.gy+'-'+_p2(it.gm)+'-'+_p2(it.gd);
-      var borjForDay = (window._sayeghMoonBorjMap && (window._sayeghMoonBorjMap[_dk] || window._sayeghMoonBorjMap[_p2(it.gm)+'-'+_p2(it.gd)] || window._sayeghMoonBorjMap[it.hm+'-'+d.day])) || null;
+      var _effIt = it;
+      if(_offM){ var _edt=new Date(it.gy,it.gm-1,it.gd+_offM); var _ek2=_edt.getFullYear()+'-'+_p2(_edt.getMonth()+1)+'-'+_p2(_edt.getDate()); if(_byKey[_ek2]) _effIt=_byKey[_ek2]; }
+      var dEff = _effIt.d;
+      var detail = dayPrayerRows(dEff);
+      var _edk = _effIt.gy+'-'+_p2(_effIt.gm)+'-'+_p2(_effIt.gd);
+      var borjForDay = (window._sayeghMoonBorjMap && (window._sayeghMoonBorjMap[_edk] || window._sayeghMoonBorjMap[_p2(_effIt.gm)+'-'+_p2(_effIt.gd)] || window._sayeghMoonBorjMap[_effIt.hm+'-'+dEff.day])) || null;
       var _isTodaySayegh = (_dk===_todayKey);
       var _isScorpioSayegh = (borjForDay==='العقرب');
       var _sayeghRowStyle = (_isTodaySayegh&&!_isScorpioSayegh) ? ' style="border-color:' + TK("c-d4af37") + ';background:' + TK("c-rgba-212-175-55-0p12") + '"' : '';
       var _sayeghTodayBadge = _isTodaySayegh ? '<span style="font-size:11px;background:' + TK("c-d4af37") + ';color:' + TK("c-121c2e") + ';padding:2px 8px;border-radius:999px;font-weight:900">اليوم</span>' : '';
       rows += '<div class="sg-month-row'+(_isScorpioSayegh?' scorpio':'')+'" data-day="'+esc(d.day)+'"'+_sayeghRowStyle+'>';
-      rows += '<div class="sg-month-row-head"><span class="sg-month-day">'+num(d.day)+' - '+esc(d.date || '')+'</span><span class="sg-month-hijri">هجري '+num(d.hijriDate || '')+'</span>'+_sayeghTodayBadge+'</div>';
+      rows += '<div class="sg-month-row-head"><span class="sg-month-day">'+num(d.day)+' - '+esc(d.date || '')+'</span><span class="sg-month-hijri">هجري '+num(dEff.hijriDate || '')+'</span>'+_sayeghTodayBadge+'</div>';
       if(borjForDay) rows += '<div class="sg-borj">القمر في '+esc(borjForDay)+(_isScorpioSayegh?' 🌙':'')+'</div>';
       else if(!window._sayeghMoonBorjTried) rows += '<div style="margin-top:4px;font-size:12px;color:' + TK("c-9ca3af") + '">القمر في جارٍ الجلب…</div>';
-      rows += '<div class="sg-month-times"><span>إمساك <b>'+num(d.imsakTime || '-')+'</b></span><span>صبح <b>'+num(d.subhTime || '-')+'</b></span><span>ظهر <b>'+num(d.dhuhrTime || '-')+'</b></span><span>مغرب <b>'+num(d.maghrebTime || '-')+'</b></span><span>عشاء <b>'+num(d.ishaTime || '-')+'</b></span></div>';
+      rows += '<div class="sg-month-times"><span>إمساك <b>'+num(dEff.imsakTime || '-')+'</b></span><span>صبح <b>'+num(dEff.subhTime || '-')+'</b></span><span>ظهر <b>'+num(dEff.dhuhrTime || '-')+'</b></span><span>مغرب <b>'+num(dEff.maghrebTime || '-')+'</b></span><span>عشاء <b>'+num(dEff.ishaTime || '-')+'</b></span></div>';
       if(detail) rows += '<div class="sg-month-detail">'+detail+'</div>';
       rows += '</div>';
     }
