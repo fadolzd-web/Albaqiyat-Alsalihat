@@ -2224,7 +2224,7 @@ ev.id
 
 <script>
 var KEY='_accounts_v6';
-function loadAcc(){try{var a=JSON.parse(localStorage.getItem(KEY)||'null'); if(Array.isArray(a)&&a.length){var ch=false;if(!a.find(function(x){return x.username==='admin';})){a.push({id:'u-admin', username:'admin', password:'1234', role:'admin'});ch=true;}if(!a.find(function(x){return x.username==='user';})){a.push({id:'u-user', username:'user', password:'123', role:'editor'});ch=true;}if(ch) saveAcc(a);return a;}}catch(e){} var def=[{id:'main', username:'fadeladmin', password:'Fadel1985', role:'admin', isMain:true},{id:'u2', username:'fadeluser', password:'Fadel123', role:'editor'},{id:'u-admin', username:'admin', password:'1234', role:'admin'},{id:'u-user', username:'user', password:'123', role:'editor'}];localStorage.setItem(KEY, JSON.stringify(def));return def;}
+function loadAcc(){try{var a=JSON.parse(localStorage.getItem(KEY)||'null'); if(a&&a.length) return a;}catch(e){} var def=[{id:'main', username:'fadeladmin', password:'Fadel1985', role:'admin', isMain:true},{id:'u2', username:'fadeluser', password:'Fadel123', role:'editor'}];localStorage.setItem(KEY, JSON.stringify(def));return def;}
 function saveAcc(a){localStorage.setItem(KEY, JSON.stringify(a));}
 var currentUser=null;
 /* === تشفير كلمات السر — SHA-256 + ملح — base v5 === */
