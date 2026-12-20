@@ -1,6 +1,6 @@
 {
-  "appId": "com.fadol.taqweem",
-  "appName": "التقويم الشامل",
+"appId": "com.fadol.albaqiyatalsalihat",
+  "appName": "الباقيات الصالحات",
   "webDir": "www",
   "bundledWebRuntime": false,
   "plugins": {
