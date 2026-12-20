@@ -10145,127 +10145,58 @@ var page=document.getElementById('taq-taqibat-page');if(page)page.style.display=
 try{if(window.__taqPushLayer)window.__taqPushLayer('taqibat');}catch(e){}
 if(window.__taqOpenChapterById&&MAP[prayer])window.__taqOpenChapterById(MAP[prayer]);};
 })();</script>
-<script id="taq-sujud-test-script">(function(){
-var counts={prox:0,vib:0,cam:0,touch:0},active=null,open=false,overlay=null,els={};
+<script id="taq-proximity-test-script">(function(){
+var near=0,far=0,last=null,open=false;
 function el(tag,css,text){var e=document.createElement(tag);if(css)e.style.cssText=css;if(text!=null)e.textContent=text;return e;}
-var CARD='var(--khira-card,#fffdf4)',INK='var(--khira-ink,#2b2110)',GOLD='var(--c-d4af37,#d4af37)',BTN='var(--khira-btn-bg,#8c6a21)',BTNINK='var(--khira-btn-ink,#fffdf4)';
-var btn=el('button','position:fixed;left:14px;bottom:86px;z-index:99990;padding:10px 16px;border-radius:999px;border:1.5px solid '+GOLD+';background:'+CARD+';color:'+INK+';font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)','عدّ السجود');
+var btn=el('button','position:fixed;left:14px;bottom:86px;z-index:99990;padding:10px 16px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)','حسّاس القرب');
 document.body.appendChild(btn);
-function bump(k){counts[k]++;if(els[k+'Count'])els[k+'Count'].textContent=counts[k];if(navigator.vibrate)navigator.vibrate(60);}
-function setActive(k){active=k;['prox','vib','cam','touch'].forEach(function(x){if(els['card-'+x])els['card-'+x].style.borderColor=(x===k?'#15803d':GOLD);});if(k)try{localStorage.setItem('taq_sujud_method',k);}catch(e){}}
-var vibHandler=null,camStream=null,camTimer=null;
-function stopAll(){
- try{if(window.TaqProximity)window.TaqProximity.stop();}catch(e){}
- if(vibHandler){window.removeEventListener('devicemotion',vibHandler);vibHandler=null;}
- if(camTimer){clearInterval(camTimer);camTimer=null;}
- if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;if(els.camVideo)els.camVideo.style.display='none';}
- setActive(null);
-}
-function closeCard(){stopAll();if(overlay)overlay.remove();overlay=null;open=false;els={};}
-function row(label){var r=el('div','display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid rgba(212,175,55,.35);font-weight:800');r.appendChild(el('span','',label));var v=el('span','','—');r.appendChild(v);return[r,v];}
-function makeBtn(text,primary){return el('button','flex:1;padding:11px;border-radius:999px;border:1.5px solid '+GOLD+';background:'+(primary?BTN:CARD)+';color:'+(primary?BTNINK:INK)+';font-family:inherit;font-size:15px;font-weight:900;cursor:pointer',text);}
-function section(key,title,note){
- var c=el('div','border:1.5px solid '+GOLD+';border-radius:18px;padding:14px 16px;margin-bottom:12px;text-align:right');
- els['card-'+key]=c;
- c.appendChild(el('div','font-size:18px;font-weight:900;margin-bottom:6px',title));
- var rows={};
- return {card:c,addRow:function(label){var r=row(label);c.appendChild(r[0]);return r[1];},
-  finish:function(){
-   c.appendChild(el('div','line-height:1.9;font-weight:700;margin:10px 0 2px',note));
-   var big=el('div','font-size:36px;font-weight:900;text-align:center;margin:8px 0 2px',counts[key]);els[key+'Count']=big;c.appendChild(big);
-   var btns=el('div','display:flex;gap:8px;margin-top:10px');
-   var start=makeBtn('بدء',true),stop=makeBtn('إيقاف'),reset=makeBtn('تصفير');
-   stop.onclick=stopAll;
-   reset.onclick=function(){counts[key]=0;big.textContent='0';};
-   btns.appendChild(start);btns.appendChild(stop);btns.appendChild(reset);c.appendChild(btns);
-   return start;
-  }};
-}
-var proxLast=null;
-window.onNativeProximity=function(value,max,isNear){
- if(!open)return;
- if(els.proxState)els.proxState.textContent=(isNear?'قريب':'بعيد')+' ('+value+' سم)';
- if(active==='prox'&&proxLast!==null&&isNear&&!proxLast)bump('prox');
- proxLast=isNear;
-};
+var overlay=null,stateEl=null,valueEl=null,nearEl=null,farEl=null,msgEl=null,existsEl=null,nameEl=null,maxEl=null;
+function fmt(v){var n=parseFloat(v);if(!isFinite(n))return '—';return (Math.round(n*10)/10).toString();}
+function row(label){var r=el('div','display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid rgba(212,175,55,.28);font-weight:700;font-size:15px;align-items:center');r.appendChild(el('span','',label));var v=el('span','','—');r.appendChild(v);return[r,v];}
+function closeCard(){if(overlay)overlay.remove();overlay=null;open=false;try{if(window.TaqProximity)window.TaqProximity.stop();}catch(e){}}
 btn.onclick=function(){
  if(open){closeCard();return;}
  open=true;
- overlay=el('div','position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px');
- var card=el('div','width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:'+CARD+';color:'+INK+';border:1.5px solid '+GOLD+';border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit');
+ overlay=el('div','position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px');
+ var card=el('div','width:100%;max-width:420px;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37);border-radius:24px;padding:18px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit;text-align:center');
  card.dir='rtl';
- var head=el('div','display:flex;justify-content:space-between;align-items:center;margin-bottom:6px');
- head.appendChild(el('div','font-size:19px;font-weight:900','اختبار عدّ السجود'));
+ var head=el('div','display:flex;justify-content:space-between;align-items:center;margin-bottom:10px');
+ head.appendChild(el('div','font-size:19px;font-weight:900','اختبار حسّاس القرب'));
  var x=el('button','border:none;background:none;color:inherit;font-size:20px;cursor:pointer;font-family:inherit','✕');x.onclick=closeCard;head.appendChild(x);card.appendChild(head);
- card.appendChild(el('div','line-height:1.9;font-weight:700;margin-bottom:12px','أربعة خيارات، شغّل واحدًا فقط في كل مرة، وجرّبه بالسجود، ثم اختر ما يثبت عندك. اختيارك يُحفظ.'));
-
- var s1=section('prox','1. حسّاس القرب','الإذن: قد يطلب إذن الميكروفون، لأن بعض الهواتف تصنع حسّاس القرب بالموجات فوق الصوتية من السماعة والميكروفون. لا يُسجَّل صوت ولا يُحفظ.');
- els.proxExists=s1.addRow('وجود الحسّاس');els.proxName=s1.addRow('اسم الحسّاس');els.proxMax=s1.addRow('أقصى مدى');els.proxState=s1.addRow('الحالة الآن');
- var proxStart=s1.finish();card.appendChild(s1.card);
- function proxCheck(){
-  var p=window.TaqProximity;
-  if(!p){els.proxExists.textContent='غير متصل بالتطبيق';return false;}
-  try{var ex=p.isAvailable();els.proxExists.textContent=ex?'موجود':'غير موجود';els.proxName.textContent=ex?(p.getName()||'—'):'—';els.proxMax.textContent=ex?(p.getMaxRange()+' سم'):'—';return ex;}
-  catch(e){els.proxExists.textContent='تعذّر الفحص';return false;}
- }
- proxStart.onclick=function(){stopAll();if(!proxCheck())return;proxLast=null;setActive('prox');try{window.TaqProximity.start();}catch(e){}};
-
- var s2=section('vib','2. اهتزاز الأرض','الإذن: لا يحتاج إذنًا. ضع الهاتف على الأرض بجانب التربة، فيلتقط اهتزاز وصول اليدين إلى الأرض. إن عدّ زائدًا ارفع رقم الحساسية، وإن لم يعدّ أنزله.');
- els.vibExists=s2.addRow('وجود حسّاس الحركة');els.vibVal=s2.addRow('قوة الاهتزاز الآن');
- var thrRow=row('الحساسية');var thrWrap=el('span','');var thr=el('input','width:110px;vertical-align:middle');thr.type='range';thr.min='0.3';thr.max='3';thr.step='0.1';thr.value='1';
- var thrVal=el('span','','1');thr.oninput=function(){thrVal.textContent=thr.value;};thrWrap.appendChild(thr);thrWrap.appendChild(thrVal);thrRow[1].replaceWith(thrWrap);s2.card.appendChild(thrRow[0]);
- var vibStartBtn=s2.finish();card.appendChild(s2.card);
- els.vibExists.textContent=('DeviceMotionEvent' in window)?'موجود':'غير موجود';
- function vibGo(){
-  stopAll();setActive('vib');var lastMag=null,lastBump=0;
-  vibHandler=function(e){var a=e.accelerationIncludingGravity;if(!a||a.x===null)return;
-   var mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
-   if(lastMag!==null){var d=Math.abs(mag-lastMag);if(els.vibVal)els.vibVal.textContent=d.toFixed(2);
-    var now=Date.now();if(d>parseFloat(thr.value)&&now-lastBump>1500){lastBump=now;bump('vib');}}
-   lastMag=mag;};
-  window.addEventListener('devicemotion',vibHandler);
- }
- vibStartBtn.onclick=function(){
-  if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){
-   DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')vibGo();else els.vibExists.textContent='رُفض الإذن';});
-  }else vibGo();
- };
-
- var s3=section('cam','3. الكاميرا الأمامية','الإذن: يطلب إذن الكاميرا، لأن العدّ يكون بمراقبة إظلام الصورة عند اقتراب الجبهة. لا تُصوَّر صورة ولا تُحفظ ولا تُرسل، وتتوقف الكاميرا عند الإيقاف. يعمل في النور ويضعف في العتمة. أول ضغطة قد تطلب الإذن فقط، فاسمح ثم اضغط بدء مرة ثانية.');
- els.camExists=s3.addRow('وجود الكاميرا');els.camVal=s3.addRow('إضاءة الصورة الآن');
- var video=el('video','width:120px;border-radius:12px;display:none;margin:8px auto');video.autoplay=true;video.playsInline=true;video.muted=true;els.camVideo=video;s3.card.appendChild(video);
- var camStartBtn=s3.finish();card.appendChild(s3.card);
- els.camExists.textContent=(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'موجودة':'غير موجودة';
- camStartBtn.onclick=function(){
-  stopAll();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){els.camExists.textContent='غير موجودة';return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
-   camStream=st;setActive('cam');var base=null,dark=false;
-   video.srcObject=st;video.style.display='block';
-   var cv=document.createElement('canvas');cv.width=32;cv.height=24;var cx=cv.getContext('2d',{willReadFrequently:true});
-   camTimer=setInterval(function(){
-    if(video.readyState<2)return;
-    cx.drawImage(video,0,0,32,24);
-    var d=cx.getImageData(0,0,32,24).data,sum=0;
-    for(var i=0;i<d.length;i+=16)sum+=(d[i]+d[i+1]+d[i+2])/3;
-    var avg=sum/(d.length/16);
-    if(els.camVal)els.camVal.textContent=Math.round(avg);
-    if(base===null){base=avg;return;}
-    if(!dark&&avg<base*0.6){dark=true;bump('cam');}
-    else if(dark&&avg>base*0.85){dark=false;}
-    else if(!dark)base=base*0.95+avg*0.05;
-   },150);
-  }).catch(function(){els.camExists.textContent='رُفض الإذن أو تعذّر الفتح';});
- };
-
- var s4=section('touch','4. اللمس','الإذن: لا يحتاج إذنًا ولا حسّاسًا. اضغط الزر الكبير عند كل سجدة، وهو المضمون في كل الهواتف.');
- var tRow=s4.addRow('وجود اللمس');tRow.textContent='موجود دائمًا';
- var touchStart=s4.finish();touchStart.textContent='سجدة';
- touchStart.onclick=function(){stopAll();setActive('touch');bump('touch');};
- card.appendChild(s4.card);
-
+ var r1=row('وجود الحسّاس');existsEl=r1[1];card.appendChild(r1[0]);
+ var r2=row('اسم الحسّاس');nameEl=r2[1];card.appendChild(r2[0]);
+ var r3=row('أقصى مدى');maxEl=r3[1];card.appendChild(r3[0]);
+ stateEl=el('div','font-size:34px;font-weight:900;margin:12px 0 2px;line-height:1.4','—');card.appendChild(stateEl);
+ var r4=row('القيمة الآن');valueEl=r4[1];card.appendChild(r4[0]);
+ var r5=row('مرات القرب');nearEl=r5[1];nearEl.textContent=near;card.appendChild(r5[0]);
+ var r6=row('مرات البعد');farEl=r6[1];farEl.textContent=far;card.appendChild(r6[0]);
+ var btns=el('div','display:flex;gap:10px;margin-top:16px');
+ var start=el('button','flex:1;padding:12px;border-radius:999px;border:1px solid var(--c-d4af37,#d4af37);background:var(--khira-btn-bg,#8c6a21);color:var(--khira-btn-ink,#fffdf4);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','بدء الاختبار');
+ var stop=el('button','flex:1;padding:12px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','إيقاف');
+ btns.appendChild(start);btns.appendChild(stop);card.appendChild(btns);
+ msgEl=el('div','line-height:1.9;font-weight:700;font-size:14px;margin-top:12px;opacity:.88','');card.appendChild(msgEl);
  overlay.appendChild(card);document.body.appendChild(overlay);
  overlay.onclick=function(e){if(e.target===overlay)closeCard();};
- proxCheck();setTimeout(function(){if(open)proxCheck();},800);
+ var p=window.TaqProximity;
+ if(!p){existsEl.textContent='غير متصل';msgEl.textContent='لم يصل التطبيق إلى كود الحسّاس. ابنِ بملف البناء الجديد أولًا، ويبقى العدّ باللمس كما هو.';return;}
+ try{
+  var has=p.isAvailable();
+  existsEl.textContent=has?'موجود':'غير موجود';
+  var nm=p.getName();nameEl.textContent=(nm&&nm!=='null')?nm:'—';
+  var mx=parseFloat(p.getMaxRange());maxEl.textContent=(isFinite(mx)&&mx>0?fmt(mx)+' سم':'—');
+  msgEl.textContent=has?'اضغط بدء الاختبار، ثم مرّر يدك فوق أعلى الشاشة، أو ضع الهاتف بجانب التربة واسجد.':'لا يوجد حسّاس قرب في هذا الجهاز، فيبقى العدّ باللمس كما هو.';
+ }catch(e){existsEl.textContent='تعذّر الفحص';msgEl.textContent='تعذّر فحص الحسّاس، ويبقى العدّ باللمس كما هو.';}
+ start.onclick=function(){near=0;far=0;last=null;nearEl.textContent=0;farEl.textContent=0;try{window.TaqProximity.start();msgEl.textContent='الاختبار يعمل. كل سجدة يجب أن تزيد عدّاد القرب مرة، والرفع منها يزيد عدّاد البعد مرة.';}catch(e){msgEl.textContent='تعذّر بدء الاختبار.';}};
+ stop.onclick=function(){try{window.TaqProximity.stop();}catch(e){}stateEl.textContent='—';msgEl.textContent='توقف الاختبار.';};
+};
+window.onNativeProximity=function(value,max,isNear){
+ if(!open||!stateEl)return;
+ existsEl.textContent='موجود';
+ var mv=parseFloat(max);if(isFinite(mv)&&mv>0)maxEl.textContent=fmt(mv)+' سم';
+ valueEl.textContent=fmt(value)+' سم';
+ stateEl.textContent=isNear?'قريب':'بعيد';
+ stateEl.style.color=isNear?'#15803d':'';
+ if(last!==null&&isNear!==last){if(isNear){near++;nearEl.textContent=near;}else{far++;farEl.textContent=far;}}
+ last=isNear;
 };
 })();</script></body></html>
