@@ -10145,58 +10145,205 @@ var page=document.getElementById('taq-taqibat-page');if(page)page.style.display=
 try{if(window.__taqPushLayer)window.__taqPushLayer('taqibat');}catch(e){}
 if(window.__taqOpenChapterById&&MAP[prayer])window.__taqOpenChapterById(MAP[prayer]);};
 })();</script>
-<script id="taq-proximity-test-script">(function(){
-var near=0,far=0,last=null,open=false;
+<script id="taq-sensor-script">(function(){
+var METHODS=[
+ {k:'prox',t:'حسّاس القرب',d:'قد يطلب إذن الميكروفون، لأن بعض الهواتف تصنع حسّاس القرب بالموجات فوق الصوتية. لا يُسجَّل صوت ولا يُحفظ. الحسّاس أعلى الشاشة.'},
+ {k:'cam',t:'الكاميرا الأمامية',d:'يطلب إذن الكاميرا لمراقبة إظلام الصورة عند اقتراب الجبهة. لا تُحفظ صورة ولا تُرسل. يعمل في النور ويضعف في العتمة.'},
+ {k:'vib',t:'اهتزاز الأرض',d:'لا يحتاج إذنًا. ضع الهاتف على الأرض بجانب التربة فيلتقط اهتزاز وصول اليدين إلى الأرض.'},
+ {k:'touch',t:'اللمس',d:'لا يحتاج إذنًا ولا حسّاسًا. اضغط على العدّاد عند كل سجدة، وهو المضمون في كل الهواتف.'}
+];
+function method(){try{return localStorage.getItem('taq_sujud_method')||'touch';}catch(e){return 'touch';}}
+function setMethod(k){try{localStorage.setItem('taq_sujud_method',k);}catch(e){}}
+function thr(){try{return parseFloat(localStorage.getItem('taq_vib_thr'))||1;}catch(e){return 1;}}
 function el(tag,css,text){var e=document.createElement(tag);if(css)e.style.cssText=css;if(text!=null)e.textContent=text;return e;}
-var btn=el('button','position:fixed;left:14px;bottom:86px;z-index:99990;padding:10px 16px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)','حسّاس القرب');
-document.body.appendChild(btn);
-var overlay=null,stateEl=null,valueEl=null,nearEl=null,farEl=null,msgEl=null,existsEl=null,nameEl=null,maxEl=null;
-function fmt(v){var n=parseFloat(v);if(!isFinite(n))return '—';return (Math.round(n*10)/10).toString();}
-function row(label){var r=el('div','display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid rgba(212,175,55,.28);font-weight:700;font-size:15px;align-items:center');r.appendChild(el('span','',label));var v=el('span','','—');r.appendChild(v);return[r,v];}
-function closeCard(){if(overlay)overlay.remove();overlay=null;open=false;try{if(window.TaqProximity)window.TaqProximity.stop();}catch(e){}}
-btn.onclick=function(){
- if(open){closeCard();return;}
- open=true;
- overlay=el('div','position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px');
- var card=el('div','width:100%;max-width:420px;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37);border-radius:24px;padding:18px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit;text-align:center');
- card.dir='rtl';
- var head=el('div','display:flex;justify-content:space-between;align-items:center;margin-bottom:10px');
- head.appendChild(el('div','font-size:19px;font-weight:900','اختبار حسّاس القرب'));
- var x=el('button','border:none;background:none;color:inherit;font-size:20px;cursor:pointer;font-family:inherit','✕');x.onclick=closeCard;head.appendChild(x);card.appendChild(head);
- var r1=row('وجود الحسّاس');existsEl=r1[1];card.appendChild(r1[0]);
- var r2=row('اسم الحسّاس');nameEl=r2[1];card.appendChild(r2[0]);
- var r3=row('أقصى مدى');maxEl=r3[1];card.appendChild(r3[0]);
- stateEl=el('div','font-size:34px;font-weight:900;margin:12px 0 2px;line-height:1.4','—');card.appendChild(stateEl);
- var r4=row('القيمة الآن');valueEl=r4[1];card.appendChild(r4[0]);
- var r5=row('مرات القرب');nearEl=r5[1];nearEl.textContent=near;card.appendChild(r5[0]);
- var r6=row('مرات البعد');farEl=r6[1];farEl.textContent=far;card.appendChild(r6[0]);
- var btns=el('div','display:flex;gap:10px;margin-top:16px');
- var start=el('button','flex:1;padding:12px;border-radius:999px;border:1px solid var(--c-d4af37,#d4af37);background:var(--khira-btn-bg,#8c6a21);color:var(--khira-btn-ink,#fffdf4);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','بدء الاختبار');
- var stop=el('button','flex:1;padding:12px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','إيقاف');
- btns.appendChild(start);btns.appendChild(stop);card.appendChild(btns);
- msgEl=el('div','line-height:1.9;font-weight:700;font-size:14px;margin-top:12px;opacity:.88','');card.appendChild(msgEl);
- overlay.appendChild(card);document.body.appendChild(overlay);
- overlay.onclick=function(e){if(e.target===overlay)closeCard();};
- var p=window.TaqProximity;
- if(!p){existsEl.textContent='غير متصل';msgEl.textContent='لم يصل التطبيق إلى كود الحسّاس. ابنِ بملف البناء الجديد أولًا، ويبقى العدّ باللمس كما هو.';return;}
- try{
-  var has=p.isAvailable();
-  existsEl.textContent=has?'موجود':'غير موجود';
-  var nm=p.getName();nameEl.textContent=(nm&&nm!=='null')?nm:'—';
-  var mx=parseFloat(p.getMaxRange());maxEl.textContent=(isFinite(mx)&&mx>0?fmt(mx)+' سم':'—');
-  msgEl.textContent=has?'اضغط بدء الاختبار، ثم مرّر يدك فوق أعلى الشاشة، أو ضع الهاتف بجانب التربة واسجد.':'لا يوجد حسّاس قرب في هذا الجهاز، فيبقى العدّ باللمس كما هو.';
- }catch(e){existsEl.textContent='تعذّر الفحص';msgEl.textContent='تعذّر فحص الحسّاس، ويبقى العدّ باللمس كما هو.';}
- start.onclick=function(){near=0;far=0;last=null;nearEl.textContent=0;farEl.textContent=0;try{window.TaqProximity.start();msgEl.textContent='الاختبار يعمل. كل سجدة يجب أن تزيد عدّاد القرب مرة، والرفع منها يزيد عدّاد البعد مرة.';}catch(e){msgEl.textContent='تعذّر بدء الاختبار.';}};
- stop.onclick=function(){try{window.TaqProximity.stop();}catch(e){}stateEl.textContent='—';msgEl.textContent='توقف الاختبار.';};
+var GOLD='#d4af37';
+/* ===== تشغيل الحسّاس ===== */
+var running=null,testCb=null,lastHit=0,proxLast=null,vibH=null,camStream=null,camTimer=null;
+function hit(){var now=Date.now();if(now-lastHit<1500)return;lastHit=now;
+ if(testCb){testCb();return;}
+ var f=document.getElementById('taq-rakah-frame');if(!f||!f.contentDocument)return;
+ var c=f.contentDocument.getElementById('count');if(!c||!c.classList.contains('on'))return;
+ var r=c.getBoundingClientRect();
+ c.dispatchEvent(new f.contentWindow.PointerEvent('pointerdown',{bubbles:true,clientX:r.width/2,clientY:r.height/2}));
+ if(navigator.vibrate)navigator.vibrate(60);
+}
+window.onNativeProximity=function(v,max,near){
+ if(running!=='prox')return;
+ if(proxLast!==null&&near&&!proxLast)hit();
+ proxLast=near;
 };
-window.onNativeProximity=function(value,max,isNear){
- if(!open||!stateEl)return;
- existsEl.textContent='موجود';
- var mv=parseFloat(max);if(isFinite(mv)&&mv>0)maxEl.textContent=fmt(mv)+' سم';
- valueEl.textContent=fmt(value)+' سم';
- stateEl.textContent=isNear?'قريب':'بعيد';
- stateEl.style.color=isNear?'#15803d':'';
- if(last!==null&&isNear!==last){if(isNear){near++;nearEl.textContent=near;}else{far++;farEl.textContent=far;}}
- last=isNear;
+function stopSensor(){
+ try{if(window.TaqProximity)window.TaqProximity.stop();}catch(e){}
+ if(vibH){window.removeEventListener('devicemotion',vibH);vibH=null;}
+ if(camTimer){clearInterval(camTimer);camTimer=null;}
+ if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}
+ running=null;proxLast=null;
+}
+function startSensor(k,cb){
+ stopSensor();testCb=cb||null;
+ if(k==='touch')return;
+ running=k;
+ if(k==='prox'){try{if(window.TaqProximity)window.TaqProximity.start();}catch(e){}}
+ else if(k==='vib'){
+  var lastMag=null;
+  vibH=function(e){var a=e.accelerationIncludingGravity;if(!a||a.x===null)return;
+   var mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+   if(lastMag!==null&&Math.abs(mag-lastMag)>thr())hit();
+   lastMag=mag;};
+  if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){
+   DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted'&&running==='vib')window.addEventListener('devicemotion',vibH);});
+  }else window.addEventListener('devicemotion',vibH);
+ }
+ else if(k==='cam'){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
+   if(running!=='cam'){st.getTracks().forEach(function(t){t.stop();});return;}
+   camStream=st;
+   var v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=st;
+   v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(v);
+   var cv=document.createElement('canvas');cv.width=32;cv.height=24;var cx=cv.getContext('2d',{willReadFrequently:true});
+   var base=null,dark=false;
+   camTimer=setInterval(function(){
+    if(v.readyState<2)return;
+    cx.drawImage(v,0,0,32,24);
+    var d=cx.getImageData(0,0,32,24).data,sum=0;
+    for(var i=0;i<d.length;i+=16)sum+=(d[i]+d[i+1]+d[i+2])/3;
+    var avg=sum/(d.length/16);
+    if(base===null){base=avg;return;}
+    if(!dark&&avg<base*0.6){dark=true;hit();}
+    else if(dark&&avg>base*0.85)dark=false;
+    else if(!dark)base=base*0.95+avg*0.05;
+   },150);
+  }).catch(function(){});
+ }
+}
+/* ===== قسم الإعدادات ===== */
+function existsText(k){
+ if(k==='prox')return window.TaqProximity?'يُفحص عند التشغيل':'غير متصل بالتطبيق';
+ if(k==='cam')return (navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'موجودة':'غير موجودة';
+ if(k==='vib')return ('DeviceMotionEvent' in window)?'موجود':'غير موجود';
+ return 'موجود دائمًا';
+}
+function injectSettings(scroll){
+ var body=document.querySelector('[data-settings="1"] .prayer-body');
+ if(!body)return false;
+ var sec=document.getElementById('taq-sensor-sec');
+ if(!sec){
+  sec=el('div','border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:14px;background:rgba(0,0,0,.04);direction:rtl;text-align:right;transition:box-shadow .4s');
+  sec.id='taq-sensor-sec';
+  sec.appendChild(el('h3','font-weight:900;font-size:15px;margin:0 0 4px','حسّاس عدّاد الركعات'));
+  sec.appendChild(el('p','font-size:12px;opacity:.65;margin:0 0 10px;line-height:1.8','اختر طريقة واحدة لعدّ السجود، وتعمل داخل عدّاد الركعات بعد بدء الصلاة.'));
+  var list=el('div','display:flex;flex-direction:column;gap:8px');
+  METHODS.forEach(function(m){
+   var lab=el('label','display:flex;gap:10px;align-items:flex-start;border:1.5px solid rgba(212,175,55,.4);border-radius:12px;padding:10px 12px;cursor:pointer');
+   lab.setAttribute('data-m',m.k);
+   var radio=el('input','margin-top:4px;width:18px;height:18px;accent-color:#8c6a21');radio.type='radio';radio.name='taq-sensor-method';radio.value=m.k;
+   radio.checked=(method()===m.k);
+   radio.onchange=function(){setMethod(m.k);paint();};
+   var box=el('div','flex:1');
+   var top=el('div','display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:14px');
+   top.appendChild(el('span','',m.t));
+   top.appendChild(el('span','font-size:11px;font-weight:700;opacity:.6',existsText(m.k)));
+   box.appendChild(top);
+   box.appendChild(el('div','font-size:12px;opacity:.7;line-height:1.8;margin-top:2px',m.d));
+   lab.appendChild(radio);lab.appendChild(box);list.appendChild(lab);
+  });
+  sec.appendChild(list);
+  var thrRow=el('div','display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:800');
+  thrRow.appendChild(el('span','','حساسية الاهتزاز'));
+  var range=el('input','flex:1;accent-color:#8c6a21');range.type='range';range.min='0.3';range.max='3';range.step='0.1';range.value=thr();
+  var thrVal=el('span','',thr());
+  range.oninput=function(){thrVal.textContent=range.value;try{localStorage.setItem('taq_vib_thr',range.value);}catch(e){}};
+  thrRow.appendChild(range);thrRow.appendChild(thrVal);sec.appendChild(thrRow);
+  thrRow.appendChild(el('span','font-size:11px;font-weight:700;opacity:.6','زائدًا ارفع، ناقصًا أنزل'));
+  var test=el('button','width:100%;height:44px;margin-top:12px;border-radius:12px;border:1px solid rgba(212,175,55,.6);background:#8c6a21;color:#fffdf4;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer','فحص الحسّاس المختار');
+  test.onclick=function(){openTest();};
+  sec.appendChild(test);
+  body.appendChild(sec);
+  function paint(){list.querySelectorAll('label').forEach(function(l){
+   var on=l.getAttribute('data-m')===method();
+   l.style.borderColor=on?'#15803d':'rgba(212,175,55,.4)';
+   l.style.background=on?'rgba(21,128,61,.08)':'transparent';
+  });}
+  sec._paint=paint;paint();
+ }
+ if(sec._paint)sec._paint();
+ if(scroll){sec.scrollIntoView({behavior:'smooth',block:'center'});
+  sec.style.boxShadow='0 0 0 3px rgba(212,175,55,.75)';
+  setTimeout(function(){sec.style.boxShadow='none';},1600);}
+ return true;
+}
+document.addEventListener('click',function(){setTimeout(function(){injectSettings(false);},350);},true);
+/* ===== نافذة الفحص ===== */
+function modal(title){
+ var ov=el('div','position:fixed;inset:0;z-index:100005;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:18px');
+ var card=el('div','width:100%;max-width:400px;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid '+GOLD+';border-radius:22px;padding:20px;font-family:inherit;direction:rtl;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)');
+ var head=el('div','display:flex;justify-content:space-between;align-items:center;margin-bottom:8px');
+ head.appendChild(el('div','font-size:18px;font-weight:900',title));
+ var x=el('button','border:none;background:none;color:inherit;font-size:20px;cursor:pointer;font-family:inherit','✕');
+ head.appendChild(x);card.appendChild(head);ov.appendChild(card);document.body.appendChild(ov);
+ function close(){ov.remove();}
+ x.onclick=close;ov.onclick=function(e){if(e.target===ov)close();};
+ return {card:card,close:close};
+}
+function bigBtn(text,primary){return el('button','width:100%;padding:13px;margin-top:10px;border-radius:14px;border:1.5px solid '+GOLD+';background:'+(primary?'#8c6a21':'transparent')+';color:'+(primary?'#fffdf4':'inherit')+';font-family:inherit;font-size:16px;font-weight:900;cursor:pointer',text);}
+function openTest(){
+ var k=method(),m=METHODS.filter(function(x){return x.k===k;})[0];
+ var mo=modal('فحص: '+m.t);
+ mo.card.appendChild(el('div','line-height:1.9;font-weight:700;font-size:14px;opacity:.85',m.d));
+ var count=0,big=el('div','font-size:52px;font-weight:900;margin:14px 0 2px','0');mo.card.appendChild(big);
+ mo.card.appendChild(el('div','font-weight:800;opacity:.7','مرات الالتقاط'));
+ var start=bigBtn('بدء الفحص',true),stop=bigBtn('إيقاف');
+ start.onclick=function(){count=0;big.textContent='0';
+  if(k==='touch'){start.textContent='اضغط هنا للعدّ';start.onclick=function(){count++;big.textContent=count;};return;}
+  startSensor(k,function(){count++;big.textContent=count;if(navigator.vibrate)navigator.vibrate(60);});
+ };
+ stop.onclick=function(){stopSensor();testCb=null;};
+ mo.card.appendChild(start);mo.card.appendChild(stop);
+ var oldClose=mo.close;mo.close=function(){stopSensor();testCb=null;oldClose();};
+}
+/* ===== الذهاب إلى الإعدادات ===== */
+function goSettings(){
+ stopSensor();testCb=null;
+ var p=document.getElementById('taq-rakah-page');if(p)p.style.display='none';
+ if(window.__taqOpenSettings)window.__taqOpenSettings();
+ var tries=0;var iv=setInterval(function(){tries++;if(injectSettings(true)||tries>20)clearInterval(iv);},150);
+}
+window.__taqSensorGear=function(){
+ if(method()==='touch'){goSettings();return;}
+ var mo=modal('حسّاس عدّاد الركعات');
+ var cur=METHODS.filter(function(x){return x.k===method();})[0];
+ mo.card.appendChild(el('div','line-height:1.9;font-weight:700;font-size:14px;opacity:.85','المشغَّل الآن: '+cur.t));
+ var b1=bigBtn('الانتقال إلى اللمس',true);
+ b1.onclick=function(){setMethod('touch');stopSensor();mo.close();};
+ var b2=bigBtn('الانتقال إلى الإعدادات');
+ b2.onclick=function(){mo.close();goSettings();};
+ mo.card.appendChild(b1);mo.card.appendChild(b2);
 };
-})();</script></body></html>
+/* ===== زر الإعدادات داخل عدّاد الركعات وربط العدّ ===== */
+function injectGear(){
+ var f=document.getElementById('taq-rakah-frame');if(!f||!f.contentDocument)return;
+ var d=f.contentDocument,bar=d.getElementById('bar');
+ if(!bar||d.getElementById('taq-gear'))return;
+ var g=d.createElement('button');g.id='taq-gear';g.className='btn round';g.setAttribute('aria-label','إعدادات الحسّاس');
+ g.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+ g.onclick=function(e){e.stopPropagation();try{parent.__taqSensorGear();}catch(err){}};
+ bar.appendChild(g);
+}
+function wrap(name,after){
+ var orig=window[name];if(typeof orig!=='function'||orig._taqWrapped)return;
+ var w=function(){var r=orig.apply(this,arguments);try{after();}catch(e){}return r;};
+ w._taqWrapped=true;window[name]=w;
+}
+function arm(){
+ wrap('openRakahPage',function(){setTimeout(injectGear,300);setTimeout(injectGear,900);});
+ wrap('__taqRakahCount',function(){injectGear();startSensor(method(),null);});
+ wrap('__taqRakahPick',function(){stopSensor();});
+ wrap('closeRakahPage',function(){stopSensor();});
+ wrap('__taqGoHome',function(){stopSensor();});
+ wrap('__taqGoTasbih',function(){stopSensor();});
+ wrap('__taqGoTaqibat',function(){stopSensor();});
+}
+arm();setTimeout(arm,1000);setTimeout(arm,3000);
+})();
+</script></body></html>
