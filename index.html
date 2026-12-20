@@ -1623,7 +1623,14 @@ try{
 window.MASTER_CITIES_FALLBACK=[{"name":"النجف الأشرف","code":"107","lat":32.026,"lng":44.346,"tz":3,"country_ar":"العراق"},{"name":"بيروت","code":"236","lat":33.889,"lng":35.494,"tz":2,"country_ar":"لبنان"},{"name":"بنت جبيل","code":"277","lat":33.11666667,"lng":35.43333333,"tz":2,"country_ar":"لبنان"},{"name":"كربلاء","code":"888","lat":32.616,"lng":44.025,"tz":3,"country_ar":"العراق"},{"name":"بغداد","code":"2341","lat":33.315,"lng":44.393,"tz":3,"country_ar":"العراق"},{"name":"قم","code":"1586","lat":34.64,"lng":50.876,"tz":4,"country_ar":"إيران"},{"name":"مشهد","code":"1185","lat":36.316,"lng":59.568,"tz":4,"country_ar":"إيران"}];
 window.MASTER_CITIES=window.MASTER_CITIES_FALLBACK.slice();</script><style id="SEMANTIC-CONTRAST-V151">.badge-strong{background-color:var(--badge-strong-bg);color:var(--badge-strong-ink);border-color:var(--badge-strong-border)}.badge-mash{background-color:var(--badge-mash-bg);color:var(--badge-mash-ink);border-color:var(--badge-mash-border)}.badge-riwaya{background-color:var(--badge-riwaya-bg);color:var(--badge-riwaya-ink);border-color:var(--badge-riwaya-border)}</style></head>
 
-<body dir="rtl" lang="ar">
+<body dir="rtl" lang="ar"><script id="taq-dialog-script">(function(){
+function card(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px';var c=document.createElement('div');c.dir='rtl';c.style.cssText='width:100%;max-width:420px;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37);border-radius:22px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit;text-align:center';o.appendChild(c);document.body.appendChild(o);return[o,c];}
+function btn(t,primary){var b=document.createElement('button');b.textContent=t;b.style.cssText='flex:1;padding:12px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:900;'+(primary?'background:var(--khira-btn-bg,#8c6a21);color:var(--khira-btn-ink,#fffdf4);border:1px solid var(--c-d4af37,#d4af37)':'background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37)');return b;}
+function textEl(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='white-space:pre-line;line-height:2;font-size:17px;font-weight:800;margin-bottom:18px';return d;}
+window.__taqMsg=function(t){var old=document.getElementById('taq-msg-card');if(old)old.remove();var d=document.createElement('div');d.id='taq-msg-card';d.dir='rtl';d.textContent=t;d.style.cssText='position:fixed;left:16px;right:16px;bottom:22px;z-index:999999;max-width:520px;margin:0 auto;text-align:center;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37);border-radius:18px;padding:14px 18px;font-weight:800;font-size:15px;line-height:1.8;box-shadow:0 12px 34px rgba(0,0,0,.25);cursor:pointer;font-family:inherit;white-space:pre-line';d.onclick=function(){d.remove();};document.body.appendChild(d);};
+window.__taqConfirm=function(t){return new Promise(function(res){var p=card(),o=p[0],c=p[1];c.appendChild(textEl(t));var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';var yes=btn('حسنًا',true),no=btn('إلغاء',false);yes.onclick=function(){o.remove();res(true);};no.onclick=function(){o.remove();res(false);};o.onclick=function(e){if(e.target===o){o.remove();res(false);}};row.appendChild(yes);row.appendChild(no);c.appendChild(row);});};
+window.__taqPrompt=function(t){return new Promise(function(res){var p=card(),o=p[0],c=p[1];c.appendChild(textEl(t));var inp=document.createElement('input');inp.type='password';inp.dir='rtl';inp.style.cssText='width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:16px;margin-bottom:16px;text-align:center';c.appendChild(inp);var row=document.createElement('div');row.style.cssText='display:flex;gap:10px';var yes=btn('حسنًا',true),no=btn('إلغاء',false);yes.onclick=function(){var v=inp.value;o.remove();res(v||null);};no.onclick=function(){o.remove();res(null);};o.onclick=function(e){if(e.target===o){o.remove();res(null);}};row.appendChild(yes);row.appendChild(no);c.appendChild(row);inp.focus();});};
+})();</script>
  <div id="root"></div>
  
  <script id="taq-data-loader">
@@ -1823,7 +1830,7 @@ Error generating stack: `+u.message+`
         try{ if(window._notify) window._notify("الباقيات الصالحات","التنبيهات تعمل بنجاح 🌙"); else new Notification("الباقيات الصالحات",{body:"التنبيهات تعمل بنجاح 🌙"}); }catch{}
         return;
       }
-      if(confirm("🔔 تفعيل الإشعارات؟\n\nلتذكيرك بالمناسبات قبل يوم ويومين، يلزم إذن الإشعارات. هل تأذن بذلك؟")){
+      if(await window.__taqConfirm("🔔 تفعيل الإشعارات؟\n\nلتذكيرك بالمناسبات قبل يوم ويومين، يلزم إذن الإشعارات. هل تأذن بذلك؟")){
         var req=await LN.requestPermissions();
         if(req.display==='granted'){
           if(Ql) try{Ql('granted')}catch(e){}
@@ -1831,16 +1838,16 @@ Error generating stack: `+u.message+`
           try{ if(window._notify) window._notify("الباقيات الصالحات","سيتم تذكيرك بالمناسبات القادمة"); else new Notification("الباقيات الصالحات",{body:"سيتم تذكيرك بالمناسبات القادمة"}); }catch{}
         }else{
           T("لم يتم تفعيل التنبيهات");
-          alert("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات");
+          window.__taqMsg("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات");
         }
       }
       return;
     }
     if(!("Notification"in window)){T("التنبيهات غير مدعومة في هذا المتصفح");return}
     if(Notification.permission==="granted"){T("التنبيهات مفعلة ✓");try{ if(window._notify) window._notify("الباقيات الصالحات","التنبيهات تعمل بنجاح 🌙"); else new Notification("الباقيات الصالحات",{body:"التنبيهات تعمل بنجاح 🌙"}); }catch{}return}
-    if(Notification.permission==="denied"){T("تم حظر التنبيهات من إعدادات المتصفح");alert("تم حظر التنبيهات. فعلها من إعدادات المتصفح > الأذونات");return}
+    if(Notification.permission==="denied"){T("تم حظر التنبيهات من إعدادات المتصفح");window.__taqMsg("تم حظر التنبيهات. فعلها من إعدادات المتصفح > الأذونات");return}
     if(Notification.permission==="default"){
-      if(confirm("🔔 تفعيل الإشعارات؟\n\nهل تسمح للتقويم بتذكيرك بالمناسبات؟")){
+      if(await window.__taqConfirm("🔔 تفعيل الإشعارات؟\n\nهل تسمح للتقويم بتذكيرك بالمناسبات؟")){
         let o=await Notification.requestPermission();
         if(Ql) try{Ql(o)}catch(e){}
         if(o==="granted"){T("تم تفعيل التنبيهات ✓");try{ if(window._notify) window._notify("الباقيات الصالحات","سيتم تذكيرك بالمناسبات القادمة"); else new Notification("الباقيات الصالحات",{body:"سيتم تذكيرك بالمناسبات القادمة"}); }catch{}}
@@ -1864,18 +1871,18 @@ Error generating stack: `+u.message+`
    var LN=window.Capacitor.Plugins.LocalNotifications;
    var perm=await LN.checkPermissions();
    if(perm.display!=='granted'){
-    if(confirm("🔔 لتفعيل التذكير بهذه المناسبة\n\nيلزم إذن الإشعارات. هل تأذن بذلك؟")){
+    if(await window.__taqConfirm("🔔 لتفعيل التذكير بهذه المناسبة\n\nيلزم إذن الإشعارات. هل تأذن بذلك؟")){
      var req=await LN.requestPermissions();
-     if(req.display!=='granted'){ alert("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات"); return; }
+     if(req.display!=='granted'){ window.__taqMsg("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات"); return; }
     }else{ return; }
    }
   }else{
    if("Notification" in window){
-    if(Notification.permission==="denied"){ alert("تم حظر التنبيهات من إعدادات المتصفح. فعلها من الإعدادات"); return; }
+    if(Notification.permission==="denied"){ window.__taqMsg("تم حظر التنبيهات من إعدادات المتصفح. فعلها من الإعدادات"); return; }
     if(Notification.permission==="default"){
-     if(!confirm("🔔 للسماح بتذكير المناسبات، هل تسمح بالإشعارات؟")) return;
+     if(!await window.__taqConfirm("🔔 للسماح بتذكير المناسبات، هل تسمح بالإشعارات؟")) return;
      var p=await Notification.requestPermission();
-     if(p!=="granted"){ alert("يمكنك تفعيلها من إعدادات المتصفح"); return; }
+     if(p!=="granted"){ window.__taqMsg("يمكنك تفعيلها من إعدادات المتصفح"); return; }
      if(window.Ql) try{ window.Ql(p); }catch(e){}
      // تحديث حالة الزر العام إن وجد
      try{ if(typeof Ql!=='undefined') Ql(p); }catch(e){}
@@ -1892,7 +1899,7 @@ Error generating stack: `+u.message+`
  try{ if(window._notify) window._notify(o.title,`سيتم تذكيرك قبل يوم من ${o.title}`); else new Notification(o.title,{body:`سيتم تذكيرك قبل يوم من ${o.title}`}); }catch{}
 },
 
-Ka=(o)=>{let f=o.ownerGroupId??15;Tl(o),Ui(!1);let k=o.aamal||[],z=o.aamalEnabled!==!1;Ln({title:o.title,day:o.day,month:o.month,type:o.type,strength:o.strength,strengthDisplay:o.strength==="رواية"?"على رواية ذكرها المؤرخون":o.strength,ownerGroupId:o.ownerGroupId??f,desc:o.desc,source:o.source||"",aamalEnabled:z,aamalList:k.length>0?k:Ca(o).aamal||[]}),wt(""),Nt(""),ar(!0)},Za=()=>{Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:15,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},nd=()=>{if(!K.title.trim()){T("العنوان مطلوب");return}if(K.day<1||K.day>30){T("اليوم يجب أن يكون بين 1 و 30");return}let o=K.strengthDisplay==="صحيحة"?"صحيحة":K.strengthDisplay==="مشهورة"?"مشهورة":"رواية",f={id:Va?Va.id:Math.max(0,...ki.map((k)=>k.id),...Qr.map((k)=>k.id))+1,day:K.day,month:K.month,title:K.title.trim(),type:K.type,strength:o,desc:K.desc.trim()||"مناسبة شيعية",source:K.source.trim(),ownerGroupId:K.ownerGroupId};if(K.aamalEnabled)if(K.aamalList&&K.aamalList.length>0)f.aamal=K.aamalList,f.aamalSource=K.source||"محرر يدوياً",f.aamalEnabled=!0;else{let k=Ca(f);f.aamal=k.aamal,f.aamalSource=k.aamalSource,f.aamalEnabled=!0}else f.aamal=[],f.aamalEnabled=!1;if(Kl)Qe((k)=>[...k,f]),T("تمت إضافة المناسبة ✓");else Qe((k)=>{if(k.find(($)=>$.id===f.id))return k.map(($)=>$.id===f.id?f:$);return[...k,f]}),T("تم تحديث المناسبة ✓");ar(!1),Tl(null)},ed=(o)=>{if(!confirm(`هل أنت متأكد من حذف ${o.title}؟`))return;Ri((f)=>f.includes(o.id)?f:[...f,o.id]),Qe((f)=>f.filter((k)=>k.id!==o.id)),T(`تم حذف ${o.title} ✓`)},ah=(o)=>{let f=Math.max(0,...ki.map((z)=>z.id),...Qr.map((z)=>z.id))+1,k={...o,id:f,title:o.title+" (نسخة)"};Qe((z)=>[...z,k]),T("تم نسخ المناسبة ✓")},Ki=(o,f)=>{let k=f.includes("صحيحة")?"صحيحة":f.includes("مشهورة")?"مشهورة":"رواية",$={...o,strength:k};Qe((g)=>{if(g.find((F)=>F.id===o.id))return g.map((F)=>F.id===o.id?$:F);return[...g,$]}),T(`تم تغيير القوة إلى ${k} ✓`)},rd=()=>{ try{ var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||{events:[],sections:[],aamalByDate:{},shortcuts:[]}; var customEvents=JSON.parse(localStorage.getItem('customEvents_v2')||'[]'); var deletedIds=JSON.parse(localStorage.getItem('deletedIds_v2')||'[]'); var customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); var delSet=new Set(deletedIds); var map=new Map(); (base.events||[]).forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); customEvents.forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); var mergedEvents=Array.from(map.values()); var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json;charset=utf-8'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='taq-data.json'; a.click(); URL.revokeObjectURL(url); T('تم تصدير taq-data.json ✅ '+mergedEvents.length+' مناسبة'); }catch(e){ alert('خطأ: '+e.message); } },Wl=()=>{return cr&&cr.length>0?cr:Aa},td=()=>{if(!Fi.trim()){T("اسم القسم مطلوب");return}let o=Wl(),k={id:Math.max(0,...o.map(($)=>$.id))+1,label:Fi.trim(),icon:Fa.trim()||"\uD83D\uDCC1"},z=[...o,k];St(z),Li((f)=>{let s=new Set(f);s.add(k.id);return s}),Ia(""),Ba("\uD83D\uDCC1"),T(`تمت إضافة القسم ${k.label} ✓`)},ld=(o)=>{if(o<=37){if(!confirm("هذا قسم أساسي، هل تريد حذفه؟ سيتم نقل مناسباته إلى مناسبات عامة."))return}let k=Wl().filter((z)=>z.id!==o);St(k),Qe((z)=>z.map(($)=>$.ownerGroupId===o?{...$,ownerGroupId:15}:$)),T("تم حذف القسم ✓")},ud=(o)=>{Oi(o.id),Qi(o.label),Ii(o.icon)},id=()=>{if(!$i)return;if(!Vi.trim()){T("الاسم مطلوب");return}let f=Wl().map((k)=>k.id===$i?{...k,label:Vi.trim(),icon:Qa.trim()||"\uD83D\uDCC1"}:k);St(f),Oi(null),Qi(""),Ii(""),T("تم تعديل القسم ✓")},Wa=(o,f)=>{let k=Wl(),z=k.findIndex((F)=>F.id===o);if(z===-1)return;let $=z+f;if($<0||$>=k.length)return;let g=[...k],[L]=g.splice(z,1);g.splice($,0,L),St(g)},od=(o)=>{Pt(!1),Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:o,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},Xl=({ev:o})=>{if(!fe)return null;let f=o.strength;return s("div",{className:"mt-3 bg-gray-900/70 border border-white/10 rounded-xl p-2.5 space-y-2.5",children:[a("div",{className:"h-[1px] bg-white/10 w-full"}),a("div",{className:"text-[10px] font-bold text-white/50",children:"\uD83D\uDEE1️ لوحة الإدارة - تغيير سريع للقوة:"}),s("div",{className:"flex gap-1.5",children:[a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"صحيحة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="صحيحة"?"bg-emerald-600 border-emerald-500 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"صحيحة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"مشهورة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="مشهورة"?"bg-amber-500 border-amber-400 text-[#0a1f14] shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"مشهورة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"على رواية")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="رواية"?"bg-orange-500 border-orange-400 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"على رواية"})]}),a("div",{className:"h-[1px] bg-white/5 w-full"}),s("div",{className:"grid grid-cols-2 gap-2",children:[s("button",{onClick:(g)=>{g.stopPropagation(),Ka(o)},className:"h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black border border-blue-500/50 shadow-lg shadow-blue-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"✏️"}),a("span",{children:"تعديل"})]}),s("button",{onClick:(g)=>{g.stopPropagation(),ed(o)},className:"h-11 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-black border border-red-500/50 shadow-lg shadow-red-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"\uD83D\uDDD1️"}),a("span",{children:"حذف"})]})]})]})};N.useEffect(()=>{if(_.trim().length>=1)O(!0);else O(!1)},[_]),N.useEffect(()=>{try{let o=localStorage.getItem("hijriCorrection");if(o!==null){let f=parseInt(o,10);if(!isNaN(f)&&f>=-10&&f<=10)I(f)}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("hijriCorrection",String(U))}catch{}},[U]),N.useEffect(()=>{try{let f=localStorage.getItem("customEvents_v2");if(f){let z=JSON.parse(f);if(Array.isArray(z))Qe(z)}let k=localStorage.getItem("deletedIds_v2");if(k){let z=JSON.parse(k);if(Array.isArray(z))Ri(z.filter(($)=>typeof $==="number"))}let _cg=localStorage.getItem("customOwnerGroups_v2");if(_cg){try{let _v=JSON.parse(_cg);if(Array.isArray(_v))St(_v)}catch{}}}catch{}},[]),N.useEffect(()=>{try{void 0}catch{}},[fe]),N.useEffect(()=>{try{localStorage.setItem("customEvents_v2",JSON.stringify(Qr))}catch{}},[Qr]),N.useEffect(()=>{try{localStorage.setItem("deletedIds_v2",JSON.stringify(zt))}catch{}},[zt]),N.useEffect(()=>{try{localStorage.setItem("customOwnerGroups_v2",JSON.stringify(cr))}catch{}},[cr]),N.useEffect(()=>{try{let o=localStorage.getItem("smartReminders");if(o){let f=JSON.parse(o);if(f&&typeof f==="object")As((k)=>({master:f.master??k.master,items:{...k.items,...f.items||{}}}))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("smartReminders",JSON.stringify(_t))}catch{}},[_t]),N.useEffect(()=>{try{let o=localStorage.getItem("eventReminders");if(o){let f=JSON.parse(o);if(Array.isArray(f))Ni(f.filter((k)=>typeof k==="number"))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("eventReminders",JSON.stringify(ke))}catch{}},[ke]),N.useEffect(()=>{let o=(k)=>{k.preventDefault(),j(k)},f=()=>{Wn(!0),j(null),or(!1)};window.addEventListener("beforeinstallprompt",o),window.addEventListener("appinstalled",f);try{let k=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===!0;Wn(!!k)}catch{}return()=>{window.removeEventListener("beforeinstallprompt",o),window.removeEventListener("appinstalled",f)}},[]),N.useEffect(()=>{let FINAL=null;try{if(window._taqwimGridDay){let _dbT=new Date();let _dbD=window._taqwimGridDay(_dbT.getFullYear(),_dbT.getMonth()+1,_dbT.getDate());if(_dbD&&_dbD.hd)FINAL=_dbD;}}catch(e){} try{if(!FINAL||!FINAL.hd){let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}}catch(e){} if(!FINAL)FINAL=window._ummAlQuraToday();try{if(window.getDisplayHijri)FINAL=window.getDisplayHijri(FINAL);}catch(e){}let dev=new Date();let dY=dev.getFullYear(),dM=dev.getMonth()+1,dD=dev.getDate();c(FINAL.hy);m(FINAL.hm);C(FINAL.hd);try{u(FINAL);}catch(e){} try{t($r(dev));}catch(e){} try{e(FINAL.dt||FINAL.finalStr);}catch(e){} let k=FINAL;;wi({gy:dY,gm:dM,gd:dD});Oe(dY);ie(dM);Ve(dD);},[]),N.useEffect(()=>{let o=setInterval(()=>{Ds(Date.now());try{let f=new Date,k=In(f,U),z=_i(k);if(z){u(z),t($r(f)),e(ka(k));let $=ir(f),g=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(f),L=parseInt(g,10)||f.getFullYear();wi({gy:L,gm:$.month,gd:$.day})}}catch{}},60000);return()=>clearInterval(o)},[U]);let Ir=N.useMemo(()=>{let o=ki.filter((k)=>!zt.includes(k.id)),f=new Map;return o.forEach((k)=>f.set(k.id,k)),Qr.forEach((k)=>{if(!zt.includes(k.id))f.set(k.id,k)}),Array.from(f.values())},[Qr,zt]),Fr=N.useMemo(()=>{return Ir.filter((o)=>{if(E==="wilada"&&o.type!=="wilada")return!1;if(E==="wafat"&&o.type!=="wafat")return!1;if(E==="eid"&&o.type!=="eid")return!1;return!0})},[E,Ir]),ve=N.useMemo(()=>{let o=new Map;return Fr.forEach((f)=>{let k=`${f.month}-${f.day}`;if(!o.has(k))o.set(k,[]);o.get(k).push(f)}),o},[Fr]),Zi=N.useMemo(()=>{let o=(window._normalizeArabic?window._normalizeArabic(_):_.trim().toLowerCase());if(!o)return[];return Ir.filter((f)=>{if(E==="wilada"&&f.type!=="wilada")return!1;if(E==="wafat"&&f.type!=="wafat")return!1;if(E==="eid"&&f.type!=="eid")return!1;return(window._normalizeArabic?window._normalizeArabic(f.title+" "+f.desc):(f.title+" "+f.desc).toLowerCase()).includes(o)}).sort((f,k)=>f.month-k.month||f.day-k.day)},[_,E,Ir]),[_borjTick,_setBorjTick]=N.useState(0),Jl=N.useMemo(()=>{try{
+Ka=(o)=>{let f=o.ownerGroupId??15;Tl(o),Ui(!1);let k=o.aamal||[],z=o.aamalEnabled!==!1;Ln({title:o.title,day:o.day,month:o.month,type:o.type,strength:o.strength,strengthDisplay:o.strength==="رواية"?"على رواية ذكرها المؤرخون":o.strength,ownerGroupId:o.ownerGroupId??f,desc:o.desc,source:o.source||"",aamalEnabled:z,aamalList:k.length>0?k:Ca(o).aamal||[]}),wt(""),Nt(""),ar(!0)},Za=()=>{Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:15,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},nd=()=>{if(!K.title.trim()){T("العنوان مطلوب");return}if(K.day<1||K.day>30){T("اليوم يجب أن يكون بين 1 و 30");return}let o=K.strengthDisplay==="صحيحة"?"صحيحة":K.strengthDisplay==="مشهورة"?"مشهورة":"رواية",f={id:Va?Va.id:Math.max(0,...ki.map((k)=>k.id),...Qr.map((k)=>k.id))+1,day:K.day,month:K.month,title:K.title.trim(),type:K.type,strength:o,desc:K.desc.trim()||"مناسبة شيعية",source:K.source.trim(),ownerGroupId:K.ownerGroupId};if(K.aamalEnabled)if(K.aamalList&&K.aamalList.length>0)f.aamal=K.aamalList,f.aamalSource=K.source||"محرر يدوياً",f.aamalEnabled=!0;else{let k=Ca(f);f.aamal=k.aamal,f.aamalSource=k.aamalSource,f.aamalEnabled=!0}else f.aamal=[],f.aamalEnabled=!1;if(Kl)Qe((k)=>[...k,f]),T("تمت إضافة المناسبة ✓");else Qe((k)=>{if(k.find(($)=>$.id===f.id))return k.map(($)=>$.id===f.id?f:$);return[...k,f]}),T("تم تحديث المناسبة ✓");ar(!1),Tl(null)},ed=async(o)=>{if(!await window.__taqConfirm(`هل أنت متأكد من حذف ${o.title}؟`))return;Ri((f)=>f.includes(o.id)?f:[...f,o.id]),Qe((f)=>f.filter((k)=>k.id!==o.id)),T(`تم حذف ${o.title} ✓`)},ah=(o)=>{let f=Math.max(0,...ki.map((z)=>z.id),...Qr.map((z)=>z.id))+1,k={...o,id:f,title:o.title+" (نسخة)"};Qe((z)=>[...z,k]),T("تم نسخ المناسبة ✓")},Ki=(o,f)=>{let k=f.includes("صحيحة")?"صحيحة":f.includes("مشهورة")?"مشهورة":"رواية",$={...o,strength:k};Qe((g)=>{if(g.find((F)=>F.id===o.id))return g.map((F)=>F.id===o.id?$:F);return[...g,$]}),T(`تم تغيير القوة إلى ${k} ✓`)},rd=()=>{ try{ var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||{events:[],sections:[],aamalByDate:{},shortcuts:[]}; var customEvents=JSON.parse(localStorage.getItem('customEvents_v2')||'[]'); var deletedIds=JSON.parse(localStorage.getItem('deletedIds_v2')||'[]'); var customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); var delSet=new Set(deletedIds); var map=new Map(); (base.events||[]).forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); customEvents.forEach(function(e){ if(!delSet.has(e.id)) map.set(e.id,e); }); var mergedEvents=Array.from(map.values()); var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json;charset=utf-8'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='taq-data.json'; a.click(); URL.revokeObjectURL(url); T('تم تصدير taq-data.json ✅ '+mergedEvents.length+' مناسبة'); }catch(e){ window.__taqMsg('خطأ: '+e.message); } },Wl=()=>{return cr&&cr.length>0?cr:Aa},td=()=>{if(!Fi.trim()){T("اسم القسم مطلوب");return}let o=Wl(),k={id:Math.max(0,...o.map(($)=>$.id))+1,label:Fi.trim(),icon:Fa.trim()||"\uD83D\uDCC1"},z=[...o,k];St(z),Li((f)=>{let s=new Set(f);s.add(k.id);return s}),Ia(""),Ba("\uD83D\uDCC1"),T(`تمت إضافة القسم ${k.label} ✓`)},ld=async(o)=>{if(o<=37){if(!await window.__taqConfirm("هذا قسم أساسي، هل تريد حذفه؟ سيتم نقل مناسباته إلى مناسبات عامة."))return}let k=Wl().filter((z)=>z.id!==o);St(k),Qe((z)=>z.map(($)=>$.ownerGroupId===o?{...$,ownerGroupId:15}:$)),T("تم حذف القسم ✓")},ud=(o)=>{Oi(o.id),Qi(o.label),Ii(o.icon)},id=()=>{if(!$i)return;if(!Vi.trim()){T("الاسم مطلوب");return}let f=Wl().map((k)=>k.id===$i?{...k,label:Vi.trim(),icon:Qa.trim()||"\uD83D\uDCC1"}:k);St(f),Oi(null),Qi(""),Ii(""),T("تم تعديل القسم ✓")},Wa=(o,f)=>{let k=Wl(),z=k.findIndex((F)=>F.id===o);if(z===-1)return;let $=z+f;if($<0||$>=k.length)return;let g=[...k],[L]=g.splice(z,1);g.splice($,0,L),St(g)},od=(o)=>{Pt(!1),Tl(null),Ui(!0),Ln({title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:o,desc:"",source:"",aamalEnabled:!0,aamalList:[]}),wt(""),Nt(""),ar(!0)},Xl=({ev:o})=>{if(!fe)return null;let f=o.strength;return s("div",{className:"mt-3 bg-gray-900/70 border border-white/10 rounded-xl p-2.5 space-y-2.5",children:[a("div",{className:"h-[1px] bg-white/10 w-full"}),a("div",{className:"text-[10px] font-bold text-white/50",children:"\uD83D\uDEE1️ لوحة الإدارة - تغيير سريع للقوة:"}),s("div",{className:"flex gap-1.5",children:[a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"صحيحة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="صحيحة"?"bg-emerald-600 border-emerald-500 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"صحيحة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"مشهورة")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="مشهورة"?"bg-amber-500 border-amber-400 text-[#0a1f14] shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"مشهورة"}),a("button",{onClick:(g)=>{g.stopPropagation(),Ki(o,"على رواية")},className:`flex-1 h-8 rounded-full text-[11px] font-bold border transition ${f==="رواية"?"bg-orange-500 border-orange-400 text-white shadow":"bg-[#132a1a] border-white/10 text-white/60 hover:bg-white/10"}`,children:"على رواية"})]}),a("div",{className:"h-[1px] bg-white/5 w-full"}),s("div",{className:"grid grid-cols-2 gap-2",children:[s("button",{onClick:(g)=>{g.stopPropagation(),Ka(o)},className:"h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black border border-blue-500/50 shadow-lg shadow-blue-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"✏️"}),a("span",{children:"تعديل"})]}),s("button",{onClick:(g)=>{g.stopPropagation(),ed(o)},className:"h-11 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-black border border-red-500/50 shadow-lg shadow-red-600/20 flex flex-col items-center justify-center gap-0.5 transition active:scale-95 leading-tight",children:[a("span",{children:"\uD83D\uDDD1️"}),a("span",{children:"حذف"})]})]})]})};N.useEffect(()=>{if(_.trim().length>=1)O(!0);else O(!1)},[_]),N.useEffect(()=>{try{let o=localStorage.getItem("hijriCorrection");if(o!==null){let f=parseInt(o,10);if(!isNaN(f)&&f>=-10&&f<=10)I(f)}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("hijriCorrection",String(U))}catch{}},[U]),N.useEffect(()=>{try{let f=localStorage.getItem("customEvents_v2");if(f){let z=JSON.parse(f);if(Array.isArray(z))Qe(z)}let k=localStorage.getItem("deletedIds_v2");if(k){let z=JSON.parse(k);if(Array.isArray(z))Ri(z.filter(($)=>typeof $==="number"))}let _cg=localStorage.getItem("customOwnerGroups_v2");if(_cg){try{let _v=JSON.parse(_cg);if(Array.isArray(_v))St(_v)}catch{}}}catch{}},[]),N.useEffect(()=>{try{void 0}catch{}},[fe]),N.useEffect(()=>{try{localStorage.setItem("customEvents_v2",JSON.stringify(Qr))}catch{}},[Qr]),N.useEffect(()=>{try{localStorage.setItem("deletedIds_v2",JSON.stringify(zt))}catch{}},[zt]),N.useEffect(()=>{try{localStorage.setItem("customOwnerGroups_v2",JSON.stringify(cr))}catch{}},[cr]),N.useEffect(()=>{try{let o=localStorage.getItem("smartReminders");if(o){let f=JSON.parse(o);if(f&&typeof f==="object")As((k)=>({master:f.master??k.master,items:{...k.items,...f.items||{}}}))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("smartReminders",JSON.stringify(_t))}catch{}},[_t]),N.useEffect(()=>{try{let o=localStorage.getItem("eventReminders");if(o){let f=JSON.parse(o);if(Array.isArray(f))Ni(f.filter((k)=>typeof k==="number"))}}catch{}},[]),N.useEffect(()=>{try{localStorage.setItem("eventReminders",JSON.stringify(ke))}catch{}},[ke]),N.useEffect(()=>{let o=(k)=>{k.preventDefault(),j(k)},f=()=>{Wn(!0),j(null),or(!1)};window.addEventListener("beforeinstallprompt",o),window.addEventListener("appinstalled",f);try{let k=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===!0;Wn(!!k)}catch{}return()=>{window.removeEventListener("beforeinstallprompt",o),window.removeEventListener("appinstalled",f)}},[]),N.useEffect(()=>{let FINAL=null;try{if(window._taqwimGridDay){let _dbT=new Date();let _dbD=window._taqwimGridDay(_dbT.getFullYear(),_dbT.getMonth()+1,_dbT.getDate());if(_dbD&&_dbD.hd)FINAL=_dbD;}}catch(e){} try{if(!FINAL||!FINAL.hd){let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}}catch(e){} if(!FINAL)FINAL=window._ummAlQuraToday();try{if(window.getDisplayHijri)FINAL=window.getDisplayHijri(FINAL);}catch(e){}let dev=new Date();let dY=dev.getFullYear(),dM=dev.getMonth()+1,dD=dev.getDate();c(FINAL.hy);m(FINAL.hm);C(FINAL.hd);try{u(FINAL);}catch(e){} try{t($r(dev));}catch(e){} try{e(FINAL.dt||FINAL.finalStr);}catch(e){} let k=FINAL;;wi({gy:dY,gm:dM,gd:dD});Oe(dY);ie(dM);Ve(dD);},[]),N.useEffect(()=>{let o=setInterval(()=>{Ds(Date.now());try{let f=new Date,k=In(f,U),z=_i(k);if(z){u(z),t($r(f)),e(ka(k));let $=ir(f),g=new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(f),L=parseInt(g,10)||f.getFullYear();wi({gy:L,gm:$.month,gd:$.day})}}catch{}},60000);return()=>clearInterval(o)},[U]);let Ir=N.useMemo(()=>{let o=ki.filter((k)=>!zt.includes(k.id)),f=new Map;return o.forEach((k)=>f.set(k.id,k)),Qr.forEach((k)=>{if(!zt.includes(k.id))f.set(k.id,k)}),Array.from(f.values())},[Qr,zt]),Fr=N.useMemo(()=>{return Ir.filter((o)=>{if(E==="wilada"&&o.type!=="wilada")return!1;if(E==="wafat"&&o.type!=="wafat")return!1;if(E==="eid"&&o.type!=="eid")return!1;return!0})},[E,Ir]),ve=N.useMemo(()=>{let o=new Map;return Fr.forEach((f)=>{let k=`${f.month}-${f.day}`;if(!o.has(k))o.set(k,[]);o.get(k).push(f)}),o},[Fr]),Zi=N.useMemo(()=>{let o=(window._normalizeArabic?window._normalizeArabic(_):_.trim().toLowerCase());if(!o)return[];return Ir.filter((f)=>{if(E==="wilada"&&f.type!=="wilada")return!1;if(E==="wafat"&&f.type!=="wafat")return!1;if(E==="eid"&&f.type!=="eid")return!1;return(window._normalizeArabic?window._normalizeArabic(f.title+" "+f.desc):(f.title+" "+f.desc).toLowerCase()).includes(o)}).sort((f,k)=>f.month-k.month||f.day-k.day)},[_,E,Ir]),[_borjTick,_setBorjTick]=N.useState(0),Jl=N.useMemo(()=>{try{
 let FINAL=null;try{if(l&&l.hd&&l.hm&&l.hy)FINAL=l;}catch(e){} if(!FINAL){try{let raw=localStorage.getItem('taqweem_final_unified');if(raw)FINAL=JSON.parse(raw);}catch(e){}}
 if(!FINAL)FINAL=window._ummAlQuraToday();
 let devNow=new Date();
@@ -2227,21 +2234,21 @@ ev.id
  }
 
  // دوال التعديل والحذف - نفس منطق قسم الروايات
- window.deleteEvent = function(id){
-  if(!confirm('هل أنت متأكد من حذف هذه المناسبة؟')) return;
+ window.deleteEvent = async function(id){
+  if(!await window.__taqConfirm('هل أنت متأكد من حذف هذه المناسبة؟')) return;
   let deleted = getDeletedIds();
   if(!deleted.includes(id)) deleted.push(id);
   if(deleted.length>50) deleted = deleted.slice(-50); // آخر 50 فقط
   localStorage.setItem('deletedIds_v2', JSON.stringify(deleted));
   let custom = getCustomEvents().filter(e=>e.id!==id);
   localStorage.setItem('customEvents_v2', JSON.stringify(custom));
-  alert('تم حذف المناسبة ✓');
+  window.__taqMsg('تم حذف المناسبة ✓');
   renderSectionsTabs();
  };
 
  window.editEvent = function(id){
   // يفتح مودال التعديل الأصلي إن وجد، أو ينبه
-  alert('استخدم زر تعديل في لوحة الإدارة الأصلية للتقويم، أو احذف وأضف من جديد. ID: '+id);
+  window.__taqMsg('استخدم زر تعديل في لوحة الإدارة الأصلية للتقويم، أو احذف وأضف من جديد. ID: '+id);
  };
 
  /* الخطوة 13: حذف setTimeout 1500ms - كان ينادي دالة ميتة، ما فيه شي لينشغل. */
@@ -2312,9 +2319,9 @@ function doLogoutSurgical(){currentUser=null;localStorage.removeItem('taq_cur');
 function openAcc(){if(!currentUser){openLogin();return;}document.getElementById('m-acc').style.display='flex';renderAcc();}window.openAcc=openAcc;
 function closeAcc(){document.getElementById('m-acc').style.display='none';}
 function renderAcc(){var list=document.getElementById('acc-list');var all=loadAcc();list.innerHTML='';if(!currentUser) return;var visible=[];if(currentUser.isMain){visible=all;}else if(currentUser.role==='admin'){visible=all.filter(function(a){return a.role==='editor'||a.id===currentUser.id;});}else{visible=all.filter(function(a){return a.id===currentUser.id;});}for(var i=0;i<visible.length;i++){(function(a){var canDelete=!a.isMain&&(currentUser.isMain||(currentUser.role==='admin'&&a.role==='editor'));var canChange=true;if(!currentUser.isMain&&currentUser.role==='admin'&&a.role==='admin'&&a.id!==currentUser.id) canChange=false;if(currentUser.role==='editor'&&a.id!==currentUser.id) canChange=false;var div=document.createElement('div');div.className='row-acc';var infoDiv=document.createElement('div');infoDiv.innerHTML='<b style="color:' + TK("c-f5e8c0") + '">'+a.username+'</b> <span class="badge" style="color:' + TK("c-f5e8c0") + '">'+a.role+(a.isMain?' - أساسي':'')+'</span>';var actsDiv=document.createElement('div');actsDiv.style.cssText='display:flex;gap:4px';if(canChange){var b1=document.createElement('button');b1.textContent='باسورد';b1.style.cssText='font-size:10px;padding:4px 6px;border-radius:6px;border:1px solid ' + TK("c-d4af37") + ';background:' + TK("c-rgba-212-175-55-0p2") + ';color:' + TK("c-d4af37") + ';cursor:pointer';b1.addEventListener('click',function(){changePass(a.id);});actsDiv.appendChild(b1);}if(canDelete){var b2=document.createElement('button');b2.textContent='حذف';b2.style.cssText='font-size:10px;padding:4px 6px;border-radius:6px;border:1px solid ' + TK("c-ff6b6b") + ';background:' + TK("c-rgba-255-0-0-0p1") + ';color:' + TK("c-ff6b6b") + ';cursor:pointer';b2.addEventListener('click',function(){delAcc(a.id);});actsDiv.appendChild(b2);}div.appendChild(infoDiv);div.appendChild(actsDiv);list.appendChild(div);})(visible[i]);}var addBox=document.getElementById('add-box');if(addBox) addBox.style.display=(currentUser&&(currentUser.isMain||currentUser.role==='admin'))?'block':'none';var roleSel=document.getElementById('new-role');if(roleSel) roleSel.innerHTML=currentUser&&currentUser.isMain?'<option value="editor">محرر</option><option value="admin">أدمن</option>':'<option value="editor">محرر فقط</option>';}
-async function changePass(id){var np=prompt('كلمة السر الجديدة:');if(!np) return;try{var nh=await _taqHashNewPassword(np);var all=loadAcc();for(var i=0;i<all.length;i++) if(all[i].id===id){all[i].salt=nh.salt;all[i].passwordHash=nh.passwordHash;delete all[i].password;if(currentUser&&currentUser.id===id) currentUser=_taqSanitizeUser(all[i]);}saveAcc(all);localStorage.setItem('taq_cur', JSON.stringify(currentUser));try{window.dispatchEvent(new CustomEvent('taq_auth_changed',{detail:{loggedIn:!!currentUser}}));}catch(e){}renderAcc();alert('تم');}catch(e){alert('تعذر تغيير كلمة السر');}}
-function delAcc(id){if(!confirm('تأكيد الحذف؟')) return;var all=loadAcc();var target=all.find(function(a){return a.id===id;});if(target&&target.isMain){alert('الأساسي لا يحذف');return;}all=all.filter(function(a){return a.id!==id;});saveAcc(all);renderAcc();}
-async function addAcc(){var u=document.getElementById('new-u').value.trim();var p=document.getElementById('new-p').value.trim();var r=document.getElementById('new-role').value;if(!u||!p){alert('اكمل');return;}var all=loadAcc();if(all.find(function(a){return a.username===u;})){alert('موجود');return;}if(!currentUser.isMain&&r==='admin'){alert('لا تملك صلاحية');return;}try{var nh=await _taqHashNewPassword(p);all.push({id:Date.now().toString(),username:u,salt:nh.salt,passwordHash:nh.passwordHash,role:r});saveAcc(all);document.getElementById('new-u').value='';document.getElementById('new-p').value='';renderAcc();}catch(e){alert('تعذر إضافة الحساب');}}
+async function changePass(id){var np=await window.__taqPrompt('كلمة السر الجديدة:');if(!np) return;try{var nh=await _taqHashNewPassword(np);var all=loadAcc();for(var i=0;i<all.length;i++) if(all[i].id===id){all[i].salt=nh.salt;all[i].passwordHash=nh.passwordHash;delete all[i].password;if(currentUser&&currentUser.id===id) currentUser=_taqSanitizeUser(all[i]);}saveAcc(all);localStorage.setItem('taq_cur', JSON.stringify(currentUser));try{window.dispatchEvent(new CustomEvent('taq_auth_changed',{detail:{loggedIn:!!currentUser}}));}catch(e){}renderAcc();window.__taqMsg('تم');}catch(e){window.__taqMsg('تعذر تغيير كلمة السر');}}
+async function delAcc(id){if(!await window.__taqConfirm('تأكيد الحذف؟')) return;var all=loadAcc();var target=all.find(function(a){return a.id===id;});if(target&&target.isMain){window.__taqMsg('الأساسي لا يحذف');return;}all=all.filter(function(a){return a.id!==id;});saveAcc(all);renderAcc();}
+async function addAcc(){var u=document.getElementById('new-u').value.trim();var p=document.getElementById('new-p').value.trim();var r=document.getElementById('new-role').value;if(!u||!p){window.__taqMsg('اكمل');return;}var all=loadAcc();if(all.find(function(a){return a.username===u;})){window.__taqMsg('موجود');return;}if(!currentUser.isMain&&r==='admin'){window.__taqMsg('لا تملك صلاحية');return;}try{var nh=await _taqHashNewPassword(p);all.push({id:Date.now().toString(),username:u,salt:nh.salt,passwordHash:nh.passwordHash,role:r});saveAcc(all);document.getElementById('new-u').value='';document.getElementById('new-p').value='';renderAcc();}catch(e){window.__taqMsg('تعذر إضافة الحساب');}}
 function closeAuthOverlay(){document.getElementById('auth-overlay').style.display='none';}
 document.getElementById('login-btn').addEventListener('click', doLogin);
 document.getElementById('close-login-btn').addEventListener('click', closeAuthOverlay);
@@ -4429,7 +4436,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
    let hijriEl=document.getElementById('p-center-hijri');
    let miladiEl=document.getElementById('p-center-miladi');
    let cardsRoot=document.getElementById('p-cards');
-   if(!cardsRoot){ alert('لا توجد بيانات للصلاة'); return; }
+   if(!cardsRoot){ window.__taqMsg('لا توجد بيانات للصلاة'); return; }
    let cityName = cityEl ? cityEl.textContent.trim() : 'أوقات الصلاة';
    let hijriText = hijriEl ? hijriEl.textContent.trim() : (window.displayHijriText?window.displayHijriText():'');
    let miladiText = miladiEl ? miladiEl.textContent.trim() : new Date().toLocaleDateString('ar-EG');
@@ -4576,7 +4583,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
    let a=document.createElement('a'); a.href=url; a.download=fileName; document.body.appendChild(a); a.click(); a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
    if(window.T) window.T('تم تحميل الصورة ✓');
-  }catch(e){ console.error(e); if(window.T) window.T('تعذر إنشاء الصورة'); else alert('تعذر إنشاء الصورة: '+e.message); }
+  }catch(e){ console.error(e); if(window.T) window.T('تعذر إنشاء الصورة'); else window.__taqMsg('تعذر إنشاء الصورة: '+e.message); }
  };
 
 let fetching=false;
@@ -5531,7 +5538,7 @@ async function njP_getTimes(force){
      return lines.join('');
    }
    function njP_exportMonthCSV(){
-      var ex=window._njMonthExport; if(!ex || !ex.rows){ alert('لا توجد بيانات بعد — اطلب جدول الشهر أولا'); return; }
+      var ex=window._njMonthExport; if(!ex || !ex.rows){ window.__taqMsg('لا توجد بيانات بعد — اطلب جدول الشهر أولا'); return; }
       var csv='\ufeff'+'الأوقات الشرعية — '+ex.city+' — '+ex.y+'/'+ex.m+'\n'+njP_monthToCSV(ex.rows, ex.y, ex.m, ex.city);
       var fname='prayer-times-'+ex.y+'-'+String(ex.m).padStart(2,'0')+'.csv';
       (async function(){
@@ -5554,11 +5561,11 @@ async function njP_getTimes(force){
           var blob=new Blob([csv], {type:'text/csv;charset=utf-8'});
           var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
           if(njP_monthStatus) njP_monthStatus.textContent='✅ تم تصدير جدول الشهر — ملف CSV';
-        }catch(e){ alert('تعذر التصدير: '+String(e&&e.message?e.message:e)); }
+        }catch(e){ window.__taqMsg('تعذر التصدير: '+String(e&&e.message?e.message:e)); }
       })();
     }
    function njP_copyMonthTable(){
-     var ex=window._njMonthExport; if(!ex || !ex.rows){ alert('لا توجد بيانات بعد — اطلب جدول الشهر أولا'); return; }
+     var ex=window._njMonthExport; if(!ex || !ex.rows){ window.__taqMsg('لا توجد بيانات بعد — اطلب جدول الشهر أولا'); return; }
      var dayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
      var lines=['الأوقات الشرعية — '+ex.city+' — '+ex.y+'/'+ex.m, 'اليوم\tالتاريخ\tأذان الفجر\tطلوع الشمس\tأذان الظهر\tغروب الشمس\tأذان المغرب\tنصف الليل الشرعي\tنصف الليل الفلكي'];
      ex.rows.forEach(function(r){ if(!r) return; var dt=new Date(ex.y, ex.m-1, r.day); var wd=dayNames[dt.getDay()]||''; var t=r.times||{}; function v(x){ return x==null?'--:--':String(x); } lines.push(wd+'\t'+r.date+'\t'+v(t.fajr)+'\t'+v(t.sunrise)+'\t'+v(t.dhuhr)+'\t'+v(t.sunset)+'\t'+v(t.maghreb)+'\t'+v(t.midnight)+'\t'+v(t.astronomicalMidnight)); });
@@ -5566,7 +5573,7 @@ async function njP_getTimes(force){
      try{
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ if(njP_monthStatus) njP_monthStatus.textContent='✅ تم نسخ الجدول'; }, function(){ throw new Error('النسخ غير متاح'); }); }
       else{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); if(njP_monthStatus) njP_monthStatus.textContent='✅ تم نسخ الجدول'; }
-     }catch(e){ alert('تعذر النسخ: '+String(e&&e.message?e.message:e)); }
+     }catch(e){ window.__taqMsg('تعذر النسخ: '+String(e&&e.message?e.message:e)); }
    }
       function njP_renderMonthCards(rows, y, m){
      if(!njP_monthCards) return;
@@ -5754,7 +5761,7 @@ async function njP_getTimes(force){
    if(njP_shareBtn) njP_shareBtn.onclick=function(){njP_share();};
    async function njP_share(){
     try{
-     if(!njP_last||!njP_last.times){alert('لا توجد بيانات بعد — اطلب أوقات الصلاة أولا');return;}
+     if(!njP_last||!njP_last.times){window.__taqMsg('لا توجد بيانات بعد — اطلب أوقات الصلاة أولا');return;}
      let t=njP_last.times;
      let cityName=njP_shortName(njP_cur.name)||'أوقات الصلاة';
      let hijriText2=njP_hijriEl?njP_hijriEl.textContent.trim():'';
@@ -5839,7 +5846,7 @@ async function njP_getTimes(force){
      let a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
      setTimeout(function(){URL.revokeObjectURL(url);},1000);
      if(window.T) window.T('تم تحميل الصورة ✓');
-    }catch(e){console.error(e);if(window.T) window.T('تعذر إنشاء الصورة');else alert('تعذر إنشاء الصورة: '+e.message);}
+    }catch(e){console.error(e);if(window.T) window.T('تعذر إنشاء الصورة');else window.__taqMsg('تعذر إنشاء الصورة: '+e.message);}
    }
   }catch(e){console.error('Nojumi tab init failed', e);}
  }
@@ -6158,10 +6165,10 @@ async function njP_getTimes(force){
     var perm = await LocalNotifications.checkPermissions();
     if(perm.display!=='granted'){
      // نطلع Dialog عربي جميل قبل طلب النظام
-     if(confirm("🔔 لتذكيرك بهذه المناسبة قبل يوم ويومين\n\nيلزم إذن الإشعارات. هل تأذن بذلك؟")){
+     if(await window.__taqConfirm("🔔 لتذكيرك بهذه المناسبة قبل يوم ويومين\n\nيلزم إذن الإشعارات. هل تأذن بذلك؟")){
       var req = await LocalNotifications.requestPermissions();
       if(req.display!=='granted'){
-       alert("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات");
+       window.__taqMsg("يمكنك تفعيل الإشعارات لاحقاً من إعدادات التطبيق > الإشعارات");
        return false;
       }
      } else {
@@ -6176,9 +6183,9 @@ async function njP_getTimes(force){
     // ويب
     if("Notification" in window){
      if(Notification.permission==="default"){
-      if(!confirm("🔔 للسماح بتذكير المناسبات، هل تسمح بالإشعارات؟")) return false;
+      if(!await window.__taqConfirm("🔔 للسماح بتذكير المناسبات، هل تسمح بالإشعارات؟")) return false;
       var p = await Notification.requestPermission();
-      if(p!=="granted"){ alert("يمكنك تفعيلها من إعدادات المتصفح"); return false; }
+      if(p!=="granted"){ window.__taqMsg("يمكنك تفعيلها من إعدادات المتصفح"); return false; }
      }
      if(Notification.permission==="granted"){
       new Notification(title,{body:body});
@@ -6288,7 +6295,7 @@ async function njP_getTimes(force){
     var all = document.querySelectorAll('[class*="network"], [class*="Network"]');
     for(var i=0;i<all.length;i++){ if(all[i].innerText && all[i].innerText.includes('بطاقة')){ card = all[i]; break; } }
    }
-   if(!card){ alert('بطاقة الشبكة غير ظاهرة حاليا'); return; }
+   if(!card){ window.__taqMsg('بطاقة الشبكة غير ظاهرة حاليا'); return; }
    // استخدم html2canvas إذا موجود، وإلا استخدم canvas يدوي
    var canvas;
    if(window.html2canvas){
@@ -6311,7 +6318,7 @@ async function njP_getTimes(force){
     canvas=F;
    }
    var blob = await new Promise(res=> canvas.toBlob(r=>res(r), 'image/png',1));
-   if(!blob){ alert('فشل إنشاء الصورة'); return; }
+   if(!blob){ window.__taqMsg('فشل إنشاء الصورة'); return; }
    var fileName = 'taqweem-network-'+Date.now()+'.png';
    if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()){
     const { Filesystem, Share } = Capacitor.Plugins;
@@ -6331,7 +6338,7 @@ async function njP_getTimes(force){
     var a=document.createElement('a'); a.href=url; a.download=fileName; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
    }
-  }catch(e){ console.error(e); alert('خطأ في تصدير بطاقة الشبكة: '+e.message); }
+  }catch(e){ console.error(e); window.__taqMsg('خطأ في تصدير بطاقة الشبكة: '+e.message); }
  };
  /* الخطوة 12: تفويض واحد لتصدير الشبكة، بلا MutationObserver وبلا مسح كل الأزرار. أي زر تصدير شبكة بيظهر بعدين، التفويض بيلتقطه. */
  try{ if(!window._networkDelegated){ window._networkDelegated=true; document.addEventListener('click', function(e){ try{ var _b = e.target && e.target.closest ? e.target.closest('button') : null; if(!_b) return; var _t = (_b.textContent||'').toLowerCase(); if(!(_t.indexOf('تصدير')!==-1 && (_t.indexOf('شبكة')!==-1 || (_b.closest && _b.closest('[data-network-card]')) || (_b.id||'').indexOf('network')!==-1))) return; if(window.isNativeAPK && window.isNativeAPK()){ e.preventDefault(); e.stopPropagation(); window.exportNetworkCardAPK(); } }catch(err){} }, true); } }catch(e){}
@@ -6451,11 +6458,11 @@ async function njP_getTimes(force){
       }catch(shareErr){
        console.log('share failed', shareErr);
        // fallback alert with path
-       alert('✅ تم الحفظ في: '+savedUri+'\nيمكنك مشاركته من مدير الملفات');
+       window.__taqMsg('✅ تم الحفظ في: '+savedUri+'\nيمكنك مشاركته من مدير الملفات');
        return true;
       }
      } else {
-      alert('✅ تم الحفظ: '+savedUri);
+      window.__taqMsg('✅ تم الحفظ: '+savedUri);
       return true;
      }
     } else {
@@ -6468,7 +6475,7 @@ async function njP_getTimes(force){
     var a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
     return true;
    }
-  }catch(e){ console.log('export err',e); alert('فشل التصدير: '+e.message+'\n\nتأكد من صلاحيات التخزين'); return false; }
+  }catch(e){ console.log('export err',e); window.__taqMsg('فشل التصدير: '+e.message+'\n\nتأكد من صلاحيات التخزين'); return false; }
  }
 
  // إصلاح الاستيراد لـ APK - FileReader يعمل على WebView لكن نحتاج تأكيد
@@ -8072,7 +8079,7 @@ async function fetchCityJson(code){
         <button onclick="var s=document.getElementById('taq-khira-history-section'); if(!s) return; if(s.style.display==='none'||s.style.display===''){s.style.display='block'; s.classList.add('taq-khira-history-show'); s.scrollIntoView({behavior:'smooth'});} else {s.style.display='none'; s.classList.remove('taq-khira-history-show');}" style="height:48px;width:48px;border-radius:50%;background:linear-gradient(180deg,var(--khira-card),var(--khira-card));border:1.5px solid var(--c-d4af37);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px var(--c-rgba-212-175-55-0p18);transition:all 0.2s"><span style="font-size:18px">🕘</span></button>
       </div>
     </div>
-    <div id="taq-khira-search-result" style="margin-top:14px;display:none"></div><div id="taq-khira-history-section" style="display:none;margin-top:20px;background:linear-gradient(180deg,var(--khira-card),var(--khira-card));border:1.5px solid var(--c-d4af37);border-radius:22px;padding:16px;box-shadow:0 8px 24px var(--c-rgba-212-175-55-0p15)"><div style="text-align:center;padding-bottom:12px;border-bottom:1px solid var(--c-rgba-212-175-55-0p15)"><div style="font-weight:900;font-size:16px;color:var(--c-8c6a21);font-family:'Reem Kufi'">السجل • آخر 5 خيرات</div></div><div id="taq-khira-history-list" style="padding:14px 0;display:grid;gap:12px"></div><div style="display:flex;gap:10px;justify-content:center"><button onclick="window._taqKhiraClearHistory()" style="padding:10px 18px;border-radius:999px;border:1px solid var(--c-fca5a5);background:var(--khira-card);color:var(--c-dc2626);cursor:pointer;font-family:'Reem Kufi'">مسح الكل</button></div></div>
+    <div id="taq-khira-search-result" style="margin-top:14px;display:none"></div><div id="taq-khira-history-section" style="display:none;margin-top:20px;background:linear-gradient(180deg,var(--khira-card),var(--khira-card));border:1.5px solid var(--c-d4af37);border-radius:22px;padding:16px;box-shadow:0 8px 24px var(--c-rgba-212-175-55-0p15)"><div style="text-align:center;padding-bottom:12px;border-bottom:1px solid var(--c-rgba-212-175-55-0p15)"><div style="font-weight:900;font-size:16px;color:var(--c-8c6a21);font-family:'Reem Kufi'">السجل • آخر 5 خيرات</div></div><div id="taq-khira-history-list" style="padding:14px 0;display:grid;gap:12px"></div><div style="display:flex;gap:10px;justify-content:center"><button onclick="window._taqKhiraClearHistory(this)" style="padding:10px 18px;border-radius:999px;border:1px solid var(--c-fca5a5);background:var(--khira-card);color:var(--c-dc2626);cursor:pointer;font-family:'Reem Kufi'">مسح الكل</button></div></div>
     <div style="text-align:center;margin-top:36px;display:flex;flex-direction:column;gap:10px;align-items:center">
       <div style="width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--c-rgba-212-175-55-0p45),transparent)"></div>
       <div style="font-family:'Reem Kufi',serif;font-weight:300;font-size:13px;letter-spacing:0.6px;background: linear-gradient(100deg,var(--c-8c6a21) 0%,var(--c-d4af37) 40%,var(--c-f9e7b0) 50%,var(--c-d4af37) 60%,var(--c-8c6a21) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter: drop-shadow(0 1px 6px var(--c-rgba-212-175-55-0p25))">إعداد وتقديم الشيخ فضل زين الدين</div>
@@ -8118,11 +8125,13 @@ async function fetchCityJson(code){
     return tryUrl('./khira-data.json').catch(function(){ return tryUrl('khira-data.json'); }).catch(function(){ return null; });
   }
   function ensureData(){ return !!DATA; }
+  function khiraMsg(t){ var old=document.getElementById('taq-khira-msg'); if(old) old.remove(); var d=document.createElement('div'); d.id='taq-khira-msg'; d.textContent=t; d.style.cssText='position:fixed;left:16px;right:16px;bottom:22px;z-index:99999;max-width:520px;margin:0 auto;text-align:center;background:'+TK("khira-card")+';color:'+TK("khira-ink")+';border:1.5px solid '+TK("c-d4af37")+';border-radius:18px;padding:14px 18px;font-weight:800;font-size:15px;line-height:1.8;box-shadow:0 12px 34px '+TK("c-rgba-0-0-0-0p2")+';cursor:pointer'; d.onclick=function(){ d.remove(); }; document.body.appendChild(d); }
+  function armBtn(btn,label){ if(!btn) return true; if(btn.dataset.arm==='1') return true; var page=document.getElementById('taq-khira-page'); if(page){ var armed=page.querySelectorAll('[data-arm="1"]'); for(var k=0;k<armed.length;k++){ armed[k].dataset.arm=''; armed[k].textContent=armed[k].dataset.label||armed[k].textContent; armed[k].style.background=''; armed[k].style.color=''; } } btn.dataset.label=btn.textContent; btn.dataset.arm='1'; btn.textContent=label; btn.style.background=TK("c-dc2626"); btn.style.color=TK("khira-on-accent"); return false; }
   function cryptoIndex(n){
     try{ var a=new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); }
   }
   function colorKeyword(txt,color,keyword){
-    if(!keyword) return txt;
+    txt=(txt==null?'':String(txt)); if(!keyword) return txt; keyword=String(keyword);
     var esc=keyword.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     var re=new RegExp('^('+esc+')');
     return txt.replace(re,'<span style="background:'+color+';color:' + TK("khira-on-accent") + ';padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin-left:6px;display:inline-block">$1</span>');
@@ -8140,7 +8149,7 @@ async function fetchCityJson(code){
     bP.style.background=m==='page'?TK("khira-card"):'transparent';
     bP.style.borderColor=m==='page'?TK("c-d4af37"):'transparent';
   }
-  function renderResult(it){
+  function renderResult(it){ it=it||{}; ['surah','ayah_number','page','ayah_text','full_page_text','khira','khira_keyword','tijara','tijara_keyword','zawaj','zawaj_keyword'].forEach(function(f){ if(it[f]==null) it[f]=''; }); ['khira_color_hex','tijara_color_hex','zawaj_color_hex'].forEach(function(f){ if(!it[f]) it[f]=TK("c-d4af37"); });
     var meta=document.getElementById('taq-khira-meta');
     var ay=document.getElementById('taq-khira-ayah');
     var pf=document.getElementById('taq-khira-page-text');
@@ -8168,13 +8177,13 @@ async function fetchCityJson(code){
     if(!h.length){ list.innerHTML='<div style="text-align:center;padding:20px;color:' + TK("khira-muted") + '"><div style="font-size:28px;margin-bottom:8px">📭</div>لا يوجد سجل بعد</div>'; return; }
     list.innerHTML=h.map(function(it,i){
       var txt=(it.ayah||'').slice(0,50);
-      return '<div style="background:' + TK("khira-card") + ';border:1px solid ' + TK("c-rgba-212-175-55-0p2") + ';border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 16px ' + TK("c-rgba-0-0-0-0p04") + '"><div onclick="window._taqKhiraLoadHistory('+i+')" style="flex:1;cursor:pointer"><div style="font-weight:800;color:' + TK("khira-ink") + ';font-family:\'Reem Kufi\';font-size:14px">سورة '+it.surah+' • صفحة '+it.page+'</div><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;color:' + TK("khira-muted") + ';margin-top:4px">'+txt+'...</div><div style="font-size:10px;color:' + TK("khira-muted") + ';margin-top:4px">'+(it.time||'')+'</div></div><div style="display:flex;flex-direction:column;gap:8px"><button onclick="window._taqKhiraLoadHistory('+i+')" style="padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,' + TK("khira-card") + ',' + TK("khira-card") + ');border:1.5px solid ' + TK("c-d4af37") + ';cursor:pointer;font-size:12px;font-weight:800;font-family:\'Reem Kufi\'">فتح</button><button onclick="window._taqKhiraDeleteHistory('+i+')" style="padding:8px 16px;border-radius:999px;background:' + TK("khira-card") + ';border:1px solid ' + TK("c-fca5a5") + ';color:' + TK("c-dc2626") + ';cursor:pointer;font-size:11px">حذف</button></div></div>';
+      return '<div style="background:' + TK("khira-card") + ';border:1px solid ' + TK("c-rgba-212-175-55-0p2") + ';border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 16px ' + TK("c-rgba-0-0-0-0p04") + '"><div onclick="window._taqKhiraLoadHistory('+i+')" style="flex:1;cursor:pointer"><div style="font-weight:800;color:' + TK("khira-ink") + ';font-family:\'Reem Kufi\';font-size:14px">سورة '+it.surah+' • صفحة '+it.page+'</div><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;color:' + TK("khira-muted") + ';margin-top:4px">'+txt+'...</div><div style="font-size:10px;color:' + TK("khira-muted") + ';margin-top:4px">'+(it.time||'')+'</div></div><div style="display:flex;flex-direction:column;gap:8px"><button onclick="window._taqKhiraLoadHistory('+i+')" style="padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,' + TK("khira-card") + ',' + TK("khira-card") + ');border:1.5px solid ' + TK("c-d4af37") + ';cursor:pointer;font-size:12px;font-weight:800;font-family:\'Reem Kufi\'">فتح</button><button onclick="window._taqKhiraDeleteHistory('+i+',this)" style="padding:8px 16px;border-radius:999px;background:' + TK("khira-card") + ';border:1px solid ' + TK("c-fca5a5") + ';color:' + TK("c-dc2626") + ';cursor:pointer;font-size:11px">حذف</button></div></div>';
     }).join('');
   }
   function loadHistory(i){
     var h=[]; try{ h=JSON.parse(localStorage.getItem('khira_history')||'[]'); }catch(e){ h=[]; }
-    var item=h[i]; if(!item||!item.data) return;
-    cur=item.data; renderResult(cur);
+    var item=h[i]; if(!item||!item.data){ khiraMsg('تعذّر فتح هذه الخيرة من السجل'); return; }
+    cur=item.data; try{ renderResult(cur); }catch(e){ khiraMsg('تعذّر عرض هذه الخيرة'); return; }
     var land=document.getElementById('taq-khira-landing');
     var res=document.getElementById('taq-khira-result');
     if(land) land.style.display='none';
@@ -8182,13 +8191,13 @@ async function fetchCityJson(code){
     setMode('ayah'); window.scrollTo(0,0);
     var page=document.getElementById('taq-khira-page'); if(page) page.scrollTo(0,0);
   }
-  function deleteHistory(i){
-    if(!confirm('حذف هذه الخيرة؟')) return;
+  function deleteHistory(i,btn){
+    if(!armBtn(btn,'اضغط مجددًا للحذف')) return;
     try{ var h=JSON.parse(localStorage.getItem('khira_history')||'[]'); h.splice(i,1); localStorage.setItem('khira_history',JSON.stringify(h)); }catch(e){}
     renderHistory();
   }
-  function clearHistory(){
-    if(!confirm('مسح السجل كامل؟')) return;
+  function clearHistory(btn){
+    if(!armBtn(btn,'اضغط مجددًا لمسح الكل')) return;
     try{ localStorage.removeItem('khira_history'); }catch(e){}
     renderHistory();
   }
@@ -8207,10 +8216,10 @@ async function fetchCityJson(code){
     res.innerHTML='<div style="background:linear-gradient(180deg,' + TK("khira-card") + ',' + TK("khira-card") + ');border:1.5px solid ' + TK("c-d4af37") + ';border-radius:18px;padding:16px;text-align:center;box-shadow:0 8px 24px ' + TK("c-rgba-212-175-55-0p15") + '"><div style="color:' + TK("c-8c6a21") + ';font-size:13px;font-family:\'Reem Kufi\'">📖 سورة '+it.surah+' • الآية '+it.ayah_number+' • صفحة '+it.page+'</div><div style="color:' + TK("khira-ink") + ';margin:12px 0;line-height:1.9;font-size:15px;font-weight:600">'+it.ayah_text.slice(0,100)+'...</div><button onclick="window._taqKhiraOpenPage('+it.page+')" style="padding:10px 22px;border-radius:999px;background:linear-gradient(180deg,' + TK("khira-btn-bg") + ',' + TK("khira-btn-bg") + ');border:1px solid ' + TK("c-d4af37") + ';color:' + TK("khira-btn-ink") + ';font-weight:800;cursor:pointer;font-family:\'Reem Kufi\';box-shadow:0 4px 16px ' + TK("c-rgba-0-0-0-0p2") + '">فتح الخيرة ✨</button></div>';
   }
   function openPage(p){
-    if(!ensureData()) return;
+    if(!ensureData()){ khiraMsg('جارٍ تحميل بيانات الخيرة…'); loadDataAsync().then(function(d){ if(d){ openPage(p); } else { khiraMsg('تعذّر تحميل بيانات الخيرة، تحقق من وجود khira-data.json ثم أعد المحاولة'); } }); return; }
     var m=DATA.filter(function(it){ return it.page==p; });
-    if(!m.length) return;
-    cur=m[0]; renderResult(cur); saveHistory(cur);
+    if(!m.length){ khiraMsg('لا توجد خيرة لهذه الصفحة'); return; }
+    cur=m[0]; try{ renderResult(cur); }catch(e){ khiraMsg('تعذّر عرض هذه الخيرة'); return; } saveHistory(cur);
     var land=document.getElementById('taq-khira-landing');
     var res=document.getElementById('taq-khira-result');
     if(land) land.style.display='none';
@@ -8219,7 +8228,7 @@ async function fetchCityJson(code){
     var page=document.getElementById('taq-khira-page'); if(page) page.scrollTo(0,0);
   }
   function doKhira(){
-    if(!DATA){ alert('جارٍ تحميل الخيرة… أعد فتح الصفحة.'); return; }
+    if(!DATA){ khiraMsg('جارٍ تحميل بيانات الخيرة…'); loadDataAsync().then(function(d){ if(d){ doKhira(); } else { khiraMsg('تعذّر تحميل بيانات الخيرة، تحقق من وجود khira-data.json ثم أعد المحاولة'); } }); return; }
     if(!ensureData()) return;
     var idx=cryptoIndex(DATA.length);
     cur=DATA[idx]; renderResult(cur); saveHistory(cur);
@@ -8242,10 +8251,10 @@ async function fetchCityJson(code){
   function shareResult(){
     if(!cur) return;
     var t='📖 الخيرة المباركة 📖\n\n﴿ '+cur.ayah_text+' ﴾\n\nسورة '+cur.surah+' - الآية '+cur.ayah_number+' - صفحة '+cur.page+'\n\n✨ العامة ['+cur.khira_keyword+']: '+cur.khira+'\n💼 التجارة ['+cur.tijara_keyword+']: '+cur.tijara+'\n💍 الزواج ['+cur.zawaj_keyword+']: '+cur.zawaj+'\n\n— الباقيات الصالحات —';
-    function copyFallback(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); alert(ok?'تم النسخ ✅ - الصق في واتساب':t); }
+    function copyFallback(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); khiraMsg(ok?'تم النسخ، الصقه حيث تشاء':'تعذّر النسخ التلقائي'); }
     if(window.AndroidShare&&window.AndroidShare.share){ window.AndroidShare.share('الخيرة المباركة',t); }
     else if(navigator.share){ navigator.share({title:'الخيرة المباركة',text:t}).catch(function(){ copyFallback(); }); }
-    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ alert('تم النسخ ✅ - الصق في واتساب'); }).catch(function(){ copyFallback(); }); }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ khiraMsg('تم النسخ، الصقه حيث تشاء'); }).catch(function(){ copyFallback(); }); }
     else{ copyFallback(); }
   }
   window._taqKhiraDo=doKhira;
@@ -10136,4 +10145,55 @@ var page=document.getElementById('taq-taqibat-page');if(page)page.style.display=
 try{if(window.__taqPushLayer)window.__taqPushLayer('taqibat');}catch(e){}
 if(window.__taqOpenChapterById&&MAP[prayer])window.__taqOpenChapterById(MAP[prayer]);};
 })();</script>
-</body></html>
+<script id="taq-proximity-test-script">(function(){
+var near=0,far=0,last=null,open=false;
+function el(tag,css,text){var e=document.createElement(tag);if(css)e.style.cssText=css;if(text!=null)e.textContent=text;return e;}
+var btn=el('button','position:fixed;left:14px;bottom:86px;z-index:99990;padding:10px 16px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)','حسّاس القرب');
+document.body.appendChild(btn);
+var overlay=null,stateEl=null,valueEl=null,nearEl=null,farEl=null,msgEl=null,existsEl=null;
+function row(label){var r=el('div','display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(212,175,55,.35);font-weight:800');r.appendChild(el('span','',label));var v=el('span','','—');r.appendChild(v);return[r,v];}
+function closeCard(){if(overlay)overlay.remove();overlay=null;open=false;try{if(window.TaqProximity)window.TaqProximity.stop();}catch(e){}}
+btn.onclick=function(){
+ if(open){closeCard();return;}
+ open=true;
+ overlay=el('div','position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px');
+ var card=el('div','width:100%;max-width:420px;background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);border:1.5px solid var(--c-d4af37,#d4af37);border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit;text-align:center');
+ card.dir='rtl';
+ var head=el('div','display:flex;justify-content:space-between;align-items:center;margin-bottom:10px');
+ head.appendChild(el('div','font-size:19px;font-weight:900','اختبار حسّاس القرب'));
+ var x=el('button','border:none;background:none;color:inherit;font-size:20px;cursor:pointer;font-family:inherit','✕');x.onclick=closeCard;head.appendChild(x);card.appendChild(head);
+ var r1=row('وجود الحسّاس');existsEl=r1[1];card.appendChild(r1[0]);
+ var r2=row('اسم الحسّاس');card.appendChild(r2[0]);
+ var r3=row('أقصى مدى');card.appendChild(r3[0]);
+ stateEl=el('div','font-size:40px;font-weight:900;margin:14px 0 4px','—');card.appendChild(stateEl);
+ var r4=row('القيمة الآن');valueEl=r4[1];card.appendChild(r4[0]);
+ var r5=row('مرات القرب');nearEl=r5[1];nearEl.textContent=near;card.appendChild(r5[0]);
+ var r6=row('مرات البعد');farEl=r6[1];farEl.textContent=far;card.appendChild(r6[0]);
+ var btns=el('div','display:flex;gap:10px;margin-top:16px');
+ var start=el('button','flex:1;padding:12px;border-radius:999px;border:1px solid var(--c-d4af37,#d4af37);background:var(--khira-btn-bg,#8c6a21);color:var(--khira-btn-ink,#fffdf4);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','بدء الاختبار');
+ var stop=el('button','flex:1;padding:12px;border-radius:999px;border:1.5px solid var(--c-d4af37,#d4af37);background:var(--khira-card,#fffdf4);color:var(--khira-ink,#2b2110);font-family:inherit;font-size:16px;font-weight:900;cursor:pointer','إيقاف');
+ btns.appendChild(start);btns.appendChild(stop);card.appendChild(btns);
+ msgEl=el('div','line-height:2;font-weight:800;margin-top:12px','');card.appendChild(msgEl);
+ overlay.appendChild(card);document.body.appendChild(overlay);
+ overlay.onclick=function(e){if(e.target===overlay)closeCard();};
+ var p=window.TaqProximity;
+ if(!p){existsEl.textContent='غير متصل';msgEl.textContent='لم يصل التطبيق إلى كود الحسّاس. ابنِ بملف البناء الجديد أولًا، ويبقى العدّ باللمس كما هو.';return;}
+ try{
+  var has=p.isAvailable();
+  existsEl.textContent=has?'موجود':'غير موجود';
+  r2[1].textContent=p.getName()||'—';
+  var mx=p.getMaxRange();r3[1].textContent=(mx>=0?mx+' سم':'—');
+  msgEl.textContent=has?'اضغط بدء الاختبار، ثم مرّر يدك فوق أعلى الشاشة، أو ضع الهاتف بجانب التربة واسجد.':'لا يوجد حسّاس قرب في هذا الجهاز، فيبقى العدّ باللمس كما هو.';
+ }catch(e){existsEl.textContent='تعذّر الفحص';msgEl.textContent='تعذّر فحص الحسّاس، ويبقى العدّ باللمس كما هو.';}
+ start.onclick=function(){near=0;far=0;last=null;nearEl.textContent=0;farEl.textContent=0;try{window.TaqProximity.start();msgEl.textContent='الاختبار يعمل. كل سجدة يجب أن تزيد عدّاد القرب مرة، والرفع منها يزيد عدّاد البعد مرة.';}catch(e){msgEl.textContent='تعذّر بدء الاختبار.';}};
+ stop.onclick=function(){try{window.TaqProximity.stop();}catch(e){}stateEl.textContent='—';msgEl.textContent='توقف الاختبار.';};
+};
+window.onNativeProximity=function(value,max,isNear){
+ if(!open||!stateEl)return;
+ valueEl.textContent=value+' سم';
+ stateEl.textContent=isNear?'قريب':'بعيد';
+ stateEl.style.color=isNear?'#15803d':'';
+ if(last!==null&&isNear!==last){if(isNear){near++;nearEl.textContent=near;}else{far++;farEl.textContent=far;}}
+ last=isNear;
+};
+})();</script></body></html>
