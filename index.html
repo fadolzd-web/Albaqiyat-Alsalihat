@@ -7746,9 +7746,6 @@ async function fetchCityJson(code){
           });
         }catch(e){  }
       }
-      else{
-        
-      }
     }catch(e){
       
     }
@@ -7767,11 +7764,6 @@ async function fetchCityJson(code){
   /* الخطوة 4: تهيئة الخلفية فورا عند التحميل، من دون انتظار 3000 */
   if(document.readyState==='complete') initBackgroundFetch(); else window.addEventListener('load', initBackgroundFetch);
 
-  // تسجيل Service Worker بسيط للـ APK إذا لم يكن موجود (للمستقبل)
-  if('serviceWorker' in navigator){
-    // لا نسجل SW الآن حتى لا نخرب الـ PWA الحالي، فقط نترك الكود جاهز
-    
-  }
 
   
 })();
@@ -7782,13 +7774,6 @@ async function fetchCityJson(code){
 
 <script id="PRO-FOOTER-SPEED-AND-SELECT">
 (function(){
-  const NAJAF_CODE='107';
-  // ألغي أي autoFetch فوري كان 500ms
-  try{
-    // امنع الاتصال التلقائي المبكر
-    let origAuto = window.autoFetchActiveBoxGlobal;
-    // سنعيد تعريفه بعد 4 ثواني
-  }catch(e){}
 
   window.addEventListener('load', function(){
     /* الخطوة 5: الكويت 1 مدينة حقيقية - لا تجبرها للنجف أبدا. الافتراضي النجف 107 من localStorage لما ما في اختيار، والهيدر بس بيقرا من المصدر الموحد. */
