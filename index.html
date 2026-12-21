@@ -2343,7 +2343,6 @@ try{var c=JSON.parse(localStorage.getItem('taq_cur')||'null'); if(c){currentUser
 
 
 <style id="fix-modal-above-logout">
-#top-logout-btn{z-index:9999 !important;}
 div.fixed.inset-0{z-index:10000 !important;}
 </style>
 <!-- الخطوة 12: حذف مراقب المودال كليا - الـ CSS فوقه، #top-logout-btn 9999 و div.fixed.inset-0 10000، هو اللي بيرفع المودال، بلا JS وبلا MutationObserver. -->
@@ -3638,8 +3637,9 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 window.addEventListener('focus', function(){ try{ applyBoxMute(); }catch(e){} try{ if(window._verifyDatabases) window._verifyDatabases({refreshDisplay:true}); }catch(e){} });
 document.addEventListener('visibilitychange', function(){ if(!document.hidden){ try{ applyBoxMute(); }catch(e){} try{ if(window._verifyDatabases) window._verifyDatabases({refreshDisplay:true}); }catch(e){} } });
 
-function openLiveShape(){var el=document.getElementById('live-update-overlay'); if(el) el.classList.add('open'); try{ applyBoxMute(); }catch(e){}}
+function openLiveShape(){var el=document.getElementById('live-update-overlay'); if(el) el.classList.add('open'); try{ applyBoxMute(); }catch(e){} try{ if(window.updateCounts) window.updateCounts(); }catch(e){}}
 function closeLiveShape(){var el=document.getElementById('live-update-overlay'); if(el) el.classList.remove('open'); try{ applyBoxMute(); }catch(e){} /* الخطوة 13: فوري مثل openLiveShape */}
+window.openLiveShape=openLiveShape; window.closeLiveShape=closeLiveShape;
 var closeBtn=document.getElementById('live-shape-close'); if(closeBtn) closeBtn.onclick=closeLiveShape;
 var overlay=document.getElementById('live-update-overlay'); if(overlay) overlay.addEventListener('click',function(e){if(e.target===this) closeLiveShape()});
 function bindLive(){
@@ -3897,7 +3897,6 @@ window._nojumiFetchHtml = async function(u){
 
 
 
-<script id="fix-live-simple">(function(){function openLive(){var el=document.getElementById('live-update-overlay'); if(el) el.classList.add('open'); try{ if(window.updateCounts) window.updateCounts(); }catch(e){} }function closeLive(){var el=document.getElementById('live-update-overlay'); if(el) el.classList.remove('open');}window.openLiveShape=openLive;window.closeLiveShape=closeLive;document.addEventListener('click', function(e){var btn=e.target.closest('button'); if(!btn) return; if(btn.closest('[data-settings]')) return; var t=(btn.textContent||'').trim(); if(t.indexOf('التحديث الحي')!==-1){ e.preventDefault(); e.stopPropagation(); openLive(); } if(btn.id==='live-shape-close'){ e.preventDefault(); closeLive(); } }, true);var ov=document.getElementById('live-update-overlay'); if(ov) ov.addEventListener('click', function(e){ if(e.target===this) closeLive(); });})();</script>
 
 
 <script id="nojumi-bayan-transplanted">
@@ -7512,46 +7511,6 @@ async function fetchCityJson(code){
 </script>
 
 
-<script id="apk-prayer-sync-fix">
-(function(){
-  // تأكيد ربط أوقات الصلاة بالنطاق النشط
-  const NAJAF_CODE='107';
-  function getActiveBoxSafe(){
-    try{
-      var _v=localStorage.getItem('liveBoxActive'); return (_v && _v!=='najaf') ? _v : 'city';
-    }catch(e){ return 'city'; }
-  }
-  function getCityCodeSafe(){
-    try{
-      return localStorage.getItem('_selectedSayeghCode') || '107';
-    }catch(e){ return '107'; }
-  }
-  // Override getExpectedPrayerCode if exists
-  function doHookPrayerSync(){
-    if(!window.setActiveBox) return;
-      // Wrap prayer def setter to sync with box
-      let origSetActive = window.setActiveBox;
-      if(origSetActive && !origSetActive._prayerHooked){
-        window.setActiveBox = function(v){
-          try{ origSetActive(v); }catch(e){ try{ setActiveBox(v); }catch(e2){} }
-          try{ /* الخطوة 13: فوري - origSetActive متزامن */
-            let active = v;
-            let expected = (active==='najaf') ? NAJAF_CODE : getCityCodeSafe();
-            localStorage.setItem('_prayer_default_city_v3', expected);
-            if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){
-              window.Capacitor.Plugins.Preferences.set({key:'_prayer_default_city_v3', value:expected});
-            }
-            
-            // Fetch prayers for new city
-            if(window.fetchPrayersAuto) window.fetchPrayersAuto(expected);
-          }catch(e){}
-        };
-        window.setActiveBox._prayerHooked=true;
-      }
-  }
-  if(window._waitForFn) window._waitForFn('setActiveBox', doHookPrayerSync); else doHookPrayerSync();
-})();
-</script>
 
 
 <script id="apk-step2-long-fetch">
@@ -7897,10 +7856,6 @@ async function fetchCityJson(code){
 
 
 
-<style id="swipe-fix">
-.no-scrollbar::-webkit-scrollbar{display:none}
-.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-</style>
 
 <style id="taq-khira-style">
 /* بلا import — خطوط النظام فقط */
