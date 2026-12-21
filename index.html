@@ -1332,13 +1332,10 @@ try{
     try{ var L=(window._sayeghCities&&window._sayeghCities.length?window._sayeghCities:(window.MASTER_CITIES||[])); for(var i=0;i<L.length;i++){ if(String(L[i].code)===String(code)){ city=L[i]; break; } } }catch(e){}
     return {code:code, city:city};
   }
+  /* الفصل: هجري نجومي والشبكة حسب إحداثيات مدينة الصايغ دائمًا، في التلقائي واليدوي.
+     الدبوس لمواقيت الصلاة والأبراج في تبويب نجومي فقط، ولا يمسّ الهجري. */
   function nojumiTarget(){
-    var dc=displayCity();
-    var auto=false; try{ auto=!!(window._v19_getNojumiAutoMode && window._v19_getNojumiAutoMode()==='auto'); }catch(e){}
-    var pin=null;
-    try{ var sv=JSON.parse(localStorage.getItem('_prayer_nojumi_pin_v1')||'null'); if(sv&&isFinite(sv.lat)&&isFinite(sv.lng)) pin=sv; }catch(e){}
-    if(!pin){ try{ var bp=(window._v19_nojumiBridge&&window._v19_nojumiBridge.getPin)?window._v19_nojumiBridge.getPin():null; if(bp&&isFinite(bp.lat)&&isFinite(bp.lng)) pin=bp; }catch(e){} }
-    return auto ? dc.city : pin;
+    return displayCity().city;
   }
   function sayeghDay(gy,gm,gd){
     try{
@@ -5149,18 +5146,12 @@ async function njP_getTimes(force){
      try{ if(date===njP_todayStr()&&window._taqEffDate){ var _ed4=window._taqEffDate(); effDate=_ed4.getFullYear()+'/'+String(_ed4.getMonth()+1).padStart(2,'0')+'/'+String(_ed4.getDate()).padStart(2,'0'); } }catch(e){}
      var lat=njP_cur.lat, lng=njP_cur.lng;
      var cityName=njP_cur.name||'';
-     var fresh=!!force; if(njP_isManual()) fresh=true; /* يدوي: جلب حي دائماً، بلا كاش */
-     if(!fresh){
-       var _c=njP_getCache();
-       if(_c && _c.times){
-         njP_render(_c.times, _c.extra||null); if(_c.borj && typeof njP_renderDayBorj==='function') njP_renderDayBorj(_c.borj, '');
+     /* إعادة التعبئة: المحفوظ يُعرض فورًا عند الفتح، في اليدوي والتلقائي،
+        ثم الجلب الحي يحدّثه إن نجح ويبقى المعروض إن فشل. */
+     var _c=njP_getCache();
+     if(_c && _c.times){
+       njP_render(_c.times, _c.extra||null); if(_c.borj && typeof njP_renderDayBorj==='function') njP_renderDayBorj(_c.borj, '');
          if(njP_hijriEl) njP_hijriEl.textContent=(date===njP_todayStr()&&window.displayHijriText)?window.displayHijriText():(window.formatHijriUnified?window.formatHijriUnified(_c.hijri, njP_dayNameOf(date)):_c.hijri); if(_c.miladi && njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified(_c.miladi, njP_dayNameOf(date)):_c.miladi);
-         
-       } else {
-         
-       }
-     } else {
-       
      }
      njP_fetching=true;
      try{
@@ -5178,6 +5169,8 @@ async function njP_getTimes(force){
          try{ if(_appDay && _appDay.borj && typeof njP_renderDayBorj==='function') njP_renderDayBorj(_appDay.borj, ''); }catch(e){}
          if(njP_hijriEl) njP_hijriEl.textContent=(date===njP_todayStr()&&window.displayHijriText)?window.displayHijriText():(window.formatHijriUnified?window.formatHijriUnified((_appDay&&_appDay.hijri)||'', njP_dayNameOf(date)):((_appDay&&_appDay.hijri)||''));
          if(njP_miladiEl) njP_miladiEl.textContent=(window.formatMiladiUnified?window.formatMiladiUnified(date, njP_dayNameOf(date)):date);
+         /* حفظ نتيجة اليدوي مربوطة بالدبوس والتاريخ، لتنعرض فورًا عند إعادة الفتح. */
+         if(njP_cur.lat===lat && njP_cur.lng===lng) njP_setCache({times:_tLive, extra:null, hijri:(_appDay&&_appDay.hijri)||'', miladi:date, borj:(_appDay&&_appDay.borj)||''});
          return;
        }
        var day=null;
