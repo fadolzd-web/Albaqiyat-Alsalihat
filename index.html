@@ -2790,7 +2790,7 @@ window._refillForCurrentSayeghCity = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
-    if(!city){ if(window._refillRetryTimer) clearTimeout(window._refillRetryTimer); window._refillRetryTimer=setTimeout(function(){ if(window._refillForCurrentSayeghCity) window._refillForCurrentSayeghCity(); },2500); return; }
+    if(!city){ window._refillPending=true; return; }
     if(window._refillSingleCityDatabases) window._refillSingleCityDatabases('sayegh', {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0});
   }catch(e){}
 };
@@ -2802,7 +2802,7 @@ window._fillSingleCityOnFirstOpen = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
-    if(!city){ if(window._firstOpenRetryTimer) clearTimeout(window._firstOpenRetryTimer); window._firstOpenRetryTimer=setTimeout(function(){ if(window._fillSingleCityOnFirstOpen) window._fillSingleCityOnFirstOpen(); },2500); return; }
+    if(!city){ window._firstOpenPending=true; return; }
     var target = {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0};
     /* هل قاعدة الصايغ ناقصة مدينة اليوم؟ */
     var needSayegh = true;
@@ -4167,6 +4167,9 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
  // إشعار من النظام الموحد عند تحميل الماستر
  window._prayerNotifyMaster = function(arr){
   console.log('✅ Prayer [موحد]: تم تحديث '+arr.length+' مدينة من النظام الموحد');
+  /* وصول قائمة المدن هو الحدث نفسه: شغّل ما كان معلَّقًا عليها، بلا انتظار أعمى */
+  if(window._firstOpenPending){ window._firstOpenPending=false; try{ if(window._fillSingleCityOnFirstOpen) window._fillSingleCityOnFirstOpen(); }catch(e){} }
+  if(window._refillPending){ window._refillPending=false; try{ if(window._refillForCurrentSayeghCity) window._refillForCurrentSayeghCity(); }catch(e){} }
  };
  // تحميل الملف الخارجي - يعتمد على النظام الموحد الآن
  (function(){
@@ -8317,7 +8320,7 @@ function closeDirect(name){try{
  else if(name==='khira-result'){if(window.__taqKhiraToLandingOrig)window.__taqKhiraToLandingOrig();else{var rs=document.getElementById('taq-khira-result');if(rs)rs.style.display='none';var ld=document.getElementById('taq-khira-landing');if(ld)ld.style.display='block';}}
  else if(name==='moon'){var o3=document.getElementById('moon-main-overlay');if(o3)o3.remove();}
  else if(name==='city'){var c=document.getElementById('p-city-sel-overlay');if(c)c.remove();}
- else if(name==='rakah-count'||name==='rakah-open'){var f=document.getElementById('taq-rakah-frame');var d=f&&f.contentDocument;if(d){if(name==='rakah-count'){var c=d.getElementById('count');var pk=d.getElementById('pick');if(c)c.classList.remove('on');if(pk)pk.classList.add('on');}var oc=d.getElementById('openChoice');if(oc)oc.classList.remove('on');}}  else if(name==='rakah'){var rp=document.getElementById('taq-rakah-page');if(rp)rp.style.display='none';window.scrollTo(0,0);}  else if(name==='tasbih'){var tp=document.getElementById('taq-tasbih-page');if(tp)tp.style.display='none';window.scrollTo(0,0);}  else if(name==='taqibat-chapter'){if(window.__taqTaqibatBackToList)window.__taqTaqibatBackToList();}  else if(name==='taqibat'){var qp=document.getElementById('taq-taqibat-page');if(qp)qp.style.display='none';window.scrollTo(0,0);}  else if(name==='prayer'){var o4=document.getElementById('prayer-main-overlay');if(o4)o4.remove();var c2=document.getElementById('p-city-sel-overlay');if(c2)c2.remove();}
+ else if(name==='rakah-count'||name==='rakah-open'){var f=document.getElementById('taq-rakah-frame');var d=f&&f.contentDocument;if(d){if(name==='rakah-count'){var c=d.getElementById('count');var pk=d.getElementById('pick');if(c)c.classList.remove('on');if(pk)pk.classList.add('on');}var oc=d.getElementById('openChoice');if(oc)oc.classList.remove('on');}}  else if(name==='rakah'){var rp=document.getElementById('taq-rakah-page');if(rp)rp.style.display='none';window.scrollTo(0,0);}  else if(name==='tasbih'){var tp=document.getElementById('taq-tasbih-page');if(tp)tp.style.display='none';window.scrollTo(0,0);}  else if(name==='taqibat-chapter'){if(window.__taqTaqibatBackToList)window.__taqTaqibatBackToList();}  else if(name==='taqibat'){var qp=document.getElementById('taq-taqibat-page');if(qp)qp.style.display='none';if(window.__tqBarChapter)window.__tqBarChapter(false);window.scrollTo(0,0);}  else if(name==='prayer'){var o4=document.getElementById('prayer-main-overlay');if(o4)o4.remove();var c2=document.getElementById('p-city-sel-overlay');if(c2)c2.remove();}
 }catch(e){}}
 function pushLayer(name){
  for(var pi=stack.length-1;pi>=0;pi--){if((stack[pi]==='sections'&&!document.getElementById('taq-sections-overlay'))||(stack[pi]==='manage'&&!document.getElementById('taq-manage-overlay')))stack.splice(pi,1);}
@@ -10122,15 +10125,19 @@ function isGuide(t){return /[:：]$/.test(t.trim())||t.indexOf('ورد أن')===
 function renderList(){list.innerHTML='';DATA.items.forEach(function(it){var b=document.createElement('button');b.className='tqCard';var s1=document.createElement('span');s1.textContent=it.title;var s2=document.createElement('span');s2.className='tqArr';s2.textContent='‹';b.appendChild(s1);b.appendChild(s2);b.onclick=function(){openChapter(it);};list.appendChild(b);});}
 function openChapter(it){chap.innerHTML='';var h=document.createElement('div');h.className='tqTitle';h.textContent=it.title;chap.appendChild(h);
 it.sections.forEach(function(sec){if(sec.heading){var sh=document.createElement('div');sh.className='tqSecHead';sh.textContent=sec.heading;chap.appendChild(sh);}
-sec.lines.forEach(function(ln){var d=document.createElement('div');d.className=isGuide(ln)?'tqGuide':'tqLine';d.textContent=ln;chap.appendChild(d);});});
-list.style.display='none';chap.style.display='block';page.scrollTop=0;
+sec.lines.forEach(function(ln){var d=document.createElement('div');d.className=isGuide(ln)?'tqGuide':'tqLine';
+var m=d.className==='tqLine'&&ln.match(/\((مئة مرة|سبعين مرة|خمساً وعشرين مرة|عشر مرات|سبع مرات|ثلاث مرات|\d+ مرات)\)/);
+if(m&&window.__tqMakeBadge){d.appendChild(document.createTextNode(ln.slice(0,m.index)));d.appendChild(window.__tqMakeBadge(m[1]));var after=ln.slice(m.index+m[0].length);if(after.trim())d.appendChild(document.createTextNode(after));}
+else d.textContent=ln;
+chap.appendChild(d);});});
+list.style.display='none';chap.style.display='block';page.scrollTop=0;if(window.__tqBarChapter)window.__tqBarChapter(true);
 try{if(window.__taqPushLayer)window.__taqPushLayer('taqibat-chapter');}catch(e){}}
-window.__taqTaqibatBackToList=function(){chap.style.display='none';list.style.display='block';page.scrollTop=0;};
+window.__taqTaqibatBackToList=function(){chap.style.display='none';list.style.display='block';page.scrollTop=0;if(window.__tqBarChapter)window.__tqBarChapter(false);};
 document.getElementById('taq-taqibat-x').onclick=function(){
 if(chap.style.display==='block'){window.__taqTaqibatBackToList();try{if(window.__taqRemoveLayer)window.__taqRemoveLayer('taqibat-chapter',true);}catch(e){}}
-else{page.style.display='none';try{if(window.__taqRemoveLayer)window.__taqRemoveLayer('taqibat',true);}catch(e){}}};
+else{page.style.display='none';if(window.__tqBarChapter)window.__tqBarChapter(false);try{if(window.__taqRemoveLayer)window.__taqRemoveLayer('taqibat',true);}catch(e){}}};
 window.__taqOpenChapterById=function(id){renderList();for(var i=0;i<DATA.items.length;i++){if(DATA.items[i].id===id){openChapter(DATA.items[i]);return;}}};
-window.openTaqibatPage=function(){renderList();chap.style.display='none';list.style.display='block';page.style.display='block';page.scrollTop=0;
+window.openTaqibatPage=function(){renderList();chap.style.display='none';list.style.display='block';page.style.display='block';page.scrollTop=0;if(window.__tqBarChapter)window.__tqBarChapter(false);
 try{if(window.__taqPushLayer)window.__taqPushLayer('taqibat');}catch(e){}};
 })();</script>
 <script id="taq-flow-script">(function(){
@@ -10139,8 +10146,8 @@ var MAP={'الصبح':'B2','الظهر':'B3','العصر':'B4','المغرب':'B
 function hidePage(id){var p=document.getElementById(id);if(p)p.style.display='none';}
 function dropLayers(names){try{names.forEach(function(n){if(window.__taqRemoveLayer)window.__taqRemoveLayer(n);});}catch(e){}}
 function resetRakah(){try{var f=document.getElementById('taq-rakah-frame');if(f&&f.contentWindow&&f.contentWindow.__rkResetToPick)f.contentWindow.__rkResetToPick();}catch(e){}}
-window.__taqGoHome=function(){if(window.__taqSensorStop)window.__taqSensorStop();resetRakah();hidePage('taq-rakah-page');hidePage('taq-tasbih-page');hidePage('taq-taqibat-page');dropLayers(['rakah-count','rakah-open','rakah','tasbih','taqibat']);window.__taqFlowPrayer=null;window.scrollTo(0,0);};
-window.__taqGoTasbih=function(prayer){if(window.__taqSensorStop)window.__taqSensorStop();resetRakah();hidePage('taq-rakah-page');dropLayers(['rakah-count','rakah-open','rakah']);if(window.openTasbihPage)window.openTasbihPage();window.__taqFlowPrayer=prayer||null;
+window.__taqGoHome=function(){if(window.__tqBarChapter)window.__tqBarChapter(false);if(window.__taqSensorStop)window.__taqSensorStop();resetRakah();hidePage('taq-rakah-page');hidePage('taq-tasbih-page');hidePage('taq-taqibat-page');dropLayers(['rakah-count','rakah-open','rakah','tasbih','taqibat']);window.__taqFlowPrayer=null;window.scrollTo(0,0);};
+window.__taqGoTasbih=function(prayer){if(window.__tqBarChapter)window.__tqBarChapter(false);if(window.__taqSensorStop)window.__taqSensorStop();resetRakah();hidePage('taq-rakah-page');dropLayers(['rakah-count','rakah-open','rakah']);if(window.openTasbihPage)window.openTasbihPage();window.__taqFlowPrayer=prayer||null;
 try{var f=document.getElementById('taq-tasbih-frame');if(f&&f.contentWindow&&f.contentWindow.__tsFreshZahra)f.contentWindow.__tsFreshZahra();}catch(e){}};
 window.__taqGoTaqibat=function(prayer){if(window.__taqSensorStop)window.__taqSensorStop();resetRakah();hidePage('taq-rakah-page');hidePage('taq-tasbih-page');dropLayers(['rakah-count','rakah-open','rakah','tasbih']);window.__taqFlowPrayer=null;
 var page=document.getElementById('taq-taqibat-page');if(page)page.style.display='block';
@@ -10382,36 +10389,20 @@ bar.innerHTML=
 page.appendChild(bar);
 var $=function(id){return document.getElementById(id);};
 
-/* يظهر داخل التعقيب فقط، لا في قائمة الأقسام */
-function checkChapter(){
- function vis(el){return el&&el.getClientRects().length>0;}
- var inCh=vis(page.querySelector('.tqLine'))&&!vis(page.querySelector('.tqCard'));
- bar.classList.toggle('inChapter',inCh);
+/* يظهر داخل التعقيب فقط، لا في قائمة الأقسام: تُبلِّغه دوال الفتح والرجوع نفسها */
+window.__tqBarChapter=function(inCh){
+ bar.classList.toggle('inChapter',!!inCh);
  if(!inCh){stopScroll();bar.classList.remove('open','countMode');}
-}
-document.addEventListener('click',function(){setTimeout(checkChapter,120);setTimeout(checkChapter,450);},true);
-setInterval(checkChapter,1200);checkChapter();
+};
 var TQ_NUM={'مئة مرة':100,'سبعين مرة':70,'خمساً وعشرين مرة':25,'عشر مرات':10,'سبع مرات':7,'ثلاث مرات':3};
-function processBadges(){
- page.querySelectorAll('.tqLine:not([data-tqb])').forEach(function(d){
-  d.setAttribute('data-tqb','1');
-  var m=d.textContent.match(/\((مئة مرة|سبعين مرة|خمساً وعشرين مرة|عشر مرات|سبع مرات|ثلاث مرات|\d+ مرات)\)/);
-  if(!m)return;
-  var label=m[1],n=TQ_NUM[label]||parseInt(label,10);
-  var before=d.textContent.slice(0,m.index),after=d.textContent.slice(m.index+m[0].length);
-  d.textContent='';
-  d.appendChild(document.createTextNode(before));
-  var b=document.createElement('button');b.className='tqBadge';
-  b.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>'+label+'</span>';
-  b.onclick=function(){target=n;count=0;paintCount();bar.classList.remove('open');bar.classList.add('countMode');};
-  d.appendChild(b);
-  if(after.trim())d.appendChild(document.createTextNode(after));
- });
-}
-setInterval(processBadges,900);processBadges();
-document.addEventListener('click',function(){setTimeout(processBadges,150);setTimeout(processBadges,500);},true);
-
-
+/* الشارة تُبنى لحظة رسم سطرها، لا بفحص دوري */
+window.__tqMakeBadge=function(label){
+ var n=TQ_NUM[label]||parseInt(label,10);
+ var b=document.createElement('button');b.className='tqBadge';
+ b.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>'+label+'</span>';
+ b.onclick=function(){target=n;count=0;paintCount();bar.classList.remove('open');bar.classList.add('countMode');};
+ return b;
+};
 function paintFont(){
  page.style.setProperty('--tq-scale',scale);
  $('tqFontDown').disabled=(scale<=1.001);
