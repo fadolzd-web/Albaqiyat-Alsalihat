@@ -909,7 +909,6 @@ html[data-theme] button.h-\[76px\].bg-\[\#d4af37\]\/15>div:first-child>span:firs
     var map={"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
     return String(s).replace(/[٠-٩۰-۹]/g,function(m){return map[m]||m});
   };
-  window.toArabicNumerals = window.toWesternDigits;
   window.wd = window.toWesternDigits;
   /* v5: قانونيان مبكران - تطبيع عربي + استخراج سنة هجرية */
   window._normalizeArabic = function(s){ if(!s) return ''; var t = window.toWesternDigits ? window.toWesternDigits(s) : String(s); return t.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0600-\u06FF0-9\s]/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); };
@@ -921,7 +920,6 @@ html[data-theme] button.h-\[76px\].bg-\[\#d4af37\]\/15>div:first-child>span:firs
   /* v9: انتظار قانوني واحد - فحص مباشر + إعادة واحدة، من دون setInterval */
   /* الخطوة 1: انتظار نضيف - فحص مباشر + DOMContentLoaded، من دون مؤقت */
   window._waitForFn = function(name, cb){ try{ if(window[name]){ cb(); return; } }catch(e){} if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ try{ if(window[name]) cb(); }catch(e){} }); } };
-  window._waitForEl = function(id, cb){ var el=document.getElementById(id); if(el){ cb(el); return; } if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ var e2=document.getElementById(id); if(e2) cb(e2); }); } else { var e2=document.getElementById(id); if(e2) cb(e2); } };
   /* v10: ريجيكس أشهر قانوني واحد - لا 4 نسخ */
   window._hijriMonthNames = 'محرم|المحرم|Muharram|Moharram|صفر|الصفر|صفر المظفر|صفرالمظفر|صفر مظفر|صفر الخير|Safar|Safar al-Muzaffar|Safar al-Mudhaffar|ربيع الأول|ربيع الاول|ربيع أول|ربيع اول|الربيع الأول|ربيع 1|Rabi al-Awwal|Rabi al-Awal|Rabi I|Rabi 1|Rabi al Awwal|ربيع الثاني|ربيع ثاني|ربيع الآخر|ربيع الاخر|ربيع 2|Rabi al-Thani|Rabi al-Sani|Rabi II|Rabi 2|جمادى الأولى|جمادى الاولى|جمادي الأولى|جمادي الاولى|جمادى أولى|جمادى 1|Jumada al-Ula|Jumada al-Oula|Jumada I|جمادى الآخرة|جمادى الاخرة|جمادي الآخرة|جمادي الاخرة|جمادى الثانية|جمادى 2|Jumada al-Akhirah|Jumada al-Akhira|Jumada II|رجب|الرجب|Rajab|شعبان|الشعبان|Shaban|Shaaban|رمضان|شهر رمضان|Ramadan|Ramadhan|شوال|Shawwal|ذو القعدة|ذو القعده|ذي القعدة|Dhu al-Qadah|Dhul Qadah|ذو الحجة|ذو الحجه|ذي الحجة|Dhu al-Hijjah|Dhul Hijjah|Zul Hijjah';
   window._hijriMonths = '(' + window._hijriMonthNames + '|1|2|3|4|5|6|7|8|9|10|11|12|01|02|03|04|05|06|07|08|09)';
@@ -967,7 +965,6 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
   };
   try{ window._restoreCityFromPrefs(); }catch(e){}
   /* v12: بديل نظيف لـ Patch 12h - من دون تغليف localStorage.setItem */
-  window._markSuccessfulFetch = function(){ try{ localStorage.setItem('_last_successful_fetch_time', String(Date.now())); }catch(e){} };
   /* v13: بديل نظيف لـ Patch Notification - من دون تغليف window.Notification */
   window._notify = function(title, body){ try{ if(window.apkNotify) return window.apkNotify(title, body, Math.floor(Math.random()*100000)); if("Notification" in window && Notification.permission==="granted"){ new Notification(title,{body:body}); return true; } }catch(e){} return false; };
   /* v15: saveCities القانوني - اتحاد المفتاحين، من دون ضياع مفتاح: MASTER=_cities_master_cache_v2، UNIFIED=_unified_user_cities_v1، USER=sayegh_dynamic_cities_v3، PRAYER=_prayer_cities_v3 - القيم نفسها في النسختين، الأسماء فقط مختلفة */
@@ -1031,8 +1028,6 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
   window._sayeghCities = [NAJAF_CITY];
   window._selectedSayeghCode = (function(){ try{ return localStorage.getItem('_selectedSayeghCode')||NAJAF_CODE; }catch(e){ return NAJAF_CODE; } })();
 
-  // 5- تسريع الفتح: تأخير أي اتصال ثقيل حتى بعد 4 ثواني
-  window._FAST_OPEN = true;
 })();
 </script>
 
@@ -1063,7 +1058,6 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
   window.FINAL_HIJRI=FINAL;
   /* v4: toWesternDigits القانوني في الأعلى (سطر 9) - حُذف التكرار */
   window.wd=window.toWesternDigits;
-  window.toArabicNumerals=window.toWesternDigits;
     window.formatLongHeader=function(hd,hm,hy,dow,gd,gm,gy){
    try{
     var lnFull=window.ln||["محرم الحرام","صفر المظفر","ربيع الأول","ربيع الثاني","جمادى الأولى","جمادى الآخرة","رجب الأصب","شعبان المعظم","رمضان المبارك","شوال المكرم","ذو القعدة الحرام","ذو الحجة الحرام"];
@@ -6001,36 +5995,6 @@ async function njP_getTimes(force){
     }catch(e){}
   })();
 
-  // 2- عند تغيير البوكس، حدث أوقات الصلاة تلقائياً
-  // نغلف setActiveBox الأصلية
-  (function hookActiveBox(){
-    function doHook(){
-      if(!(window.setActiveBox || typeof setActiveBox!=='undefined')) return;
-        if(window.setActiveBox && window.setActiveBox._fix4Atomic){ return; } let original = window.setActiveBox || setActiveBox;
-        let wrapped = function(v){
-          try{ original(v); }catch(e){ try{ setActiveBox(v); }catch(e2){} }
-          // بعد التفعيل، حدث مدينة الصلاة حسب البوكس الجديد - مباشرة، بلا 300ms
-          try{
-            let expected=getExpectedPrayerCode();
-            let current=getPrayerDef();
-            // المنطق: دائماً حدث عند تغيير البوكس (حسب الطلب)
-            if(expected && expected!==current){
-              setPrayerDef(expected);
-              
-              // إذا كان fetchPrayersAuto موجود، اجلب
-              if(window.fetchPrayersAuto) window.fetchPrayersAuto(expected);
-            }
-            if(window._updateCityHeader) window._updateCityHeader();
-            if(window.updateCityInDate) window.updateCityInDate();
-          }catch(e){}
-        };
-        window.setActiveBox = wrapped;
-        // أيضا للـ local scope
-        try{ setActiveBox = wrapped; }catch(e){}
-        
-    }
-    if(window._waitForFn) window._waitForFn('setActiveBox', doHook); else doHook();
-  })();
 
   /* الخطوة 7: حذف hookSayeghChange كليا - كان MutationObserver + 3 تايمرات 200/350/500 يراقبوا البحث والاقتراح والـ select. البديل: كل تغيير مدينة بيمرق من _saveSayeghCityAtomic، وهو اللي بيعمل مزامنة الصلاة فورا، مرة وحدة، بلا مراقبة وبلا تايمر. */
 
@@ -7463,28 +7427,9 @@ async function fetchCityJson(code){
     }catch(e){}
   }
 
-  // Override setActiveBox to persist both active and associated choice
-  function hookPersistence(){
-    /* v9: حُذف polling الميت - كان يعمل clearInterval ثم return قبل أي تغليف، فالكود بعده كان غير قابل للوصول */
-    if(false){ let orig = window.setActiveBox;
-        window.setActiveBox = function(v){
-          try{ orig(v); }catch(e){ try{ setActiveBox(v); }catch(e2){} }
-          try{
-            localStorage.setItem('liveBoxActive', v);
-            if(hasCapacitorPrefs()){
-              window.Capacitor.Plugins.Preferences.set({key:'liveBoxActive', value:v});
-            }
-            
-          }catch(e){}
-        };
-    }
-
-
-  }
 
   // Init
   ensureLocalDefaults();
-  hookPersistence();
   if(hasCapacitorPrefs()){
     migrateToPrefs();
   }
