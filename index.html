@@ -992,7 +992,7 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
 (function(){
   const NAJAF_CODE='107';
   const NAJAF_CITY={name:'النجف الأشرف',code:'107',country:'العراق',lat:32.026,lng:44.346};
-  console.log('🔧 PRO FIX: Najaf 107 root');
+  
 
   try{
     // إصلاح مصفوفة المدن
@@ -2002,7 +2002,7 @@ return{days:o,offset:offset2,daysInMonth:MONTH_LEN2,start:new Date,firstDow:firs
    }
   }catch(e){ console.log('qa loop err',e); }
  }
-};window.qaGlobal=qa;N.useEffect(()=>{let o=setTimeout(qa,3000),f=setInterval(qa,21600000);return()=>{clearTimeout(o),clearInterval(f)}},[_t,l,U]);let yd=(o)=>{if(rn==="gregorian"){let f=l?.hy||i,k=null;try{k=$e(f,o.month,o.day),k=In(k,-U)}catch{}if(k){let z=ir(k),$=parseInt(new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(k),10);Oe($),ie(z.month),Ve(z.day)}}else m(o.month),C(o.day);O(!1),y(!0),T(`انتقال إلى ${o.day} ${ln[o.month-1]}: ${o.title}`)},Ji=async(o,fromToday=true)=>{Na(o.id);try{let f=l?o.month<l.hm||o.month===l.hm&&o.day<l.hd?l.hy+1:l.hy:i,k=null;try{k=$e(f,o.month,o.day),k=In(k,-U)}catch{}let z=k?$r(k):"",$=`${o.day} ${ln[o.month-1]} ${f}`,g=1080,L=1080,F=document.createElement("canvas");F.width=g,F.height=L;let P=F.getContext("2d");if(!P)throw Error("canvas");let mn=P.createLinearGradient(0,0,0,L);mn.addColorStop(0,TK("c-0a1f14")),mn.addColorStop(0.5,TK("c-132a1a")),mn.addColorStop(1,TK("c-1a3a2a")),P.fillStyle=mn,P.fillRect(0,0,g,L),P.fillStyle=TK("c-rgba-212-175-55-0p06");for(let En=0;En<L;En+=36)for(let sr=0;sr<g;sr+=36)P.beginPath(),P.arc(sr+18,En+18,1.2,0,Math.PI*2),P.fill();P.strokeStyle=TK("c-d4af37"),P.lineWidth=8,P.strokeRect(24,24,g-48,L-48),P.strokeStyle=TK("c-rgba-212-175-55-0p25"),P.lineWidth=1,P.strokeRect(36,36,g-72,L-72);let Fn=uh(o.title);P.save(),ih(P,Fn,g/2,45,52),P.restore(),P.font="500 18px Tajawal, sans-serif",P.fillStyle=TK("c-rgba-212-175-55-0p7"),P.textAlign="center",P.strokeStyle=TK("c-rgba-212-175-55-0p3"),P.lineWidth=1,P.beginPath(),P.moveTo(g*0.2,180),P.lineTo(g*0.8,180),P.stroke(),P.save(),P.translate(g/2,180),P.rotate(Math.PI/4),P.fillStyle=TK("c-d4af37"),P.fillRect(-8,-8,16,16),P.restore();let Fe=Vl(o.type);P.font="bold 26px Tajawal, sans-serif";let Gn=P.measureText(Fe).width+48,cn=g/2-Gn/2,yn=215;P.fillStyle=o.type==="wilada"?TK("c-10b981"):o.type==="wafat"?TK("c-ef4444"):o.type==="eid"?TK("c-d4af37"):TK("c-38bdf8"),P.beginPath();let ge=20;P.moveTo(cn+ge,yn),P.lineTo(cn+Gn-ge,yn),P.quadraticCurveTo(cn+Gn,yn,cn+Gn,yn+ge),P.lineTo(cn+Gn,yn+36-ge),P.quadraticCurveTo(cn+Gn,yn+36,cn+Gn-ge,yn+36),P.lineTo(cn+ge,yn+36),P.quadraticCurveTo(cn,yn+36,cn,yn+36-ge),P.lineTo(cn,yn+ge),P.quadraticCurveTo(cn,yn,cn+ge,yn),P.fill(),P.fillStyle=o.type==="eid"?TK("c-0a2a12"):"white",P.textAlign="center",P.fillText(Fe,g/2,yn+26),P.textAlign="center",P.fillStyle=TK("c-f5d76e"),P.font="900 54px Tajawal, Amiri, serif";let kd=va(P,o.title,g-140),Ai=295;for(let En of kd.slice(0,3))P.fillText(En,g/2,Ai),Ai+=68;P.fillStyle=TK("c-rgba-255-255-255-0p75"),P.font="400 28px Tajawal, sans-serif";let vd=va(P,o.desc,g-160),xn=Ai+20;for(let En of vd.slice(0,4))P.fillText(En,g/2,xn),xn+=40;if(xn+=30,P.fillStyle=TK("c-d4af37"),P.font="800 40px Tajawal, sans-serif",P.fillText($,g/2,xn),xn+=54,o.strength==="ضعيفة")P.font="bold 22px Tajawal, sans-serif",P.fillStyle=TK("c-fb923c"),P.fillText("على رواية",g/2,xn),xn+=32;if(z&&fromToday)P.fillStyle=TK("c-rgba-255-255-255-0p55"),P.font="400 26px Tajawal, sans-serif",P.fillText(z+" م",g/2,xn),xn+=40;if(o.source){P.fillStyle=TK("c-rgba-255-255-255-0p35"),P.font="400 20px Tajawal, sans-serif";let En=va(P,"المصدر: "+o.source,g-180);for(let sr of En.slice(0,2))P.fillText(sr,g/2,xn),xn+=28}P.strokeStyle=TK("c-rgba-212-175-55-0p2"),P.beginPath(),P.moveTo(g*0.15,L-170),P.lineTo(g*0.85,L-170),P.stroke(),P.fillStyle=TK("c-d4af37"),P.font="900 36px Tajawal, sans-serif",P.textAlign="center",P.fillText("الباقيات الصالحات",g/2,L-128),P.fillStyle=TK("c-rgba-212-175-55-0p9"),P.font="700 26px Amiri, serif",P.fillText("إعداد وتقديم الشيخ فضل زين الدين",g/2,L-88),P.fillStyle=TK("c-rgba-255-255-255-0p35"),P.font="400 18px Tajawal, sans-serif",P.fillText("نَسْأَلُكُمُ الدُّعَاء",g/2,L-52);let ql=await new Promise((En)=>F.toBlob((sr)=>En(sr),"image/png",1));if(!ql)throw Error("blob failed");let Mi=`baqiyat-${o.day}-${o.month}-${o.id}.png`;
+};window.qaGlobal=qa;N.useEffect(()=>{qa();let f=setInterval(qa,21600000);return()=>{clearInterval(f)}},[_t,l,U]);let yd=(o)=>{if(rn==="gregorian"){let f=l?.hy||i,k=null;try{k=$e(f,o.month,o.day),k=In(k,-U)}catch{}if(k){let z=ir(k),$=parseInt(new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Asia/Beirut"}).format(k),10);Oe($),ie(z.month),Ve(z.day)}}else m(o.month),C(o.day);O(!1),y(!0),T(`انتقال إلى ${o.day} ${ln[o.month-1]}: ${o.title}`)},Ji=async(o,fromToday=true)=>{Na(o.id);try{let f=l?o.month<l.hm||o.month===l.hm&&o.day<l.hd?l.hy+1:l.hy:i,k=null;try{k=$e(f,o.month,o.day),k=In(k,-U)}catch{}let z=k?$r(k):"",$=`${o.day} ${ln[o.month-1]} ${f}`,g=1080,L=1080,F=document.createElement("canvas");F.width=g,F.height=L;let P=F.getContext("2d");if(!P)throw Error("canvas");let mn=P.createLinearGradient(0,0,0,L);mn.addColorStop(0,TK("c-0a1f14")),mn.addColorStop(0.5,TK("c-132a1a")),mn.addColorStop(1,TK("c-1a3a2a")),P.fillStyle=mn,P.fillRect(0,0,g,L),P.fillStyle=TK("c-rgba-212-175-55-0p06");for(let En=0;En<L;En+=36)for(let sr=0;sr<g;sr+=36)P.beginPath(),P.arc(sr+18,En+18,1.2,0,Math.PI*2),P.fill();P.strokeStyle=TK("c-d4af37"),P.lineWidth=8,P.strokeRect(24,24,g-48,L-48),P.strokeStyle=TK("c-rgba-212-175-55-0p25"),P.lineWidth=1,P.strokeRect(36,36,g-72,L-72);let Fn=uh(o.title);P.save(),ih(P,Fn,g/2,45,52),P.restore(),P.font="500 18px Tajawal, sans-serif",P.fillStyle=TK("c-rgba-212-175-55-0p7"),P.textAlign="center",P.strokeStyle=TK("c-rgba-212-175-55-0p3"),P.lineWidth=1,P.beginPath(),P.moveTo(g*0.2,180),P.lineTo(g*0.8,180),P.stroke(),P.save(),P.translate(g/2,180),P.rotate(Math.PI/4),P.fillStyle=TK("c-d4af37"),P.fillRect(-8,-8,16,16),P.restore();let Fe=Vl(o.type);P.font="bold 26px Tajawal, sans-serif";let Gn=P.measureText(Fe).width+48,cn=g/2-Gn/2,yn=215;P.fillStyle=o.type==="wilada"?TK("c-10b981"):o.type==="wafat"?TK("c-ef4444"):o.type==="eid"?TK("c-d4af37"):TK("c-38bdf8"),P.beginPath();let ge=20;P.moveTo(cn+ge,yn),P.lineTo(cn+Gn-ge,yn),P.quadraticCurveTo(cn+Gn,yn,cn+Gn,yn+ge),P.lineTo(cn+Gn,yn+36-ge),P.quadraticCurveTo(cn+Gn,yn+36,cn+Gn-ge,yn+36),P.lineTo(cn+ge,yn+36),P.quadraticCurveTo(cn,yn+36,cn,yn+36-ge),P.lineTo(cn,yn+ge),P.quadraticCurveTo(cn,yn,cn+ge,yn),P.fill(),P.fillStyle=o.type==="eid"?TK("c-0a2a12"):"white",P.textAlign="center",P.fillText(Fe,g/2,yn+26),P.textAlign="center",P.fillStyle=TK("c-f5d76e"),P.font="900 54px Tajawal, Amiri, serif";let kd=va(P,o.title,g-140),Ai=295;for(let En of kd.slice(0,3))P.fillText(En,g/2,Ai),Ai+=68;P.fillStyle=TK("c-rgba-255-255-255-0p75"),P.font="400 28px Tajawal, sans-serif";let vd=va(P,o.desc,g-160),xn=Ai+20;for(let En of vd.slice(0,4))P.fillText(En,g/2,xn),xn+=40;if(xn+=30,P.fillStyle=TK("c-d4af37"),P.font="800 40px Tajawal, sans-serif",P.fillText($,g/2,xn),xn+=54,o.strength==="ضعيفة")P.font="bold 22px Tajawal, sans-serif",P.fillStyle=TK("c-fb923c"),P.fillText("على رواية",g/2,xn),xn+=32;if(z&&fromToday)P.fillStyle=TK("c-rgba-255-255-255-0p55"),P.font="400 26px Tajawal, sans-serif",P.fillText(z+" م",g/2,xn),xn+=40;if(o.source){P.fillStyle=TK("c-rgba-255-255-255-0p35"),P.font="400 20px Tajawal, sans-serif";let En=va(P,"المصدر: "+o.source,g-180);for(let sr of En.slice(0,2))P.fillText(sr,g/2,xn),xn+=28}P.strokeStyle=TK("c-rgba-212-175-55-0p2"),P.beginPath(),P.moveTo(g*0.15,L-170),P.lineTo(g*0.85,L-170),P.stroke(),P.fillStyle=TK("c-d4af37"),P.font="900 36px Tajawal, sans-serif",P.textAlign="center",P.fillText("الباقيات الصالحات",g/2,L-128),P.fillStyle=TK("c-rgba-212-175-55-0p9"),P.font="700 26px Amiri, serif",P.fillText("إعداد وتقديم الشيخ فضل زين الدين",g/2,L-88),P.fillStyle=TK("c-rgba-255-255-255-0p35"),P.font="400 18px Tajawal, sans-serif",P.fillText("نَسْأَلُكُمُ الدُّعَاء",g/2,L-52);let ql=await new Promise((En)=>F.toBlob((sr)=>En(sr),"image/png",1));if(!ql)throw Error("blob failed");let Mi=`baqiyat-${o.day}-${o.month}-${o.id}.png`;
    // APK handling
    try{
     if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()){
@@ -2922,7 +2922,7 @@ async function fetchMasterCities(){
   }
      // v19: المدن خارج الكود - إذا كنا على الاحتياطية فقط (7 مدن) نكمل لجلب cities.json
    if(window.MASTER_CITIES && window.MASTER_CITIES.length>100){
-    console.log('✅ [v19] استخدام '+window.MASTER_CITIES.length+' مدينة من cities.json / الكاش');
+    
     return window.MASTER_CITIES;
    }
   var res=await fetch(MASTER_CITIES_URL+'?v='+Date.now());
@@ -2946,11 +2946,11 @@ async function fetchMasterCities(){
     window._sayeghCities=data;
    if(window._prayerNotifyMaster) window._prayerNotifyMaster(data);
    if(window.renderSayeghCities) window.renderSayeghCities();
-   console.log('✅ [موحد] تم تحميل '+data.length+' مدينة من cities.json');
+   
    return data;
   }
  }catch(e){
-  console.log('⚠️ فشل تحميل cities.json، استخدام الكاش/الافتراضي', e);
+  
  }
  return window._sayeghCities;
 }
@@ -3429,7 +3429,7 @@ window.applyLiveUpdate = function(objFinal, sourceLabel, displayStr){
     if(elDet) elDet.textContent = 'p='+cleanObj.hm+' → ln['+pIdx+']='+lnName+' | HIJRI_MONTHS['+pIdx+']='+hijriName+' | canonical['+pIdx+']='+canName+' | hd='+cleanObj.hd+' hy='+cleanObj.hy;
    }
   }catch(e){}
- }catch(e){ console.log('applyLiveUpdate error', e); }
+ }catch(e){  }
 };
 
 window.updateLiveHijriBox = function(obj, source){
@@ -3683,7 +3683,7 @@ document.addEventListener('click', function(e){ try{ var b=e.target && e.target.
     if(st2) st2.textContent = prefix + ' - جاري الاتصال في الخلفية...';
     if(window.fetchNajaf){ window._isBackgroundAutoFetch=true; await window.fetchNajaf(); window._isBackgroundAutoFetch=false; } // الخطوة 5 - انتظر النجف حتى يخلص
    }
-  }catch(e){ console.log('autoFetch error', e); }
+  }catch(e){  }
  }
 
  // 1- أول فتح إطلاقاً - مرة واحدة فقط في حياة التطبيق
@@ -3750,11 +3750,11 @@ document.addEventListener('click', function(e){ try{ var b=e.target && e.target.
    var keyIstihlal = '_istihlal_'+final.hy+'-'+final.hm+'-'+hijriDay+'_'+todayStr+'_'+slot;
    if(localStorage.getItem(keyIstihlal)) return;
    localStorage.setItem(keyIstihlal,'1');
-   console.log('🌙 Istihlal v16 day '+hijriDay+' at '+slot);
+   
    /* الخطوة 3: الاستهلال عبر الباب الموحد - حارس + إعادة محاولة، مش طريق لحاله */
    if(window.autoFetchActiveBoxGlobal) window.autoFetchActiveBoxGlobal('🌙 استهلال يوم '+hijriDay+' - '+slot); else autoFetchActiveBox('🌙 استهلال يوم '+hijriDay+' - '+slot);
    // إذا ثبت وقلب إلى 1، في المرة القادمة hijriDay سيصبح 1 ولن يدخل هذا الشرط
-  }catch(e){ console.log('daily check error', e); }
+  }catch(e){  }
  }
 
  // v16: مجدول استهلال فقط - فحص كل 5 دقائق، أول فحص بعد 5 ثوان
@@ -4166,7 +4166,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
  }
  // إشعار من النظام الموحد عند تحميل الماستر
  window._prayerNotifyMaster = function(arr){
-  console.log('✅ Prayer [موحد]: تم تحديث '+arr.length+' مدينة من النظام الموحد');
+  
   /* وصول قائمة المدن هو الحدث نفسه: شغّل ما كان معلَّقًا عليها، بلا انتظار أعمى */
   if(window._firstOpenPending){ window._firstOpenPending=false; try{ if(window._fillSingleCityOnFirstOpen) window._fillSingleCityOnFirstOpen(); }catch(e){} }
   if(window._refillPending){ window._refillPending=false; try{ if(window._refillForCurrentSayeghCity) window._refillForCurrentSayeghCity(); }catch(e){} }
@@ -4187,7 +4187,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
      window._masterCities=data;
      window._sayeghCities=data;
      if(window.getUnifiedCities) window._prayerNotifyMaster(data);
-     console.log('✅ Prayer [موحد]: تم تحميل '+data.length+' مدينة');
+     
     }
    }catch(e){}
   }
@@ -4915,6 +4915,7 @@ let fetching=false;
     function njP_savePin(){ try{ localStorage.setItem('_prayer_nojumi_pin_v1', JSON.stringify(njP_cur)); try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){ window.Capacitor.Plugins.Preferences.set({key:'_prayer_nojumi_pin_v1', value:JSON.stringify(njP_cur)}); } }catch(e){} }catch(e){} }
    let njP_results=[];
    let njP_fetching=false;
+   var njP_fetchSeq=0;
    let njP_hijriFetched=false;
    let njP_last=null;
    function njP_esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -5127,7 +5128,6 @@ async function njP_searchCity(){
    }
    function njP_stripTags(s){return String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
    
-   var njP_fetchSeq=0;
    function njP_withTimeout(p, ms){ return new Promise(function(res, rej){ var done=false; var to=setTimeout(function(){ if(!done){ done=true; rej(new Error('انتهت المهلة')); } }, ms); Promise.resolve(p).then(function(v){ if(!done){ done=true; clearTimeout(to); res(v); } }, function(e){ if(!done){ done=true; clearTimeout(to); rej(e); } }); }); }
    /* نقطة دخول واحدة لكل تغيير دبوس: صايغ، بحث يدوي، أزرار سريعة، GPS، رجوع للتلقائي - دبوس + حالة فورية + جلبة قسرية + شهر/سنة */
    function njP_applyPin(pin){
@@ -5875,7 +5875,7 @@ async function njP_getTimes(force){
    }, true);
   }
  }catch(e){}
- console.log('✅ V5 - بدون سيلكت + تحويل أرقام هندية');
+ 
 })();
 </script>
 
@@ -6024,7 +6024,7 @@ async function njP_getTimes(force){
             // المنطق: دائماً حدث عند تغيير البوكس (حسب الطلب)
             if(expected && expected!==current){
               setPrayerDef(expected);
-              console.log('✅ Prayer sync: box changed to '+v+' -> prayer city '+expected);
+              
               // إذا كان fetchPrayersAuto موجود، اجلب
               if(window.fetchPrayersAuto) window.fetchPrayersAuto(expected);
             }
@@ -6035,7 +6035,7 @@ async function njP_getTimes(force){
         window.setActiveBox = wrapped;
         // أيضا للـ local scope
         try{ setActiveBox = wrapped; }catch(e){}
-        console.log('✅ Prayer sync: setActiveBox hooked');
+        
     }
     if(window._waitForFn) window._waitForFn('setActiveBox', doHook); else doHook();
   })();
@@ -6088,18 +6088,18 @@ async function njP_getTimes(force){
                 warn.innerHTML='⚠️ تنبيه: تشاهد أوقات الصلاة لـ <b>'+mismatch.prayerName+'</b> بينما نطاقك الحالي هو <b>'+mismatch.activeName+'</b> - هذا التنبيه لا يظهر عند المشاركة';
                 // ضعه بعد العنوان
                 head.parentNode.insertBefore(warn, head.nextSibling);
-                console.log('⚠️ Prayer mismatch warning shown', mismatch);
+                
               }
-            }catch(e){console.log('mismatch check error',e);}
+            }catch(e){}
           return result;
         };
-        console.log('✅ Prayer sync: openPrayerModal hooked for mismatch warning');
+        
     }
     doHook(); /* الخطوة 8: openPrayerModal معرف قبل هيدا السكربت، بلا انتظار وبلا _waitForFn */
   })();
 
   // تأكد أن sharePrayerAsImage لا يلتقط التنبيه (هو لا يلتقطه لأنه يلتقط p-cards فقط، لكن نتأكد)
-  console.log('✅ Prayer Najaf sync fix loaded - default Najaf, auto sync with box, mismatch warning (no print in share)');
+  
 
 })();
 </script>
@@ -6117,7 +6117,7 @@ async function njP_getTimes(force){
    const { LocalNotifications } = Capacitor.Plugins;
    await LocalNotifications.createChannel({id:"taqweem-reminders",name:"تذكيرات الباقيات الصالحات",description:"تذكير قبل يوم ويومين",importance:5,visibility:1,sound:"default",vibration:true,lights:true});
    await LocalNotifications.createChannel({id:"taqweem-updates",name:"تحديثات التاريخ",description:"تحديث تلقائي",importance:4,visibility:1,sound:"default"});
-  }catch(e){ console.log("channel error", e); }
+  }catch(e){  }
  };
  window.apkNotify = async function(title, body, id, isReminder){
   try{
@@ -6131,14 +6131,14 @@ async function njP_getTimes(force){
       if(perm.display!=='granted'){
        var req = await LocalNotifications.requestPermissions();
        if(req.display!=='granted'){
-        console.log('🔕 notification permission denied for reminder');
+        
         // نحفظ أن المستخدم رفض حتى لا نزعج
         try{ localStorage.setItem('_notif_permission_denied','1'); }catch(e){}
         return false;
        }
       }
       try{ localStorage.removeItem('_notif_permission_denied'); }catch(e){}
-     }catch(pe){ console.log('perm check err',pe); }
+     }catch(pe){  }
     }
     await LocalNotifications.schedule({notifications:[{id:id||Math.floor(Math.random()*100000),title:title,body:body,channelId:"taqweem-reminders",smallIcon:"ic_launcher",sound:"default"}]});
     return true;
@@ -6159,7 +6159,7 @@ async function njP_getTimes(force){
      if("Notification" in window && Notification.permission==="granted"){ new Notification(title,{body:body}); }
     }
    }
-  }catch(e){ console.log("notify err",e); }
+  }catch(e){  }
   return false;
  };
  // دالة جديدة لزر ذكرني - تطلب إذن بذكاء
@@ -6198,7 +6198,7 @@ async function njP_getTimes(force){
      }
     }
    }
-  }catch(e){ console.log('reminder perm err',e); }
+  }catch(e){  }
   return false;
  };
  if(document.readyState==="complete") window.ensureNotifChannel(); /* الخطوة 13: فوري عند اكتمال التحميل، بلا تخمين 2000ms */
@@ -6235,7 +6235,7 @@ async function njP_getTimes(force){
         await window.fetchPrayersAuto(c);
        }
       }
-     }catch(e){ console.log('prayer bg err',e); }
+     }catch(e){  }
 
      // ===== 2- التحديث الحي =====
      var isIntensiveDay = window._isIntensiveDay ? window._isIntensiveDay(hd) : (hd===28 || hd===29 || hd===30);
@@ -6273,16 +6273,16 @@ async function njP_getTimes(force){
      }
 
      // ===== 2b - تحديث القاعدتين بالخلفية (V110): مباشر، غير مربوط ببوابة التحديث الحي — _verifyDatabases يفحص استحقاقه بنفسه (30 دقيقة آخر الشهر، 24 ساعة غيره)، ويكتب الأيام المتغيرة فقط =====
-      try{ if(typeof window._verifyDatabases==='function'){ var _bgV = await window._verifyDatabases({refreshDisplay:false}); try{ localStorage.setItem('_bg_last_verify', JSON.stringify({at:Date.now(), ok:!!(_bgV&&_bgV.ok), skipped:!!(_bgV&&_bgV.skipped), changedToday:!!(_bgV&&_bgV.changedToday)})); }catch(e){} } }catch(e){ console.log('db verify bg err',e); }
+      try{ if(typeof window._verifyDatabases==='function'){ var _bgV = await window._verifyDatabases({refreshDisplay:false}); try{ localStorage.setItem('_bg_last_verify', JSON.stringify({at:Date.now(), ok:!!(_bgV&&_bgV.ok), skipped:!!(_bgV&&_bgV.skipped), changedToday:!!(_bgV&&_bgV.changedToday)})); }catch(e){} } }catch(e){  }
       // ===== 3- تذكيرات =====
      if(typeof window.qaGlobal==='function') try{ window.qaGlobal(); }catch(e){}
      window.dispatchEvent(new Event('taqweem_bg_fetch'));
-    }catch(e){ console.log('bg fetch err',e); }
+    }catch(e){  }
     BackgroundFetch.finish();
    });
    window._bgFetchConfigured = true;
-   console.log("BackgroundFetch configured");
-  }catch(e){ console.log("bg err",e); }
+   
+  }catch(e){  }
  }
  /* الخطوة 4: تهيئة الخلفية فورا عند التحميل، من دون انتظار 3000 */
  if(document.readyState==='complete') initBg(); else window.addEventListener('load', initBg);
@@ -6347,7 +6347,7 @@ async function njP_getTimes(force){
  };
  /* الخطوة 12: تفويض واحد لتصدير الشبكة، بلا MutationObserver وبلا مسح كل الأزرار. أي زر تصدير شبكة بيظهر بعدين، التفويض بيلتقطه. */
  try{ if(!window._networkDelegated){ window._networkDelegated=true; document.addEventListener('click', function(e){ try{ var _b = e.target && e.target.closest ? e.target.closest('button') : null; if(!_b) return; var _t = (_b.textContent||'').toLowerCase(); if(!(_t.indexOf('تصدير')!==-1 && (_t.indexOf('شبكة')!==-1 || (_b.closest && _b.closest('[data-network-card]')) || (_b.id||'').indexOf('network')!==-1))) return; if(window.isNativeAPK && window.isNativeAPK()){ e.preventDefault(); e.stopPropagation(); window.exportNetworkCardAPK(); } }catch(err){} }, true); } }catch(e){}
- console.log('✅ FIX: تصدير بطاقة الشبكة + خلفية الصلاة جاهز');
+ 
 })();
 </script>
 
@@ -6401,7 +6401,7 @@ async function njP_getTimes(force){
       // وضع عادي - إذا جبنا اليوم لا تعيد إلا إذا السبب تكثيف
       if(!reason || !reason.includes('تكثيف')){
        if(localStorage.getItem('_live_daily_last_'+devDateKey) && !reason.includes('يدوي') && !reason.includes('⏰ خلفية')){
-        console.log('⏭️ تخطي الجلب الحي - تم الجلب اليوم');
+        
         return;
        }
       }
@@ -6411,9 +6411,9 @@ async function njP_getTimes(force){
       try{ localStorage.setItem('_live_daily_last_'+devDateKey,'1'); }catch(e){}
      }
      return res;
-    }catch(e){ console.log('autoFetch wrap err',e); try{ return await origAutoFetch(reason); }catch(e2){} }
+    }catch(e){  try{ return await origAutoFetch(reason); }catch(e2){} }
    };
-   console.log('✅ تم تغليف autoFetchActiveBoxGlobal بمنطق التكثيف');
+   
  }
  if(window._waitForFn) window._waitForFn('autoFetchActiveBoxGlobal', doWrapAutoFetch); else doWrapAutoFetch();
 
@@ -6453,7 +6453,7 @@ async function njP_getTimes(force){
       var uriRes = await Filesystem.getUri({path:filename, directory:dir});
       savedUri = uriRes.uri;
       break;
-     }catch(e){ console.log('try dir '+dirsToTry[di]+' failed', e); }
+     }catch(e){  }
     }
     if(savedUri){
      if(window.Capacitor.Plugins.Share){
@@ -6461,7 +6461,7 @@ async function njP_getTimes(force){
        await window.Capacitor.Plugins.Share.share({title:filename, text:'مشاركة ملف الباقيات الصالحات '+filename, url:savedUri, dialogTitle:'مشاركة ملف'});
        return true;
       }catch(shareErr){
-       console.log('share failed', shareErr);
+       
        // fallback alert with path
        window.__taqMsg('✅ تم الحفظ في: '+savedUri+'\nيمكنك مشاركته من مدير الملفات');
        return true;
@@ -6480,7 +6480,7 @@ async function njP_getTimes(force){
     var a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
     return true;
    }
-  }catch(e){ console.log('export err',e); window.__taqMsg('فشل التصدير: '+e.message+'\n\nتأكد من صلاحيات التخزين'); return false; }
+  }catch(e){  window.__taqMsg('فشل التصدير: '+e.message+'\n\nتأكد من صلاحيات التخزين'); return false; }
  }
 
  // إصلاح الاستيراد لـ APK - FileReader يعمل على WebView لكن نحتاج تأكيد
@@ -7067,15 +7067,15 @@ async function fetchCityJson(code){
    if(window._bgFetchConfigured) return;
    if(!window.Capacitor || !Capacitor.isNativePlatform || !Capacitor.isNativePlatform()) return;
    if(!Capacitor.Plugins || !Capacitor.Plugins.BackgroundFetch){
-    console.log('BackgroundFetch plugin not available - skipping (add @capacitor/background-fetch)');
+    
     return;
    }
    const BackgroundFetch = Capacitor.Plugins.BackgroundFetch;
-   console.log('🔧 Configuring BackgroundFetch for silent updates');
+   
 
    const onFetch = async (taskId)=>{
     try{
-     console.log('[BackgroundFetch] event: '+taskId);
+     
      // v16: استهلال فقط + صلاة، لا 12 ساعة ولا 12 ظهرا
      try{
       if(window.dailyAndIstihlalCheck) window.dailyAndIstihlalCheck();
@@ -7108,9 +7108,9 @@ async function fetchCityJson(code){
    }, onFetch, onTimeout);
 
    // v16: لا مهمة 12 ظهرا
-   console.log('✅ BackgroundFetch configured - silent 15min interval');
+   
 
-  }catch(e){ console.log('BackgroundFetch init error', e); }
+  }catch(e){  }
  }
 
  /* الخطوة 4: تهيئة الخلفية فورا، من دون انتظار 4000 مرتين - والحارس بيمنع التكرار */
@@ -7193,9 +7193,9 @@ async function fetchCityJson(code){
  };
  window.closeReminderPicker=function(){ var el=document.getElementById('reminder-picker-overlay'); if(el) el.style.display='none'; _cur=null; };
  window.confirmReminder=async function(type){
-  if(!_cur){ console.log('no _cur'); return; }
+  if(!_cur){  return; }
   var ev=_cur;
-  console.log('confirmReminder', type, ev);
+  
   var when=new Date(); var label='';
   var ct=null;
   if(type==='1day9am'){ ct=getCustomTimeOrDefault(9,0); when.setDate(when.getDate()+1); when.setHours(ct.h,ct.m,0,0); label='قبل يوم '+(ct.isCustom? ct.h+':'+String(ct.m).padStart(2,'0') : '9ص'); }
@@ -7214,8 +7214,8 @@ async function fetchCityJson(code){
    else {
     try{ var evt=new CustomEvent('taq_add_reminder',{detail:{id:ev.id}}); window.dispatchEvent(evt); }catch(e){}
    }
-   console.log('saved id', ev.id);
-  }catch(e){ console.log('save err', e); }
+   
+  }catch(e){  }
   
   // 2- اغلق فوراً ليشعر المستخدم انه اخذ
   closeReminderPicker();
@@ -7226,19 +7226,19 @@ async function fetchCityJson(code){
   try{
    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications){
     var LN=window.Capacitor.Plugins.LocalNotifications;
-    try{ var p=await LN.checkPermissions(); if(p.display!=='granted'){ var r=await LN.requestPermissions(); if(r.display!=='granted'){ console.log('perm denied'); return; } } }catch(e){}
+    try{ var p=await LN.checkPermissions(); if(p.display!=='granted'){ var r=await LN.requestPermissions(); if(r.display!=='granted'){  return; } } }catch(e){}
     try{ await LN.createChannel({id:"taqweem-reminders",name:"تذكيرات",importance:5,visibility:1,sound:"default",vibration:true}); }catch(e){}
     var nid=parseInt(String(ev.id).slice(-6))||Math.floor(Math.random()*800000)+100000;
     if(isNaN(nid)) nid=Math.floor(Math.random()*800000)+100000;
     var res=await LN.schedule({notifications:[{title:"تذكير: "+ev.title, body:label+" - "+(ev.desc||'').slice(0,70), id:nid, schedule:{at:when.toISOString()}, smallIcon:"ic_launcher", channelId:"taqweem-reminders"}]});
-    console.log('scheduled', res);
+    
    } else {
     // ويب fallback
     if("Notification" in window && Notification.permission==="granted"){
-     console.log('web notif would fire at', when);
+     
     }
    }
-  }catch(e){ console.log('sched err', e); }
+  }catch(e){  }
  };
  window.addEventListener('taq_add_reminder', function(e){
   try{
@@ -7297,18 +7297,18 @@ async function fetchCityJson(code){
    if(last===0){ should=true; txt='أول تشغيل'; }
    else if(!ld || ld!==today){ should=true; txt='يوم جديد'; }
    if(!should) return;
-   console.log('GOLDEN smart v16', reason, txt);
+   
    // v16: لا ننادي dailyAndIstihlalCheck هنا، الاستهلال له مجدول مستقل، حتى لا يصير اتصالين
    try{ if(window.autoFetchActiveBoxGlobal) window.autoFetchActiveBoxGlobal('🔄 '+txt); }catch(e){}
    try{ var city=null; if(window.getPrayerCityCode) city=window.getPrayerCityCode(); if(!city) city=localStorage.getItem('_prayer_default_city_v3'); if(city && window.fetchPrayersAuto) window.fetchPrayersAuto(city); else if(city && window.checkAndFetchBackgroundPrayer) window.checkAndFetchBackgroundPrayer(); }catch(e){}
    // v16: لا نحدث LAST ولا _last_fetch_date_str هنا، يتحدثان فقط على النجاح في applyLiveUpdate
-  }catch(e){ console.log('smart err', e); }
+  }catch(e){  }
  }
  function init(){ /* الخطوة 4-fix: شيل جلب الفتح المكرر - firstOpenFetch هو باب الفتح الوحيد */ }
- try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App){ window.Capacitor.Plugins.App.addListener('resume', function(){ setTimeout(function(){ smartUpdate('resume'); },600); }); } }catch(e){}
- try{ document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') setTimeout(function(){ smartUpdate('visible'); },600); }); }catch(e){}
- try{ window.addEventListener('online', function(){ setTimeout(function(){ smartUpdate('online'); },1200); }); }catch(e){}
- try{ window.addEventListener('focus', function(){ setTimeout(function(){ smartUpdate('focus'); },800); }); }catch(e){}
+ try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App){ window.Capacitor.Plugins.App.addListener('resume', function(){ smartUpdate('resume'); }); } }catch(e){}
+ try{ document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') smartUpdate('visible'); }); }catch(e){}
+ try{ window.addEventListener('online', function(){ smartUpdate('online'); }); }catch(e){}
+ try{ window.addEventListener('focus', function(){ smartUpdate('focus'); }); }catch(e){}
  /* الخطوة 4-fix: لا جلب عند load - firstOpenFetch بيغطي الفتح */
  window.smartUpdateOnResume=smartUpdate;
 })();
@@ -7359,11 +7359,11 @@ async function fetchCityJson(code){
       }
       // لا نخرج، نترك التطبيق مفتوح
      }
-    }catch(err){ console.log('backBtn err', err); }
+    }catch(err){  }
    });
-   console.log('✅ Back button protection (double press to background) installed');
+   
   }
- }catch(e){ console.log('back protection init err', e); }
+ }catch(e){  }
 })();
 </script>
 
@@ -7376,7 +7376,7 @@ async function fetchCityJson(code){
 
 <script id="apk-persistent-fix-step1">
 (function(){
-  console.log('🔒 APK Persistent Fix Step1 - city default, Tripoli for city');
+  
   const PERSIST_KEYS = [
     'liveBoxActive',
     '_prayer_default_city_v3',
@@ -7421,7 +7421,7 @@ async function fetchCityJson(code){
             let ls = localStorage.getItem(k);
             if(ls){
               await Prefs.set({key:k, value:ls});
-              console.log('Migrated',k);
+              
             }
           }
         }catch(e){}
@@ -7439,7 +7439,7 @@ async function fetchCityJson(code){
           await Prefs.set({key:'_selectedSayeghCode', value:DEFAULT_CITY_CODE});
         }
       }
-    }catch(e){ console.log('Prefs migrate error',e); }
+    }catch(e){  }
   }
 
   /* الخطوة 15: الافتراضيات بتستنى الاسترجاع - قبل كانت تكتب النجف فورا قبل ما Preferences يرجع، فكانت تمحي الكويت. هلأ: اذا الاسترجاع شغال، منستناه، وبعدين منكتب افتراضي بس اذا بعدو فاضي. */
@@ -7482,7 +7482,7 @@ async function fetchCityJson(code){
             if(hasCapacitorPrefs()){
               window.Capacitor.Plugins.Preferences.set({key:'liveBoxActive', value:v});
             }
-            console.log('Persisted active box',v);
+            
           }catch(e){}
         };
     }
@@ -7514,7 +7514,7 @@ async function fetchCityJson(code){
       }catch(e){}
   });
 
-  console.log('✅ Step1 persistent fix loaded - default city, city=Tripoli 1977');
+  
 })();
 </script>
 
@@ -7548,7 +7548,7 @@ async function fetchCityJson(code){
             if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){
               window.Capacitor.Plugins.Preferences.set({key:'_prayer_default_city_v3', value:expected});
             }
-            console.log('Prayer city synced to',expected,'for box',active);
+            
             // Fetch prayers for new city
             if(window.fetchPrayersAuto) window.fetchPrayersAuto(expected);
           }catch(e){}
@@ -7566,7 +7566,7 @@ async function fetchCityJson(code){
   /* الخطوة 4: أرقام إعادة المحاولة موحدة - الكود والرسالة يقولوا نفس الشي: 30 ثانية × 3 محاولات، فاصل 5 ثواني */
   /* الخطوة 4-fix: مهلة 45 ثانية لأن الجسر بيعمل اتصالين، فاصل 2 ثانية، الفتح محاولة وحدة والاستهلال 3 */
   /* الخطوة 5: الفتح محاولتين - محاولة وحدة كانت تخلي أي تقطع عابر يبين فشل نهائي. الافتراضي النجف، الكويت 1 تشتغل طبيعي. */
-  console.log('⏳ Long fetch 45s, 2 attempts open / 3 attempts istihlal');
+  
   const FETCH_TIMEOUT_MS = 45000;
   const RETRY_GAP_MS = 2000;
   const MAX_ATTEMPTS = 3;
@@ -7604,11 +7604,11 @@ async function fetchCityJson(code){
   async function autoFetchWithRetry(reason){
     if(reason && (reason.indexOf('توقف')!==-1 || reason.indexOf('إيقاف')!==-1 || reason.indexOf('stop')!==-1)){ if(window._requestStopLive) window._requestStopLive(); return; }
     if(isRetrying) {
-      console.log('Already retrying, skip');
+      
       return;
     }
     if(window._boxState && window._boxState.connecting){
-      console.log('Already connecting, skip auto fetch',reason);
+      
       return;
     }
     // الخطوة 5 - جلب جديد يبدأ نضيف: توقف قديم ما بيضل معلق ويخلي كل جلب بعده يفشل فورا
@@ -7620,12 +7620,12 @@ async function fetchCityJson(code){
     var _stoppedByUser=false;
     for(let attempt=1; attempt<=_effectiveMax; attempt++){
       if(window._stopLive){
-        console.log('Stopped, abort retry');
+        
         _stoppedByUser=true;
         break;
       }
       try{
-        console.log(`🔄 Attempt ${attempt}/${_effectiveMax} - ${reason} - waiting ${FETCH_TIMEOUT_MS/1000}s`);
+        
         var active = (typeof getActiveBox==='function') ? getActiveBox() : (localStorage.getItem('liveBoxActive')||'city');
         if(!active) active='city';
         
@@ -7674,17 +7674,17 @@ async function fetchCityJson(code){
           }
         }catch(e){}
 
-        console.log(`✅ Attempt ${attempt} finished`);
+        
         isRetrying=false;
         window._isBackgroundAutoFetch=false;
         return; // نجح، اخرج
 
       }catch(e){
-        console.log(`❌ Attempt ${attempt} failed:`, e.message);
+        
         window._isBackgroundAutoFetch=false;
         if(window._boxState) window._boxState.connecting=false;
         if(attempt < _effectiveMax){
-          console.log(`⏳ Waiting ${RETRY_GAP_MS/1000}s before next attempt`);
+          
           /* الخطوة 4-fix: انتظار قابل للإيقاف - يفحص التوقف كل 250ms، مش 2000ms كاملة */
           for(let _w=0; _w<RETRY_GAP_MS; _w+=250){ if(window._stopLive) break; await wait(250); }
           if(window._stopLive){ _stoppedByUser=true; break; }
@@ -7694,7 +7694,7 @@ async function fetchCityJson(code){
     isRetrying=false;
     // الخطوة 5 - اذا المستخدم وقف بنفسه، ما تبين فشل. بين توقف.
     if(_stoppedByUser){
-      console.log('Stopped by user, not a failure');
+      
       try{
         let active = localStorage.getItem('liveBoxActive')||'city';
         if(active==='city'){
@@ -7707,7 +7707,7 @@ async function fetchCityJson(code){
       }catch(e){}
       return;
     }
-    console.log('All attempts failed');
+    
     // تحديث الواجهة بالفشل
     try{
       let active = localStorage.getItem('liveBoxActive')||'city';
@@ -7726,7 +7726,7 @@ async function fetchCityJson(code){
     if(!window.autoFetchActiveBoxGlobal) return;
       originalAutoFetch = window.autoFetchActiveBoxGlobal;
       window.autoFetchActiveBoxGlobal = autoFetchWithRetry;
-      console.log('✅ autoFetchActiveBoxGlobal overridden with long retry logic - 2 attempts open / 3 istihlal');
+      
 
       /* الخطوة 3: شيل فحص يوم جديد المكرر - firstOpenFetch الموحد بيغطي أول فتح + يوم جديد */
   }
@@ -7742,7 +7742,7 @@ async function fetchCityJson(code){
 
 <script id="apk-step3-background-service">
 (function(){
-  console.log('🌙 Step3 - Background Service for APK');
+  
   const BACKGROUND_FETCH_TASK_ID = 'com.taqwim.hijri.fetch';
   // v16: حذف 12 ساعة نهائيا - الخلفية للاستهلال فقط
   const INTENSIVE_INTERVAL = 30; // 30 دقيقة لأيام 28-29-30 من 16 لـ 00
@@ -7766,7 +7766,7 @@ async function fetchCityJson(code){
   }
 
   async function backgroundFetchTask(taskId){
-    console.log(`[BackgroundFetch] Task ${taskId} started, intensive=${isIntensiveDay()}`);
+    
     try{
       // v16: خلفية للاستهلال فقط + تبديل اليوم، لا 12 ساعة
       var _nowBg = new Date();
@@ -7776,7 +7776,7 @@ async function fetchCityJson(code){
       var _ldBg = null; try{ _ldBg = localStorage.getItem('_last_fetch_date_str'); }catch(e){}
       var _dayChangedBg = !_ldBg || _ldBg!==_todayBg;
       if(!_inIstihlalWindow && !_dayChangedBg){
-        console.log('[BackgroundFetch] v16 skip - not istihlal and no day change');
+        
         return true;
       }
       if(window.autoFetchActiveBoxGlobal){
@@ -7784,10 +7784,10 @@ async function fetchCityJson(code){
       }else if(window.checkAndFetchBackgroundPrayer){
         window.checkAndFetchBackgroundPrayer();
       }
-      console.log('[BackgroundFetch] Task finished success');
+      
       return true;
     }catch(e){
-      console.log('[BackgroundFetch] Task failed',e);
+      
       return false;
     }
   }
@@ -7799,7 +7799,7 @@ async function fetchCityJson(code){
       // 1- Capacitor Background Fetch Plugin (إذا موجود)
       if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundFetch){
         const BackgroundFetch = window.Capacitor.Plugins.BackgroundFetch;
-        console.log('Found Capacitor BackgroundFetch plugin');
+        
 
         let status = await BackgroundFetch.configure({
           minimumFetchInterval: isIntensiveDay() ? INTENSIVE_INTERVAL : IDLE_INTERVAL,
@@ -7811,23 +7811,23 @@ async function fetchCityJson(code){
           requiresStorageNotLow: false,
           requiresDeviceIdle: false
         }, async (taskId)=>{
-          console.log('[BackgroundFetch] Event',taskId);
+          
           let success = await backgroundFetchTask(taskId);
           BackgroundFetch.finish(taskId);
         }, (taskId)=>{
-          console.log('[BackgroundFetch] TIMEOUT',taskId);
+          
           BackgroundFetch.finish(taskId);
         });
 
-        console.log('BackgroundFetch configured status',status);
+        
 
         /* الخطوة 2: مهمة كل ساعة داخل المجدول الموحد، مش ساعة لحالها */
-        if(window._registerSchedulerJob) window._registerSchedulerJob('bg-interval', async function(){ try{ let newInterval = isIntensiveDay() ? INTENSIVE_INTERVAL : IDLE_INTERVAL; await BackgroundFetch.configure({minimumFetchInterval: newInterval}); console.log('BackgroundFetch interval updated to',newInterval,'intensive=',isIntensiveDay()); }catch(e){} }, 60*60*1000, 0);
+        if(window._registerSchedulerJob) window._registerSchedulerJob('bg-interval', async function(){ try{ let newInterval = isIntensiveDay() ? INTENSIVE_INTERVAL : IDLE_INTERVAL; await BackgroundFetch.configure({minimumFetchInterval: newInterval});  }catch(e){} }, 60*60*1000, 0);
 
       }
       // 2- Capacitor Background Task (fallback)
       else if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundTask){
-        console.log('Using BackgroundTask fallback');
+        
         const BackgroundTask = window.Capacitor.Plugins.BackgroundTask;
         // لا يوجد configure، نسجل task عند beforeExit
         window.Capacitor.Plugins.App.addListener('appStateChange', async (state)=>{
@@ -7841,19 +7841,19 @@ async function fetchCityJson(code){
       }
       // 3- Web Periodic Background Sync (للويب، ليس APK لكن نضعه احتياط)
       else if('serviceWorker' in navigator && 'periodicSync' in window.ServiceWorkerRegistration.prototype){
-        console.log('Trying Periodic Background Sync (web)');
+        
         try{
           let reg = await navigator.serviceWorker.ready;
           await reg.periodicSync.register(BACKGROUND_FETCH_TASK_ID, {
             minInterval: (isIntensiveDay() ? 30 : 24*60)*60*1000
           });
-        }catch(e){ console.log('Periodic Sync not supported',e); }
+        }catch(e){  }
       }
       else{
-        console.log('No background plugin found, will rely on Step2 foreground retry only');
+        
       }
     }catch(e){
-      console.log('BackgroundFetch init error',e);
+      
     }
   }
 
@@ -7861,7 +7861,7 @@ async function fetchCityJson(code){
   if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundFetch){
     // للـ headless JS (عندما يصحى التطبيق في الخلفية بدون واجهة)
     window.BackgroundFetchHeadlessTask = async function(event){
-      console.log('[BackgroundFetch Headless]',event.taskId);
+      
       let success = await backgroundFetchTask(event.taskId);
       event.finish(success ? 0 : 1);
     };
@@ -7873,40 +7873,14 @@ async function fetchCityJson(code){
   // تسجيل Service Worker بسيط للـ APK إذا لم يكن موجود (للمستقبل)
   if('serviceWorker' in navigator){
     // لا نسجل SW الآن حتى لا نخرب الـ PWA الحالي، فقط نترك الكود جاهز
-    console.log('Service Worker available, ready for future background sync');
+    
   }
 
-  console.log('✅ Step3 background service loaded - Najaf Nojumi default, long 100s fetch');
+  
 })();
 </script>
 
-<!-- تعليمات إضافة الـ Plugins للـ APK (لـ GitHub) -->
-<script id="apk-github-instructions" type="text/plain">
-/*
-=== تعليمات GitHub لإضافة خدمة الخلفية للـ APK ===
 
-1- في مجلد الـ APK نفذ:
-   npm install @capacitor/background-fetch
-   npx cap sync android
-
-2- في android/app/src/main/AndroidManifest.xml أضف داخل <manifest>:
-   <uses-permission android:name="android.permission.WAKE_LOCK" />
-   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-3- في android/app/src/main/java/.../MainActivity.java أضف:
-   import com.transistorsoft.capacitor.backgroundfetch.BackgroundFetch;
-
-4- في capacitor.config.json أضف:
-   "plugins": {
-     "BackgroundFetch": {
-       "minimumFetchInterval": 720
-     }
-   }
-
-هذا كل شيء، الكود في HTML جاهز ويتعرف على الـ Plugin تلقائياً.
-إذا لم تضف الـ Plugin، سيعمل فقط منطق الخطوة 2 (اتصال عند الفتح).
-*/
-</script>
 
 
 <script id="PRO-FOOTER-SPEED-AND-SELECT">
