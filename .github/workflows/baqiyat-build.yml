@@ -145,7 +145,7 @@ jobs:
               os.makedirs(p,exist_ok=True)
               im.resize((size,size), Image.LANCZOS).save(f"{p}/ic_launcher.png","PNG")
               im.resize((size,size), Image.LANCZOS).save(f"{p}/ic_launcher_round.png","PNG")
-              fg_size=int(size*1.5)
+              fg_size=int(size*2.25)
               fg=Image.new("RGBA",(fg_size,fg_size),(0,0,0,0))
               inner=int(fg_size*0.65)
               inner_im=im.resize((inner,inner), Image.LANCZOS)
@@ -154,7 +154,7 @@ jobs:
           bg_color=(5,52,38)
           splash_w, splash_h = 1080, 1920
           splash=Image.new("RGB", (splash_w, splash_h), bg_color)
-          icon_size=500
+          icon_size=820
           icon_resized=im.resize((icon_size,icon_size), Image.LANCZOS)
           x=(splash_w-icon_size)//2
           y=(splash_h-icon_size)//2 - 100
