@@ -10852,6 +10852,8 @@ $('tqBarClose').onclick=function(){clearTimeout(closeTimer);bar.classList.remove
 #taq-book-page .bk-msg{text-align:center;color:var(--khira-muted);padding:40px 10px;line-height:2;font-size:15px}
 #taq-book-page .bk-tools{display:flex;gap:8px;align-items:center}
 #taq-book-page .bk-tool{width:34px;height:34px;border-radius:999px;border:1px solid var(--khira-accent);background:transparent;color:var(--khira-title);font-size:14px;font-weight:900;cursor:pointer}
+.bk-note{font-size:calc(13px*var(--tq-scale,1));line-height:1.9;opacity:.85;margin:0 0 4px}
+.bk-notes-h{font-size:13px;font-weight:900;color:var(--khira-title);margin-top:18px;padding-top:10px;border-top:1px solid var(--khira-accent);opacity:1}
 </style>
 <div id="taq-book-page" dir="rtl"></div>
 <script id="taq-book-script">
@@ -11086,6 +11088,7 @@ function showSection(idx){
  body.appendChild(el('div','bk-h',VIEWS[cur]?cleanT(f.sec.t):f.sec.t));
  var hasD=f.sec.p.some(function(x){return x[0]==='d';});
  f.sec.p.forEach(function(x){
+  if(x[0]==='n'){body.appendChild(el('p','bk-note'+(x[1]==='الحواشي'?' bk-notes-h':''),x[1]));return;}
   if(!VIEWS[cur]||x[0]==='d'){body.appendChild(el('p','bk-p bk-p-'+(x[0]||'i'),x[1]));return;}
   if(x[0]==='o'){body.appendChild(el('div','bk-act',x[1]));return;}
   if(!hasD||x[1].length<120){body.appendChild(el('p','bk-guide',x[1]));return;}
