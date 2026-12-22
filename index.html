@@ -10871,6 +10871,17 @@ var VIEWS={
  jumuah:{name:'ليلة الجمعة',src:[['mafatih',1,3]]}
 };
 var cache={},cur=null,flat=[];
+var __st=document.createElement('style');
+__st.textContent='.bk-act{border:1px solid var(--khira-accent,#b8860b);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:calc(17px*var(--tq-scale,1));line-height:2}'
++'.bk-guide{opacity:.75;font-size:calc(15px*var(--tq-scale,1));line-height:1.9;margin:8px 0}'
++'.bk-sharh-t{display:inline-block;cursor:pointer;opacity:.65;font-size:13px;font-weight:900;border:1px dashed var(--khira-accent,#b8860b);border-radius:999px;padding:2px 14px;margin:6px 0}'
++'.bk-sharh{display:none;opacity:.8;font-size:calc(15px*var(--tq-scale,1));line-height:1.95;margin:6px 0 12px}';
+document.head.appendChild(__st);
+function cleanT(t){
+ t=(t||'').replace(/[()]/g,'').trim();
+ t=t.replace(/^(الفصل|المقصد|المطلب|المقام|القسم)\s+[^—:]+[—:]\s*/,'');
+ return t.trim();
+}
 function page(){return document.getElementById('taq-book-page');}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function norm(s){return (s||'').replace(/[ً-ْٰـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
@@ -10901,9 +10912,9 @@ function head(title,sub,withSearch){
  p.appendChild(h);p.appendChild(body);
  return body;
 }
-function addChapter(book,bab,chap){
- chap.sections.forEach(function(s){
-  flat.push({bab:bab.t,chapter:chap.t,sec:s,book:book,
+function addChapter(book,bab,chap,bi,ci){
+ chap.sections.forEach(function(s,si){
+  flat.push({bab:bab.t,chapter:chap.t,sec:s,book:book,bi:bi,ci:ci,si:si,
     nt:norm(s.t),nx:norm(s.p.map(function(x){return x[1];}).join(' '))});
  });
 }
@@ -10913,11 +10924,18 @@ function buildFlat(){
   VIEWS[cur].src.forEach(function(r){
    var data=cache[r[0]];if(!data)return;
    var bab=data.babs[r[1]];if(!bab)return;
-   if(r[2]===-1)bab.chapters.forEach(function(c){addChapter(r[0],bab,c);});
-   else if(bab.chapters[r[2]])addChapter(r[0],bab,bab.chapters[r[2]]);
+   if(r[2]===-1)bab.chapters.forEach(function(c,ci){addChapter(r[0],bab,c,r[1],ci);});
+   else if(bab.chapters[r[2]])addChapter(r[0],bab,bab.chapters[r[2]],r[1],r[2]);
+  });
+  flat=flat.filter(function(f){
+   var tot=f.sec.p.reduce(function(a,x){return a+x[1].length;},0);
+   var hasD=f.sec.p.some(function(x){return x[0]==='d';});
+   if(!hasD&&tot<80&&/^(الفصل|المقصد|المطلب|المقدمة|الخاتمة|القسم|المقام)/.test(f.sec.t))return false;
+   if(!hasD&&f.sec.t===f.chapter)return false;
+   return true;
   });
  }else{
-  cache[cur].babs.forEach(function(b){b.chapters.forEach(function(c){addChapter(cur,b,c);});});
+  cache[cur].babs.forEach(function(b,bi){b.chapters.forEach(function(c,ci){addChapter(cur,b,c,bi,ci);});});
  }
 }
 function neededBooks(){
@@ -10999,7 +11017,7 @@ function showIndex(){
  var lastBab=null;
  groups.forEach(function(g){
   var box=el('div','bk-bab');
-  var title=(g.chapter&&g.chapter!==g.bab)?g.chapter:g.bab;
+  var title=cleanT((g.chapter&&g.chapter!==g.bab)?g.chapter:g.bab);
   var t=el('div','bk-bab-t');
   t.appendChild(el('span',null,title));
   var arrow=el('span',null,'▾');t.appendChild(arrow);
@@ -11010,7 +11028,7 @@ function showIndex(){
    arrow.textContent=open?'▾':'▴';
   };
   g.items.forEach(function(i){
-   var row=el('div','bk-sec',flat[i].sec.t);
+   var row=el('div','bk-sec',cleanT(flat[i].sec.t));
    row.onclick=function(){showSection(i);};
    inner.appendChild(row);
   });
@@ -11052,10 +11070,32 @@ function showSection(idx){
  back.onclick=function(){backToIndex();};
  body.appendChild(back);
  body.appendChild(el('div','bk-crumb',f.bab+(f.chapter&&f.chapter!==f.bab?' ← '+f.chapter:'')));
- body.appendChild(el('div','bk-h',f.sec.t));
+ body.appendChild(el('div','bk-h',VIEWS[cur]?cleanT(f.sec.t):f.sec.t));
+ var hasD=f.sec.p.some(function(x){return x[0]==='d';});
  f.sec.p.forEach(function(x){
-  body.appendChild(el('p','bk-p bk-p-'+(x[0]||'i'),x[1]));
+  if(!VIEWS[cur]||x[0]==='d'){body.appendChild(el('p','bk-p bk-p-'+(x[0]||'i'),x[1]));return;}
+  if(x[0]==='o'){body.appendChild(el('div','bk-act',x[1]));return;}
+  if(!hasD||x[1].length<120){body.appendChild(el('p','bk-guide',x[1]));return;}
+  var tg=el('span','bk-sharh-t','الشرح ▾');
+  var sh=el('div','bk-sharh',x[1]);
+  tg.onclick=function(){
+   var open=sh.style.display==='block';
+   sh.style.display=open?'none':'block';
+   tg.textContent=open?'الشرح ▾':'الشرح ▴';
+  };
+  body.appendChild(tg);body.appendChild(sh);
  });
+ if(VIEWS[cur]){
+  var inBook=el('button','bk-btn','موضعه في '+BOOKS[f.book].name);
+  inBook.style.cssText='width:100%;margin:14px 0 4px';
+  inBook.onclick=function(){
+   cur=f.book;buildFlat();
+   for(var i=0;i<flat.length;i++)
+    if(flat[i].bi===f.bi&&flat[i].ci===f.ci&&flat[i].si===f.si){showSection(i);return;}
+   showIndex();
+  };
+  body.appendChild(inBook);
+ }
  var nav=el('div','bk-nav');
  var prev=el('button','bk-btn','السابق');prev.disabled=idx<=0;
  prev.onclick=function(){showSection(idx-1);};
