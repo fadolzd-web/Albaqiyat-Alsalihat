@@ -8207,7 +8207,7 @@ try{document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.id)
 function closeTopLayer(){
  while(stack.length){
   var name=stack[stack.length-1];
-  var alive=(name==='manage'&&document.getElementById('taq-manage-overlay'))||(name==='sections'&&document.getElementById('taq-sections-overlay'))||(name==='khira'&&isKhiraOpen())||(name==='khira-result'&&isKhiraOpen()&&document.getElementById('taq-khira-result')&&document.getElementById('taq-khira-result').style.display==='block')||(name==='moon'&&document.getElementById('moon-main-overlay'))||(name==='city'&&document.getElementById('p-city-sel-overlay'))||(name==='prayer'&&document.getElementById('prayer-main-overlay'))||(name==='tasbih'&&document.getElementById('taq-tasbih-page')&&document.getElementById('taq-tasbih-page').style.display==='block')||(name==='rakah'&&document.getElementById('taq-rakah-page')&&document.getElementById('taq-rakah-page').style.display==='block')||(name==='taqibat'&&document.getElementById('taq-taqibat-page')&&document.getElementById('taq-taqibat-page').style.display==='block')||(name==='taqibat-chapter'&&document.getElementById('taq-taqibat-chapter')&&document.getElementById('taq-taqibat-chapter').style.display==='block');
+  var alive=(name==='manage'&&document.getElementById('taq-manage-overlay'))||(name==='sections'&&document.getElementById('taq-sections-overlay'))||(name==='khira'&&isKhiraOpen())||(name==='khira-result'&&isKhiraOpen()&&document.getElementById('taq-khira-result')&&document.getElementById('taq-khira-result').style.display==='block')||(name==='moon'&&document.getElementById('moon-main-overlay'))||(name==='city'&&document.getElementById('p-city-sel-overlay'))||(name==='prayer'&&document.getElementById('prayer-main-overlay'))||(name==='tasbih'&&document.getElementById('taq-tasbih-page')&&document.getElementById('taq-tasbih-page').style.display==='block')||(name==='rakah'&&document.getElementById('taq-rakah-page')&&document.getElementById('taq-rakah-page').style.display==='block')||(name==='taqibat'&&document.getElementById('taq-taqibat-page')&&document.getElementById('taq-taqibat-page').style.display==='block')||(name==='taqibat-chapter'&&document.getElementById('taq-taqibat-chapter')&&document.getElementById('taq-taqibat-chapter').style.display==='block')||(/^(mafatih|baqiyat|days|ziyarat|months|munajat|famous|sabah|salawat|rizq|awdhat|jumuah)(-read)?$/.test(name)&&document.getElementById('taq-book-page')&&document.getElementById('taq-book-page').style.display==='block');
   stack.pop();
   ignorePop=true;try{history.back();}catch(e){ignorePop=false;}
   if(alive){closeDirect(name);return true;}
@@ -11016,6 +11016,16 @@ function showIndex(){
  });
  var lastBab=null;
  groups.forEach(function(g){
+  if(groups.length===1||g.items.length<3){
+   g.items.forEach(function(i){
+    var box1=el('div','bk-bab');
+    var row1=el('div','bk-bab-t');
+    row1.appendChild(el('span',null,cleanT(flat[i].sec.t)));
+    row1.onclick=function(){showSection(i);};
+    box1.appendChild(row1);body.appendChild(box1);
+   });
+   return;
+  }
   var box=el('div','bk-bab');
   var title=cleanT((g.chapter&&g.chapter!==g.bab)?g.chapter:g.bab);
   var t=el('div','bk-bab-t');
