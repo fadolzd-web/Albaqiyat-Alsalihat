@@ -10688,7 +10688,7 @@ function Pa(n,e,r) {
       }),s("div", {
         className:"relative w-full max-w-[640px] bg-[#0a1f14] border border-purple-500/40 rounded-[22px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-[fadeIn_0.25s_ease]",
         children:[s("div", {
-          className:"p-4 border-b border-white/10 bg-[#1a0f2a] flex items-center justify-between sticky top-0 z-10",
+          className:"p-4 border-b border-white/10 bg-[#0f2a18] flex items-center justify-between sticky top-0 z-10",
           children:[s("div", {
             className:"flex items-center gap-2",children:[a("div", {
               className:"w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center font-black",
@@ -11104,6 +11104,7 @@ try{var c=JSON.parse(localStorage.getItem('taq_cur')||'null'); if(c){currentUser
 
 <style id="fix-modal-above-logout">
 div.fixed.inset-0{z-index:10000 !important;}
+div[data-taq-layer="sections-modal"],div[data-taq-layer="event-edit"]{z-index:100000 !important;}
 </style>
 <!-- الخطوة 12: حذف مراقب المودال كليا - الـ CSS فوقه، #top-logout-btn 9999 و div.fixed.inset-0 10000، هو اللي بيرفع المودال، بلا JS وبلا MutationObserver. -->
 
@@ -13245,16 +13246,18 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
    P.strokeStyle=TK("c-d4af37"); P.lineWidth=6; P.strokeRect(18,18,g-36,L-36);
    P.strokeStyle=TK("c-rgba-212-175-55-0p22"); P.lineWidth=1; P.strokeRect(28,28,g-56,L-56);
    P.fillStyle=TK("c-d4af37"); P.font='900 38px Tajawal, sans-serif'; P.textAlign='center';
-   P.fillText('🕌 '+cityName, g/2, 85);
+   P.fillText(cityName, g/2, 85);
    P.strokeStyle=TK("c-rgba-212-175-55-0p3"); P.lineWidth=1; P.beginPath(); P.moveTo(g*0.18,112); P.lineTo(g*0.82,112); P.stroke();
    P.save(); P.translate(g/2,112); P.rotate(Math.PI/4); P.fillStyle=TK("c-d4af37"); P.fillRect(-6,-6,12,12); P.restore();
    P.fillStyle=TK("c-e8d9a3"); P.font='700 22px Tajawal, sans-serif';
    if(hijriText) P.fillText(hijriText, g/2, 148);
-   P.fillStyle=TK("c-rgba-255-255-255-0p6"); P.font='400 18px Tajawal, sans-serif';
-   if(miladiText) P.fillText(miladiText, g/2, 174);
+   P.fillStyle=TK("c-e8d9a3"); P.font='600 19px Tajawal, sans-serif';
+   if(miladiText) P.fillText(miladiText.replace(/^(الأحد|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s+/,''), g/2, 174);
+   let borj='';try{borj=window._sayeghMoonBorj||'';var _bmS=window._sayeghMoonBorjMap;if(_bmS&&window._taqEffDate){var _edS=window._taqEffDate();var _ekS=_edS.getFullYear()+'-'+String(_edS.getMonth()+1).padStart(2,'0')+'-'+String(_edS.getDate()).padStart(2,'0');if(_bmS[_ekS])borj=_bmS[_ekS];}}catch(e){}
+   if(borj){P.fillStyle=TK("c-a7f3d0");P.font='700 19px Tajawal, sans-serif';P.fillText('القمر في '+borj+' '+({'الحمل':'♈','الثور':'♉','الجوزاء':'♊','السرطان':'♋','الأسد':'♌','العذراء':'♍','الميزان':'♎','العقرب':'♏','القوس':'♐','الجدي':'♑','الدلو':'♒','الحوت':'♓'}[String(borj).trim()]||''), g/2, 202);}
    function drawPrayerCard(y, title, bigTime, rows){
      let cardX=32, cardW=g-64, cardH= 22 + 40 + rows.length*42 + 14;
-     P.fillStyle=TK("c-rgba-0-0-0-0p38"); 
+     P.fillStyle=TK("card-bg");
      P.beginPath();
      let r=14;
      P.moveTo(cardX+r, y); P.lineTo(cardX+cardW-r, y); P.quadraticCurveTo(cardX+cardW, y, cardX+cardW, y+r);
@@ -13269,7 +13272,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
      P.strokeStyle=TK("c-rgba-212-175-55-0p15"); P.setLineDash([4,4]); P.beginPath(); P.moveTo(cardX+16, y+44); P.lineTo(cardX+cardW-16, y+44); P.stroke(); P.setLineDash([]);
      let ry=y+62;
      for(let row of rows){
-       P.fillStyle=TK("c-9ca3af"); P.font='600 19px Tajawal, sans-serif'; P.textAlign='right';
+       P.fillStyle=TK("c-ffffff"); P.font='700 21px Tajawal, sans-serif'; P.textAlign='right';
        P.fillText(row.label, cardX+cardW-16, ry+16);
        P.fillStyle=TK("c-a7f3d0"); P.font='800 21px Tajawal, sans-serif'; P.textAlign='left';
        P.fillText(row.time||'--:--', cardX+16, ry+16);
@@ -13277,7 +13280,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
      }
      return y+cardH+14;
    }
-   let curY=200;
+   let curY=borj?228:200;
    curY=drawPrayerCard(curY, '🌅 صلاة الصبح', prayersData.bigFajr||prayersData.fajr||'--:--', [
      {label:'الإمساك', time:prayersData.imsak},
      {label:'أذان الفجر', time:prayersData.fajr},
@@ -14531,15 +14534,16 @@ async function njP_getTimes(force){
      P.strokeStyle=TK("c-d4af37");P.lineWidth=6;P.strokeRect(18,18,g-36,L-36);
      P.strokeStyle=TK("c-rgba-212-175-55-0p22");P.lineWidth=1;P.strokeRect(28,28,g-56,L-56);
      P.fillStyle=TK("c-d4af37");P.font='900 38px Tajawal, sans-serif';P.textAlign='center';
-     P.fillText('🕌 '+cityName, g/2, 85);
+     P.fillText(cityName, g/2, 85);
      P.strokeStyle=TK("c-rgba-212-175-55-0p3");P.lineWidth=1;P.beginPath();P.moveTo(g*0.18,112);P.lineTo(g*0.82,112);P.stroke();
      P.save();P.translate(g/2,112);P.rotate(Math.PI/4);P.fillStyle=TK("c-d4af37");P.fillRect(-6,-6,12,12);P.restore();
      P.fillStyle=TK("c-e8d9a3");P.font='700 22px Tajawal, sans-serif';if(hijriText2) P.fillText(hijriText2, g/2, 148);
-     P.fillStyle=TK("c-rgba-255-255-255-0p6");P.font='400 18px Tajawal, sans-serif';if(miladiText2) P.fillText(miladiText2, g/2, 174);
-     P.fillStyle=TK("c-a7f3d0");P.font='700 17px Tajawal, sans-serif';P.fillText('مركز البحوث والدراسات الفلكية', g/2, 198);
+     P.fillStyle=TK("c-e8d9a3");P.font='600 19px Tajawal, sans-serif';if(miladiText2) P.fillText(miladiText2.replace(/^(الأحد|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s+/,''), g/2, 174);
+     let borj2='';try{var _cN=njP_getCache();if(_cN&&_cN.borj)borj2=_cN.borj;if(window._nojumiDayFromDB&&njP_cur){var _edN=window._taqEffDate?window._taqEffDate():new Date();var _dsN=_edN.getFullYear()+'/'+String(_edN.getMonth()+1).padStart(2,'0')+'/'+String(_edN.getDate()).padStart(2,'0');var _bdN=window._nojumiDayFromDB(njP_cur.lat,njP_cur.lng,_dsN);if(_bdN&&_bdN.borj)borj2=_bdN.borj;}}catch(e){}
+     if(borj2){P.fillStyle=TK("c-a7f3d0");P.font='700 19px Tajawal, sans-serif';P.fillText('القمر في '+borj2+' '+({'الحمل':'♈','الثور':'♉','الجوزاء':'♊','السرطان':'♋','الأسد':'♌','العذراء':'♍','الميزان':'♎','العقرب':'♏','القوس':'♐','الجدي':'♑','الدلو':'♒','الحوت':'♓'}[String(borj2).trim()]||''), g/2, 202);}
      function drawCard(y, title, bigTime, rows){
       let cardX=32, cardW=g-64, cardH=22+40+rows.length*42+14;
-      P.fillStyle=TK("c-rgba-0-0-0-0p38");P.beginPath();let r=14;
+      P.fillStyle=TK("card-bg");P.beginPath();let r=14;
       P.moveTo(cardX+r,y);P.lineTo(cardX+cardW-r,y);P.quadraticCurveTo(cardX+cardW,y,cardX+cardW,y+r);
       P.lineTo(cardX+cardW,y+cardH-r);P.quadraticCurveTo(cardX+cardW,y+cardH,cardX+cardW-r,y+cardH);
       P.lineTo(cardX+r,y+cardH);P.quadraticCurveTo(cardX,y+cardH,cardX,y+cardH-r);
@@ -14549,7 +14553,7 @@ async function njP_getTimes(force){
       P.fillStyle=TK("c-d4af37");P.font='900 30px Tajawal, sans-serif';P.textAlign='left';P.fillText(bigTime||'--:--', cardX+16, y+32);
       P.strokeStyle=TK("c-rgba-212-175-55-0p15");P.setLineDash([4,4]);P.beginPath();P.moveTo(cardX+16,y+44);P.lineTo(cardX+cardW-16,y+44);P.stroke();P.setLineDash([]);
       let ry=y+62;
-      for(let row of rows){P.fillStyle=TK("c-9ca3af");P.font='600 19px Tajawal, sans-serif';P.textAlign='right';P.fillText(row.label, cardX+cardW-16, ry+16);P.fillStyle=TK("c-a7f3d0");P.font='800 21px Tajawal, sans-serif';P.textAlign='left';P.fillText(row.time||'--:--', cardX+16, ry+16);ry+=42;}
+      for(let row of rows){P.fillStyle=TK("c-ffffff");P.font='700 21px Tajawal, sans-serif';P.textAlign='right';P.fillText(row.label, cardX+cardW-16, ry+16);P.fillStyle=TK("c-a7f3d0");P.font='800 21px Tajawal, sans-serif';P.textAlign='left';P.fillText(row.time||'--:--', cardX+16, ry+16);ry+=42;}
       return y+cardH+14;
      }
      let curY=220;
