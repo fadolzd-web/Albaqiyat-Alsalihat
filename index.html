@@ -6875,11 +6875,10 @@ var ln=["محرم الحرام","صفر المظفر","ربيع الأول","ر�
 "الأربعاء","الخميس"],ht=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول",
 "تشرين الثاني","كانون الأول"],xy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.workTemplates||{}),jy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.events||[]);
 function Ca(n) {
-  let k=n.aamalTemplate||(n.type==="wilada"?"masoom_wilada":n.type==="wafat"?"masoom_wafat":n.type==="eid"?"eid_amm":null);
-  if(n.aamalTemplate===null&&n.id!==undefined&&n.calendar)return {aamal:[],aamalSource:""};
-  let t=xy[k];if(!t)return {aamal:[],aamalSource:""};
+  let t=xy[n.aamalTemplate];if(!t)return {aamal:[],aamalSource:""};
   let extra=(n.aamalExtra||[]).map((u)=>u.title);
   let src=[t.source].concat((n.aamalExtra||[]).map((u)=>u.source)).filter(Boolean).join("، ");
+  if(t.note)src=src+" | "+t.note;
   return {aamal:t.items.concat(extra),aamalSource:src}
 }
 var by=" | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي، إعلام الورى للطبرسي";

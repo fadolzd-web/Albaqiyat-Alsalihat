@@ -1,5 +1,5 @@
 {
- "version": 116,
+ "version": 122,
  "lastUpdate": "2026-12-21",
  "sections": [
   {
@@ -212,7 +212,7 @@
    "desc": "ولادة السيدة فاطمة بنت أسد بن هاشم في مكة المكرمة قبل البعثة النبوية. زوجة أبي طالب وكافلة النبي (ص). مكان الولادة: مكة المكرمة. | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي، إعلام الورى للطبرسي",
    "source": "بحار الأنوار ج35، منتهى الآمال، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -225,7 +225,7 @@
    "desc": "ولادة عبد الله بن جعفر الطيار، زوج السيدة زينب الكبرى (ع)، الجواد الكريم. مكان الولادة: الحبشة سنة 1 هـ أثناء الهجرة.",
    "source": "بحار الأنوار ج45، الإرشاد، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -303,7 +303,7 @@
    "desc": "يُخصَّص هذا اليوم في تسلسل إحياء ذكرى النهضة الحسينية لتذكّر مصاب مسلم بن عقيل عليه السلام، سفير الإمام الحسين إلى الكوفة، وفق العرف المتّبع في المجالس الحسينية لسرد وقائع الواقعة بالترتيب، لا لأنه التاريخ التاريخي الموثّق لاستشهاده، والذي وقع فعلياً في التاسع من ذي الحجة سنة 60هـ، قبل خروج الإمام الحسين من مكة.",
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -342,7 +342,7 @@
    "desc": "وفاة السيد الشريف الرضي محمد بن الحسين، جامع نهج البلاغة، سنة 406 هـ. مكان الوفاة: بغداد - العراق.",
    "source": "الذريعة ج14، وفيات الأعيان ج4، بحار الأنوار، الغدير",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -368,7 +368,7 @@
    "desc": "يُخصَّص هذا اليوم في تسلسل إحياء ذكرى النهضة الحسينية لتذكّر مصاب أبي الفضل العباس عليه السلام، قمر بني هاشم، وحصار الإمام الحسين عليه السلام ومنعه من الماء، وفق العرف المتّبع في المجالس الحسينية لسرد وقائع الواقعة بالترتيب، وقد استُشهد العباس عليه السلام فعلياً يوم عاشوراء العاشر من محرم سنة 61هـ.",
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -381,7 +381,7 @@
    "desc": "يُخصَّص هذا اليوم في تسلسل إحياء ذكرى النهضة الحسينية لتذكّر مصاب القاسم بن الحسن عليه السلام، وفق العرف المتّبع في المجالس الحسينية لسرد وقائع الواقعة بالترتيب، وقد استُشهد فعلياً يوم عاشوراء العاشر من محرم سنة 61هـ.",
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -394,7 +394,7 @@
    "desc": "يُخصَّص هذا اليوم في تسلسل إحياء ذكرى النهضة الحسينية لتذكّر مصاب علي الأكبر عليه السلام، نجل الإمام الحسين عليه السلام، وفق العرف المتّبع في المجالس الحسينية لسرد وقائع الواقعة بالترتيب، وقد استُشهد فعلياً يوم عاشوراء العاشر من محرم سنة 61هـ.",
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -433,7 +433,7 @@
    "desc": "استشهاد قمر بني هاشم أبو الفضل العباس (ع) في كربلاء يوم عاشوراء سنة 61 هـ حامل لواء الحسين (ع).",
    "source": "الإرشاد للشيخ المفيد ج2 ص95، بحار الأنوار ج45 ص40، مقتل الحسين للمقرم",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -446,7 +446,7 @@
    "desc": "استشهاد علي الأكبر بن الإمام الحسين (ع) في كربلاء يوم عاشوراء سنة 61 هـ.",
    "source": "اللهوف لابن طاووس ص48، الإرشاد ج2 ص32، بحار الأنوار ج45 ص43",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -459,7 +459,7 @@
    "desc": "استشهاد عبد الله الرضيع ابن الإمام الحسين (ع) في كربلاء يوم عاشوراء بسهم حرملة لعنه الله.",
    "source": "اللهوف لابن طاووس، بحار الأنوار ج45، مقتل الحسين",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -472,7 +472,7 @@
    "desc": "استشهاد القاسم بن الإمام الحسن المجتبى (ع) في كربلاء يوم عاشوراء، وهو ابن 13 سنة.",
    "source": "اللهوف، الإرشاد ج2، بحار الأنوار ج44",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -485,7 +485,7 @@
    "desc": "ذكرى ولادة عقيل بن أبي طالب (ع). الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -524,7 +524,7 @@
    "desc": "رواية تذكر شهادته في 12 محرم، ذكرها بعض المؤرخين.",
    "source": "الدروس الشرعية",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -602,7 +602,7 @@
    "desc": "وفاة شيخ الطائفة محمد بن الحسن الطوسي، صاحب التهذيب والاستبصار، سنة 460 هـ. مكان الوفاة: النجف الأشرف الأشرف - العراق، مرقده هناك.",
    "source": "رجال النجاشي ص403، الذريعة، منتهى الآمال، بحار الأنوار",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -615,7 +615,7 @@
    "desc": "استشهاد الإمام علي بن الحسين السجاد (ع) مسموماً سنة 95 هـ.",
    "source": "مصباح المتهجد، فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -628,7 +628,7 @@
    "desc": "ذكرى استشهاد علي بن الحسن، المعروف بالمثلث، في سجن الخليفة العباسي المنصور سنة 146هـ. النص: لسبع بقين من المحرم.",
    "source": "مقاتل الطالبيين",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -693,7 +693,7 @@
    "desc": "استشهاد زيد بن علي بن الحسين السجاد (ع)، ثار ضد الأمويين سنة 120 هـ. مكان الاستشهاد: الكوفة - العراق، صلبه هشام بن عبد الملك.",
    "source": "بحار الأنوار ج46 ص165، الإرشاد ج2 ص175، عمدة الطالب، مقاتل الطالبيين للأصفهاني ص86، منتهى الآمال ج2",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -719,7 +719,7 @@
    "desc": "رواية تذكر ولادتها في 5 صفر.",
    "source": "رواية في بحار الأنوار ج45 عن المناقب لابن شهر آشوب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -732,7 +732,7 @@
    "desc": "توفيت في خربة الشام في دمشق بعد أن رأت رأس أبيها الإمام الحسين (ع) في الخامس من صفر سنة 61 هـ، ودفنت قرب المسجد الأموي، ولها مزار عظيم يقصده المحبون.",
    "source": "ويكي شيعة - توفيت السيدة رقية في الخامس من شهر صفر سنة 61 هـ، وفاتها في 5 صفر 61 هـ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -745,7 +745,7 @@
    "desc": "ولادة السيدة أم كلثوم بنت الإمام علي (ع).",
    "source": "بحار الأنوار ج45 ص63، إعلام الورى ص217",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -758,7 +758,7 @@
    "desc": "ولادة الإمام السابع موسى بن جعفر الكاظم (ع) في الأبواء سنة 128 هـ.",
    "source": "الكافي ج1 ص476، إعلام الورى للطبرسي ج2 ص21",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -771,7 +771,7 @@
    "desc": "استشهاد الإمام الحسن (ع) مسموماً، على رواية 7 صفر.",
    "source": "الإرشاد ج2 ص15، بحار الأنوار ج44 ص144",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -784,7 +784,7 @@
    "desc": "وفاة الصحابي الجليل سلمان المحمدي (ع).",
    "source": "بحار الأنوار ج22 ص352، رجال الكشي ص16، اختيار معرفة الرجال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -797,7 +797,7 @@
    "desc": "وفاة آية الله العظمى السيد أبو القاسم الخوئي سنة 1413 هـ / 1992 م. مكان الوفاة: النجف الأشرف الأشرف - العراق.",
    "source": "سيرة الخوئي، معجم رجال الحديث",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -823,7 +823,7 @@
    "desc": "استشهاد عمار بن ياسر في معركة صفين سنة 37 هـ مع أمير المؤمنين علي (ع)، قال فيه النبي (ص): تقتلك الفئة الباغية. مكان الاستشهاد: صفين - الرقة - سوريا، مرقده هناك.",
    "source": "بحار الأنوار ج32 ص408، وقعة صفين لنصر بن مزاحم، الغدير ج9، منتهى الآمال، الإرشاد",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -836,7 +836,7 @@
    "desc": "وفاة أبينا آدم عليه السلام، أول الأنبياء. حدث سابق للتاريخ الهجري ولا يمكن تحديد سنة له.",
    "source": "بحار الأنوار عن سعد السعود",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -862,7 +862,7 @@
    "desc": "ولادة السيدة رقية بنت الإمام الحسين (ع).",
    "source": "بحار الأنوار ج44 ص199، العوالم ج17",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -875,7 +875,7 @@
    "desc": "ذكرى شهادة محمد بن أبي بكر رضوان الله عليه في مصر سنة 38هـ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -888,7 +888,7 @@
    "desc": "ولادة سلمان الفارسي في أصفهان - إيران قبل البعثة. مكان الولادة: أصفهان - جي. | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي",
    "source": "بحار الأنوار ج22، الكافي، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -914,7 +914,7 @@
    "desc": "رواية تذكر شهادة الإمام الرضا (ع) في 17 صفر.",
    "source": "رواها القاضي النعمان، خلاف المشهور",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -927,7 +927,7 @@
    "desc": "ذكرى شهادة أويس القرني. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -979,7 +979,7 @@
    "desc": "وفاة السيدة الجليلة فاطمة بنت أسد الهاشمية، أم أمير المؤمنين علي (ع) وأول هاشمية ولدت لهاشمي، كافلة النبي (ص وآله) بعد وفاة عبد المطلب. توفيت في المدينة المنورة سنة 4 هـ ودفنها النبي (ص) بيده الشريفة. مكان الوفاة: المدينة المنورة - البقيع.",
    "source": "بحار الأنوار ج35 ص17، الكافي ج1 ص453، الإرشاد للمفيد ج1 ص5، منتهى الآمال ج1 ص108، إعلام الورى ص137",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1005,7 +1005,7 @@
    "desc": "ذكرى وفاة مريم بنت عمران. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1018,7 +1018,7 @@
    "desc": "استشهاد ولدي مسلم بن عقيل. قيل مكثا في الحبس سنة، وقيل قتلا في 23 ذي الحجة سنة 62 هـ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1031,7 +1031,7 @@
    "desc": "ذكرى استشهاد النبي يحيى بن زكريا عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1044,7 +1044,7 @@
    "desc": "وفاة خاتم الأنبياء محمد (ص) سنة 11 هـ.",
    "source": "الكافي ج1 ص295، بحار الأنوار ج22 ص504",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1057,7 +1057,7 @@
    "desc": "شهادة الإمام الحسن المجتبى (ع) مسموماً على رواية 28 صفر.",
    "source": "الإرشاد ج2 ص15، بحار الأنوار ج44 ص144، المناقب ج4",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1070,7 +1070,7 @@
    "desc": "وفاة السيدة سكينة (ع) في المدينة.",
    "source": "إعلام الورى ص239، بحار الأنوار ج45",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1083,7 +1083,7 @@
    "desc": "ذكرى استشهاد الإمام علي الرضا عليه السلام سنة 203هـ، وفق رواية أخرى تذكر تاريخاً مختلفاً عن الرواية المشهورة في السابع عشر من صفر.",
    "source": "إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1096,7 +1096,7 @@
    "desc": "استشهاد الإمام علي بن موسى الرضا (ع) في طوس مسموماً سنة 203 هـ.",
    "source": "عيون أخبار الرضا للصدوق ج2 ص473، بحار الأنوار ج49",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1181,13 +1181,13 @@
    "id": 79,
    "day": 5,
    "month": 3,
-   "title": "وفاة السيدة سكينة بنت الحسين (ع)",
+   "title": "وفاة السيدة سكينة بنت الحسين (ع) - رواية",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "كانت من سيدات عصرها، شاعرة فصيحة عالمة، توفيت في المدينة المنورة يوم الخميس لخمس خلون من شهر ربيع الأول سنة 117 هـ، ودفنت في البقيع.",
    "source": "ويكي شيعة - توفيت السيدة سكينة بالمدينة يوم الخميس لخمس خلون من شهر ربيع الأول سنة 117 هـ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1200,7 +1200,7 @@
    "desc": "ولادة عبد الله بن عبد المطلب (ع) والد النبي الأكرم (ص وآله)، الذبيح.",
    "source": "بحار الأنوار ج15، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1213,7 +1213,7 @@
    "desc": "استشهاد الإمام الحادي عشر الحسن العسكري (ع) مسموماً سنة 260 هـ.",
    "source": "الكافي ج1 ص503، الإرشاد ج2 ص334، إعلام الورى ج2",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1226,7 +1226,7 @@
    "desc": "ذكرى ولادة الإمام الحسن العسكري عليه السلام (على رواية). الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1239,7 +1239,7 @@
    "desc": "يوم فرحة الزهراء (ع)، تتويج الإمام المهدي (عج) بالإمامة.",
    "source": "بحار الأنوار ج95 ص351، زاد المعاد للمجلسي",
    "calendar": "hijri",
-   "aamalTemplate": "eid_amm",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1252,7 +1252,7 @@
    "desc": "زواج النبي الأكرم (ص) من السيدة خديجة الكبرى (ع).",
    "source": "الكافي ج5، بحار الأنوار ج16 ص12، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1265,7 +1265,7 @@
    "desc": "وفاة إبراهيم ابن النبي (ص) في المدينة المنورة سنة 10 هـ وعمره 18 شهراً، بكى عليه النبي (ص). مكان الوفاة: المدينة المنورة - البقيع.",
    "source": "بحار الأنوار ج22 ص153، الكافي، الإرشاد، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1278,7 +1278,7 @@
    "desc": "ذكرى وفاة عبد المطلب بن هاشم جد النبي محمد صلى الله عليه وآله وسلم. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1291,7 +1291,7 @@
    "desc": "ذكرى ولادة الإمام علي الرضا عليه السلام سنة 148هـ، وفق رواية أخرى تذكر الخامس عشر من ربيع الأول.",
    "source": "بحار الأنوار عن ابن بابويه",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1304,7 +1304,7 @@
    "desc": "ذكرى مولد السيدة مريم بنت عمران عليها السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1317,7 +1317,7 @@
    "desc": "ذكرى ولادة السيدة نفيسة الحسنية. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1330,7 +1330,7 @@
    "desc": "ولادة النبي (ص) على رواية أهل العامة 12 ربيع الأول.",
    "source": "الكافي ج1 ص448، رواية العامة 12 ربيع الأول",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1382,7 +1382,7 @@
    "desc": "هلاك يزيد بن معاوية سنة 64 هـ.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1408,7 +1408,7 @@
    "desc": "وفاة المقداد بن الأسود، من الأركان الأربعة والسابقين الأولين، شهد بدراً والمشاهد كلها. توفي سنة 33 هـ. مكان الوفاة: الجرف - قرب المدينة المنورة 3 أميال.",
    "source": "بحار الأنوار ج22، رجال الكشي ص6، الإرشاد، منتهى الآمال، سفينة البحار",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1421,7 +1421,7 @@
    "desc": "ولادة خاتم الأنبياء محمد (ص) عام الفيل، على الرواية المشهورة عند الشيعة.",
    "source": "مسار الشيعة للمفيد، فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "mawlid_nabi",
    "aamalExtra": []
   },
   {
@@ -1434,7 +1434,7 @@
    "desc": "ولادة الإمام السادس جعفر الصادق (ع) سنة 83 هـ.",
    "source": "الكافي ج1 ص472، الإرشاد ج2 ص180، إعلام الورى ج1",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1447,7 +1447,7 @@
    "desc": "استشهاد كميل بن زياد النخعي، صاحب دعاء كميل عن أمير المؤمنين (ع)، قتله الحجاج بن يوسف سنة 82 هـ. مكان الاستشهاد: الكوفة - العراق.",
    "source": "بحار الأنوار ج42، رجال الكشي ص34، سفينة البحار، مفاتيح الجنان - دعاء كميل، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1460,7 +1460,7 @@
    "desc": "استشهاد قنبر مولى أمير المؤمنين (ع) وخادمه الأمين، قتله الحجاج بن يوسف سنة 82 هـ لحبه علياً (ع). مكان الاستشهاد: الكوفة.",
    "source": "بحار الأنوار ج42 ص150، رجال الكشي، سفينة البحار، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1499,7 +1499,7 @@
    "desc": "ذكرى قدوم السيدة فاطمة المعصومة عليها السلام إلى مدينة قم المقدسة سنة 201هـ.",
    "source": "تاريخ قم - حسابا من رواية الإقامة 17 يوما",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1564,7 +1564,7 @@
    "desc": "رواية تذكر شهادته في أول ربيع الثاني، والمشهور 7 ذي الحجة.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1590,7 +1590,7 @@
    "desc": "ذكرى وفاة الصحابي الجليل بلال الحبشي. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1603,7 +1603,7 @@
    "desc": "رواية تذكر ولادته في 4 ربيع الثاني.",
    "source": "مصباح الكفعمي، الفيض الكاشاني",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1616,7 +1616,7 @@
    "desc": "ذكرى ولادة السيد عبدالعظيم الحسني رضوان الله عليه سنة 173هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "نور الآفاق، المعتمد عند آستانة عبد العظيم",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1629,7 +1629,7 @@
    "desc": "هلاك هشام بن عبد الملك سنة 125 هـ.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1642,7 +1642,7 @@
    "desc": "وفاة عبد الله بن عبد المطلب (ع) والد النبي (ص وآله) وهو راجع من تجارة الشام، ودفن في المدينة.",
    "source": "بحار الأنوار ج15، الكافي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1655,7 +1655,7 @@
    "desc": "ولادة الإمام الحادي عشر سنة 232 هـ.",
    "source": "المناقب لابن شهرآشوب، الإرشاد ج2",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1668,7 +1668,7 @@
    "desc": "الرواية الأولى لشهادة الزهراء (ع) بعد 40 يوماً من وفاة أبيها.",
    "source": "مروج الذهب للمسعودي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1681,7 +1681,7 @@
    "desc": "رواية أخرى لولادته في 10 ربيع الثاني.",
    "source": "مسار الشيعة للمفيد، مصباح المتهجد للطوسي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1694,7 +1694,7 @@
    "desc": "كريمة أهل البيت (ع)، توفيت في قم المقدسة بعد 17 يوماً من وصولها سنة 201 هـ، ودفنت فيها، ولها مقام عظيم يزار ويقصد.",
    "source": "تاريخ قم ص213، بحار الأنوار ج48",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1707,7 +1707,7 @@
    "desc": "ولادة السيدة آمنة بنت وهب (ع) أم النبي الأكرم (ص وآله).",
    "source": "بحار الأنوار ج15، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1720,7 +1720,7 @@
    "desc": "وفاة السيدة آمنة بنت وهب (ع) أم النبي (ص وآله) في الأبواء أثناء عودتها من زيارة قبر زوجها.",
    "source": "بحار الأنوار ج15",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1746,7 +1746,7 @@
    "desc": "وفاة الفيض الكاشاني سنة 1091 هـ.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1759,7 +1759,7 @@
    "desc": "ذكرى وفاة السيد موسى المبرقع بن الإمام محمد الجواد عليه السلام بمدينة قم سنة 296هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1772,7 +1772,7 @@
    "desc": "وفاة العلامة الأميني صاحب الغدير سنة 1390 هـ.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1785,7 +1785,7 @@
    "desc": "ولادة عقيلة بني هاشم السيدة زينب (ع) سنة 5 هـ.",
    "source": "إعلام الورى ص217، بحار الأنوار ج45 ص62، العوالم ج11",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1798,7 +1798,7 @@
    "desc": "ذكرى استشهاد جعفر بن أبي طالب الطيار عليه السلام في غزوة مؤتة سنة 8هـ. الشهر ثابت بالمصادر واليوم متداول.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1811,7 +1811,7 @@
    "desc": "ذكرى وفاة نبي الله شعيب. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1837,7 +1837,7 @@
    "desc": "رواية أخرى لولادته.",
    "source": "رواية أخرى في كشف الغمة للإربلي ج2 ص76",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1850,7 +1850,7 @@
    "desc": "ذكرى وفاة سيدنا عبدالله بن عبد المطلب والد رسول الله. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1863,7 +1863,7 @@
    "desc": "الرواية الثانية لشهادتها (75 يوماً بعد وفاة النبي). الفاطمية الثانية.",
    "source": "بحار الأنوار ج43 ص158، الكافي ج1 ص458، المناقب ج3",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1876,7 +1876,7 @@
    "desc": "ذكرى استشهاد إبراهيم بن مالك الأشتر سنة 71هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1889,7 +1889,7 @@
    "desc": "رواية تذكر ولادته في نصف جمادى الأولى سنة 36 هـ.",
    "source": "مسار الشيعة للمفيد، مفاتيح الجنان",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -1915,7 +1915,7 @@
    "desc": "ذكرى شهادة زيد بن صوحان. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1928,7 +1928,7 @@
    "desc": "رواية تذكر فتح مكة في 20 جمادى الأولى.",
    "source": "ذكرها المسعودي، خلاف المشهور 20 رمضان",
    "calendar": "hijri",
-   "aamalTemplate": "fath_makkah",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1941,7 +1941,7 @@
    "desc": "ذكرى وفاة القاسم بن الإمام موسى الكاظم عليه السلام سنة 189هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -1954,7 +1954,7 @@
    "desc": "ذكرى وفاة عبدالمطلب بن هاشم جد النبي محمد صلى الله عليه وآله وسلم. السنة الهجرية الدقيقة غير مؤكدة عندنا حالياً، مع ملاحظة أن هناك مناسبة مشابهة بيوم مختلف في ربيع الأول قد تحتاج مطابقة.",
    "source": "مرآة العقول عن ابن إسحاق - حسابا من رواية العمر",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1967,20 +1967,20 @@
    "desc": "ذكرى ولادة نبي الله إسماعيل. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 144,
    "day": 3,
    "month": 6,
-   "title": "شهادة السيدة فاطمة الزهراء (ع) - الرواية المشهورة",
+   "title": "شهادة السيدة فاطمة الزهراء (ع) - الرواية الأشهر",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "الأشهر",
    "desc": "الرواية الثالثة والأشهر (95 يوماً). الفاطمية الكبرى.",
    "source": "دلائل الإمامة، مفاتيح الجنان",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -1993,20 +1993,20 @@
    "desc": "رواية ثانية لوفاتها في 10 جمادى الثانية.",
    "source": "رواية في سفينة البحار ج5، خلاف المشهور 13 جمادى الثانية",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 147,
    "day": 13,
    "month": 6,
-   "title": "وفاة السيدة أم البنين (ع)",
+   "title": "وفاة السيدة أم البنين (ع) - رواية",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "وفاة السيدة فاطمة الكلابية أم البنين (ع) والدة أبي الفضل العباس.",
    "source": "عمدة الطالب، بحار الأنوار ج45، سفينة البحار",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2019,7 +2019,7 @@
    "desc": "رواية أخرى لوفاتها.",
    "source": "رواية متأخرة في أنوار المشعشعين",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2071,7 +2071,7 @@
    "desc": "ولادة الصديقة الطاهرة فاطمة الزهراء (ع) سنة 5 بعد البعثة.",
    "source": "مسار الشيعة للمفيد، دلائل الإمامة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2084,7 +2084,7 @@
    "desc": "ذكرى وفاة السيدة أم كلثوم بنت أمير المؤمنين علي بن أبي طالب عليه السلام سنة 61هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2097,7 +2097,7 @@
    "desc": "ذكرى ولادة نبي الله يعقوب. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2110,7 +2110,7 @@
    "desc": "ذكرى استشهاد السيد علي بن الإمام محمد الباقر عليه السلام سنة 116هـ، في أردهال بمدينة كاشان. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2123,7 +2123,7 @@
    "desc": "ذكرى وفاة السيد محمد بن الإمام علي الهادي عليه السلام، الملقّب بـ\"سبع الدجيل\"، سنة 252هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2136,7 +2136,7 @@
    "desc": "ولادة الإمام الخامس محمد الباقر (ع) سنة 57 هـ.",
    "source": "الإرشاد ج2 ص165، إعلام الورى ج1، الكافي ج1",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2149,7 +2149,7 @@
    "desc": "ولادة الإمام العاشر علي الهادي (ع) سنة 212 هـ.",
    "source": "الإرشاد ج2 ص297، بحار الأنوار ج50 ص115",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2162,7 +2162,7 @@
    "desc": "استشهاده مسموماً سنة 254 هـ في سامراء.",
    "source": "الإرشاد ج2، بحار الأنوار ج50، كشف الغمة ج2",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2175,7 +2175,7 @@
    "desc": "إيمان سيدنا أبي طالب (ع) ونصرته للنبي (ص)، مؤمن قريش وحامي الإسلام.",
    "source": "بحار الأنوار ج35، الغدير للأميني ج7، إيمان أبي طالب للشيخ المفيد",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2188,7 +2188,7 @@
    "desc": "ذكرى ولادة نبي الله عيسى بن مريم عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2201,7 +2201,7 @@
    "desc": "ذكرى ولادة عبدالله الرضيع عليه السلام سنة 60هـ.",
    "source": "حسابا من رواية أن عمره ستة أشهر",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2214,7 +2214,7 @@
    "desc": "ولادة الإمام التاسع الجواد (ع) سنة 195 هـ.",
    "source": "مصباح المتهجد للطوسي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2227,7 +2227,7 @@
    "desc": "ولادة سفير الحسين مسلم بن عقيل (ع).",
    "source": "بحار الأنوار ج44 ص334، مقاتل الطالبيين ص54",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2253,26 +2253,13 @@
    "desc": "ولادة الإمام علي (ع) في جوف الكعبة المشرفة.",
    "source": "الكافي ج1 ص454، الأمالي للصدوق ص703، بحار الأنوار ج35",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": [
     {
-     "title": "الصوم شكراً لله",
-     "source": "مصباح المتهجد، الإقبال، مفاتيح الجنان"
+     "title": "الصيام، وهو من أيام البيض",
+     "source": "إقبال الأعمال، مفاتيح الجنان - أعمال أيام البيض"
     }
    ]
-  },
-  {
-   "id": 150,
-   "day": 15,
-   "month": 7,
-   "title": "وفاة السيدة زينب",
-   "type": "wafat",
-   "strength": "رواية",
-   "desc": "ذكرى وفاة السيدة زينب اليوم متداول، ولم يرد بنص قديم.",
-   "source": "أخبار الزينبات للعبيدلي",
-   "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
-   "aamalExtra": []
   },
   {
    "id": 171,
@@ -2282,9 +2269,9 @@
    "type": "wafat",
    "strength": "مشهورة",
    "desc": "وفاة عقيلة بني هاشم زينب (ع) سنة 62 هـ.",
-   "source": "بحار الأنوار ج45 ص162، إعلام الورى ص256",
+   "source": "بحار الأنوار ج45 ص162، إعلام الورى ص256، أخبار الزينبات للعبيدلي",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2297,20 +2284,20 @@
    "desc": "وفاة عبد الله بن جعفر في المدينة المنورة سنة 80 هـ. مكان الوفاة: المدينة المنورة.",
    "source": "بحار الأنوار ج45 ص138، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 173,
    "day": 15,
    "month": 7,
-   "title": "استشهاد محمد بن أبي بكر (رض)",
+   "title": "استشهاد محمد بن أبي بكر (رض) - رواية",
    "type": "wafat",
    "strength": "رواية",
    "desc": "استشهاد محمد بن أبي بكر، ربيب أمير المؤمنين (ع) وابن زوجته أسماء بنت عميس، والي مصر، قتله معاوية بن حديج بأمر عمرو بن العاص سنة 38 هـ. مكان الاستشهاد: مصر.",
    "source": "بحار الأنوار ج32 ص370، الغدير ج9، تاريخ الطبري، منتهى الآمال، نهج البلاغة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2323,7 +2310,7 @@
    "desc": "ذكرى استشهاد الإمام جعفر الصادق عليه السلام سنة 148هـ، وفق رواية أخرى، علماً أن الرأي المشهور لدى أغلب المصادر يذكر أن استشهاده كان في الخامس والعشرين من شهر شوال.",
    "source": "إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2349,20 +2336,20 @@
    "desc": "ذكرى استشهاد مالك الأشتر النخعي. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 177,
    "day": 18,
    "month": 7,
-   "title": "وفاة إبراهيم ابن النبي (ص)",
+   "title": "وفاة إبراهيم ابن النبي (ص) - رواية",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "وفاة ابن النبي إبراهيم (ع).",
    "source": "الكافي ج6، بحار الأنوار ج22 ص155",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2388,7 +2375,7 @@
    "desc": "ولادة جعفر بن أبي طالب الطيار (ع) ابن عم النبي (ص) وأخو أمير المؤمنين (ع)، ذو الجناحين.",
    "source": "بحار الأنوار ج22، الإرشاد، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2401,20 +2388,20 @@
    "desc": "ولادة الشيخ الكليني سنة 250 هـ في كلين. مكان الولادة: كلين - قرية قرب الري - إيران.",
    "source": "رجال النجاشي، مقدمة الكافي، الذريعة",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 351,
    "day": 20,
    "month": 7,
-   "title": "ولادة السيدة سكينة بنت الحسين عليها السلام",
+   "title": "ولادة السيدة سكينة بنت الحسين عليها السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
    "desc": "ذكرى ولادة السيدة سكينة بنت الحسين عليها السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2440,8 +2427,13 @@
    "desc": "استشهاد الإمام الكاظم (ع) مسموماً في سجن هارون ببغداد سنة 183 هـ.",
    "source": "الكافي ج1 ص476، الإرشاد ج2 ص243، عيون أخبار الرضا ج1",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
-   "aamalExtra": []
+   "aamalTemplate": "shahada_khas",
+   "aamalExtra": [
+    {
+     "title": "زيارة الإمام الكاظم (ع) في الكاظمية بزيارته المخصوصة",
+     "source": "مفاتيح الجنان - زيارة الإمام الكاظم (ع)"
+    }
+   ]
   },
   {
    "id": 186,
@@ -2453,7 +2445,7 @@
    "desc": "ولادة زيد الشهيد بن علي السجاد (ع) في المدينة المنورة سنة 78 هـ. مكان الولادة: المدينة المنورة.",
    "source": "الإرشاد ج2، بحار الأنوار ج46، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2466,7 +2458,7 @@
    "desc": "وفاة سيد البطحاء أبو طالب كافل النبي وناصره (ع).",
    "source": "الكافي ج1 ص448، بحار الأنوار ج35، السيرة الحلبية",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2492,7 +2484,7 @@
    "desc": "إسراء النبي (ص) من المسجد الحرام إلى المسجد الأقصى ومعراجه.",
    "source": "الكافي ج1 ص442، بحار الأنوار ج18 ص289، تفسير القمي",
    "calendar": "hijri",
-   "aamalTemplate": "isra",
+   "aamalTemplate": "mabaath",
    "aamalExtra": []
   },
   {
@@ -2505,7 +2497,7 @@
    "desc": "رواية أخرى لوفاة أبي طالب.",
    "source": "رواية في المناقب لابن شهر آشوب ج1 ص125",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2531,7 +2523,7 @@
    "desc": "ولادة سيدنا أبي طالب بن عبد المطلب (ع)، كافل النبي (ص) وناصره، سنة 35 قبل الهجرة.",
    "source": "بحار الأنوار ج35 ص60، إعلام الورى ص44، السيرة الحلبية",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2557,7 +2549,7 @@
    "desc": "استشهاد حجر بن عدي سنة 51 هـ، واليوم غير ثابت، وقيل في صفر.",
    "source": "بحار الأنوار ج44 ص122، تاريخ الطبري ج5، الإرشاد ج1، سفينة البحار ج2، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2570,20 +2562,20 @@
    "desc": "رواية تذكر ولادتها في أول شعبان.",
    "source": "رواية في إقبال الأعمال للسيد ابن طاووس ج3",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
    "id": 197,
    "day": 1,
    "month": 8,
-   "title": "استشهاد مالك الأشتر النخعي (رض)",
+   "title": "استشهاد مالك الأشتر النخعي (رض) - رواية",
    "type": "wafat",
-   "strength": "صحيحة",
+   "strength": "رواية",
    "desc": "استشهاد مالك بن الحارث الأشتر النخعي، صاحب أمير المؤمنين (ع) وقائده، سمه معاوية في مصر سنة 38 هـ. مكان الاستشهاد: القلزم (السويس) - مصر في طريقه إليها.",
    "source": "بحار الأنوار ج33 ص500، الغدير ج9، رجال الكشي ص71، نهج البلاغة - رسالة مالك، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2596,7 +2588,7 @@
    "desc": "رواية أخرى لولادة السيدة زينب (ع).",
    "source": "رواية في بحار الأنوار ج45 نقلاً عن الطراز المذهب",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2635,8 +2627,13 @@
    "desc": "ولادة سيد الشهداء الإمام الحسين (ع) سنة 4 هـ.",
    "source": "الكافي ج1 ص463، الإرشاد ج2 ص27، بحار الأنوار ج44 ص201",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
-   "aamalExtra": []
+   "aamalTemplate": "milad_khas",
+   "aamalExtra": [
+    {
+     "title": "قراءة دعاء يوم مولد الإمام الحسين (ع)",
+     "source": "مفاتيح الجنان - أعمال شهر شعبان"
+    }
+   ]
   },
   {
    "id": 201,
@@ -2649,7 +2646,12 @@
    "source": "الإرشاد للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [
+    {
+     "title": "قراءة دعاء يوم مولد الإمام الحسين (ع)",
+     "source": "مفاتيح الجنان - أعمال شهر شعبان"
+    }
+   ]
   },
   {
    "id": 202,
@@ -2661,7 +2663,7 @@
    "desc": "ولادة قمر بني هاشم العباس بن علي (ع).",
    "source": "أنيس الشيعة نقلا عن المقرّم",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2674,7 +2676,7 @@
    "desc": "ولادة الإمام السجاد (ع) سنة 38 هـ.",
    "source": "الكافي ج1 ص466، الإرشاد ج2 ص137",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2687,7 +2689,7 @@
    "desc": "ولادة السيدة فاطمة بنت حزام الكلابية أم البنين (ع) سنة 5 هـ، زوجة أمير المؤمنين (ع) وأم أبي الفضل العباس (ع) وإخوته.",
    "source": "عمدة الطالب، بحار الأنوار ج45، سفينة البحار",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2700,7 +2702,7 @@
    "desc": "رواية تذكر ولادته في 5 شعبان.",
    "source": "الإرشاد للشيخ المفيد",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2726,7 +2728,7 @@
    "desc": "ولادة القاسم بن الإمام الحسن المجتبى (ع).",
    "source": "الإرشاد ج2، بحار الأنوار ج44، اللهوف",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2739,7 +2741,7 @@
    "desc": "رواية تذكر ولادتها في 8 شعبان.",
    "source": "رواية في إقبال الأعمال للسيد ابن طاووس ج3 ص302",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2752,20 +2754,20 @@
    "desc": "رواية تذكر ولادته في 9 شعبان.",
    "source": "إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
    "id": 209,
    "day": 10,
    "month": 8,
-   "title": "وفاة عبد المطلب (ع)",
+   "title": "وفاة عبد المطلب (ع) - رواية",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "وفاة عبد المطلب (ع) جد النبي (ص وآله)، كافل النبي بعد وفاة أبيه عبد الله (ع).",
    "source": "بحار الأنوار ج15، الكافي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -2778,7 +2780,7 @@
    "desc": "ولادة علي الأكبر ابن الإمام الحسين (ع).",
    "source": "أنيس الشيعة نقلا عن المقرّم",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -2798,13 +2800,13 @@
    "id": 352,
    "day": 14,
    "month": 8,
-   "title": "ولادة القاسم بن الإمام الحسن عليه السلام",
+   "title": "ولادة القاسم بن الإمام الحسن عليه السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
    "desc": "ذكرى ولادة القاسم بن الإمام الحسن عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2830,7 +2832,7 @@
    "desc": "وفاة عقيل بن أبي طالب في المدينة المنورة سنة 60 هـ. مكان الوفاة: المدينة المنورة - البقيع.",
    "source": "بحار الأنوار ج42، إعلام الورى، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2843,7 +2845,7 @@
    "desc": "وفاة ثقة الإسلام محمد بن يعقوب الكليني، صاحب الكافي، سنة 329 هـ. مكان الوفاة: بغداد - العراق، مرقده في باب الكوفة.",
    "source": "الذريعة ج17، رجال النجاشي ص377، بحار الأنوار ج1، مقدمة الكافي",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2863,13 +2865,13 @@
    "id": 217,
    "day": 17,
    "month": 8,
-   "title": "ولادة السيدة رقية بنت الحسين (ع)",
+   "title": "ولادة السيدة رقية بنت الحسين (ع) - رواية",
    "type": "wilada",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "بنت الإمام الحسين (ع) وأمها أم إسحاق بنت طلحة، ولدت في المدينة المنورة سنة 57 هـ، حفيدة أمير المؤمنين (ع).",
    "source": "ويكي شيعة - الولادة 57 هـ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2882,20 +2884,20 @@
    "desc": "رواية تذكر فتح مكة في شعبان.",
    "source": "رواية في إقبال الأعمال، خلاف المشهور في رمضان",
    "calendar": "hijri",
-   "aamalTemplate": "fath_makkah",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 220,
    "day": 20,
    "month": 8,
-   "title": "وفاة بلال الحبشي (رض)",
+   "title": "وفاة بلال الحبشي (رض) - رواية",
    "type": "wafat",
-   "strength": "مشهورة",
+   "strength": "رواية",
    "desc": "وفاة بلال بن رباح الحبشي، مؤذن النبي (ص)، من السابقين. توفي سنة 20 هـ. مكان الوفاة: دمشق - باب الصغير - سوريا، على رواية، وقيل حلب.",
    "source": "بحار الأنوار ج22، الإصابة ج1، منتهى الآمال، سفينة البحار",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2908,7 +2910,7 @@
    "desc": "وفاة محمد بن علي بن شهرآشوب.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2921,20 +2923,20 @@
    "desc": "وفاة الشيخ الصدوق محمد بن علي بن بابويه القمي، صاحب من لا يحضره الفقيه، سنة 381 هـ. مكان الوفاة: الري - طهران - إيران.",
    "source": "منتهى الآمال، رجال النجاشي ص389، الذريعة، بحار الأنوار",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
    "id": 335,
    "day": 27,
    "month": 8,
-   "title": "مولد نبي الله يعقوب عليه السلام",
+   "title": "مولد نبي الله يعقوب عليه السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
    "desc": "ذكرى مولد نبي الله يعقوب عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2947,7 +2949,7 @@
    "desc": "ذكرى وفاة نفيسة الحسنية بمصر سنة 208هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -2960,7 +2962,7 @@
    "desc": "ذكرى وفاة عثمان بن سعيد العمري رضوان الله عليه، النائب الأول للإمام المهدي عجّل الله فرجه، سنة 267هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3025,7 +3027,7 @@
    "desc": "ذكرى وفاة أبي طالب عليه السلام، مؤمن قريش، عم النبي صلى الله عليه وآله وسلم وكافله وحاميه، سنة 3 قبل الهجرة النبوية، وفق إحدى الروايات.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3051,7 +3053,7 @@
    "desc": "ذكرى مولد نبي الله يحيى عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3064,13 +3066,8 @@
    "desc": "وفاة أم المؤمنين السيدة خديجة (ع) سنة 10 للبعثة.",
    "source": "الكافي ج1، بحار الأنوار ج19 ص20، إعلام الورى ص123",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
-   "aamalExtra": [
-    {
-     "title": "قراءة القرآن والتصدق عنها",
-     "source": "بحار الأنوار ج19، إقبال الأعمال"
-    }
-   ]
+   "aamalTemplate": "shahada_khas",
+   "aamalExtra": []
   },
   {
    "id": 234,
@@ -3121,7 +3118,7 @@
    "desc": "هلاك الحجاج بن يوسف الثقفي.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3134,7 +3131,7 @@
    "desc": "ذكرى استشهاد المختار بن أبي عبيد الثقفي سنة 67هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3147,7 +3144,7 @@
    "desc": "ولادة الإمام الحسن (ع) سنة 3 هـ.",
    "source": "الكافي ج1 ص461، الإرشاد ج2 ص5، بحار الأنوار ج43 ص256",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3160,7 +3157,7 @@
    "desc": "ذكرى مغادرة مسلم بن عقيل عليه السلام مكة متوجهاً إلى الكوفة سنة 60هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "مروج الذهب للمسعودي",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3173,7 +3170,7 @@
    "desc": "رواية تذكر ولادته في 15 رمضان.",
    "source": "مسار الشيعة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3238,7 +3235,7 @@
    "desc": "ولادة العلامة الحلي الحسن بن يوسف بن المطهر.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3251,7 +3248,7 @@
    "desc": "فتح مكة المكرمة على يد النبي (ص) سنة 8 هـ.",
    "source": "بحار الأنوار ج21 ص95، السيرة النبوية لابن هشام ج4",
    "calendar": "hijri",
-   "aamalTemplate": "fath_makkah",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3329,7 +3326,7 @@
    "desc": "ذكرى ولادة النبي سليمان بن داوود عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3355,7 +3352,7 @@
    "desc": "وفاة محمد باقر المجلسي صاحب بحار الأنوار.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3368,7 +3365,7 @@
    "desc": "وفاة العلامة الحلي جمال الدين الحسن بن يوسف المطهر، سنة 726 هـ. مكان الوفاة: الحلة - العراق.",
    "source": "الذريعة، روضات الجنات ج2، بحار الأنوار، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3433,7 +3430,7 @@
    "desc": "وصول سفير الحسين مسلم بن عقيل (ع) إلى الكوفة.",
    "source": "الإرشاد ج2 ص60، اللهوف ص37، بحار الأنوار ج44 ص352",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3472,7 +3469,7 @@
    "desc": "غزوة أحد سنة 3 هـ، واستشهاد سيد الشهداء حمزة بن عبد المطلب (ع) عم النبي (ص).",
    "source": "بحار الأنوار ج20 ص54، السيرة النبوية، الإرشاد ج1 ص68",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3485,7 +3482,7 @@
    "desc": "ذكرى فاجعة هدم قبور أئمة البقيع (ع) على يد الوهابية سنة 1344 هـ.",
    "source": "كشف الارتياب للمحقق الأميني، تاريخ الوهابيين",
    "calendar": "hijri",
-   "aamalTemplate": "baqee",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3498,7 +3495,7 @@
    "desc": "ولادة عبد المطلب بن هاشم (ع) جد النبي الأكرم (ص وآله)، سيد قريش وحامي الحرم وساقي الحجيج.",
    "source": "بحار الأنوار ج15، الكافي، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3511,7 +3508,7 @@
    "desc": "وفاة بهاء الدين العاملي.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3524,7 +3521,7 @@
    "desc": "استشهاد حمزة سيد الشهداء (ع) في أحد.",
    "source": "بحار الأنوار ج20 ص54، السيرة النبوية، الإرشاد ج1",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3550,7 +3547,7 @@
    "desc": "ذكرى وفاة السيد عبدالعظيم الحسني رضوان الله عليه سنة 252هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "نور الآفاق، المعتمد عند آستانة عبد العظيم",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3596,13 +3593,13 @@
    "id": 336,
    "day": 22,
    "month": 10,
-   "title": "وفاة نبي الله يعقوب عليه السلام",
+   "title": "وفاة نبي الله يعقوب عليه السلام - رواية",
    "type": "wafat",
    "strength": "رواية",
    "desc": "ذكرى وفاة نبي الله يعقوب عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3615,7 +3612,7 @@
    "desc": "استشهاد الإمام الصادق (ع) مسموماً سنة 148 هـ.",
    "source": "مفاتيح الجنان على بعض الأقوال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3628,7 +3625,7 @@
    "desc": "ولادة السيدة فاطمة المعصومة بنت الإمام الكاظم (ع).",
    "source": "بحار الأنوار ج48 ص316، مستدرك سفينة البحار ج8",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3667,7 +3664,7 @@
    "desc": "رواية تذكر ولادته في 10 ذو القعدة.",
    "source": "رواية في عيون أخبار الرضا ج1 ص25، خلاف المشهور 11 ذو القعدة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3680,7 +3677,7 @@
    "desc": "ولادة الشيخ المفيد محمد بن محمد بن النعمان.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3693,7 +3690,7 @@
    "desc": "ولادة الإمام الرضا (ع) سنة 148 هـ.",
    "source": "عيون أخبار الرضا ج1 ص25، الكافي ج1، الإرشاد ج2",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -3732,7 +3729,7 @@
    "desc": "ذكرى مولد نبي الله إسحاق عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3745,7 +3742,7 @@
    "desc": "رواية تذكر شهادته في 23 ذو القعدة.",
    "source": "رواية في دلائل الإمامة، خلاف المشهور 17 صفر وآخر ذو القعدة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3797,7 +3794,7 @@
    "desc": "ذكرى وفاة الصحابي الجليل أبي ذر الغفاري رضوان الله عليه بمنطقة الربذة سنة 32هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3810,7 +3807,7 @@
    "desc": "استشهاد الإمام الجواد (ع) مسموماً سنة 220 هـ.",
    "source": "آخر ذي القعدة - الكافي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3823,7 +3820,7 @@
    "desc": "شهادة الإمام محمد الجواد (ع) في آخر ذي القعدة.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3849,7 +3846,7 @@
    "desc": "ولادة إبراهيم ابن النبي (ص) من مارية القبطية في المدينة المنورة سنة 8 هـ. مكان الولادة: المدينة المنورة.",
    "source": "بحار الأنوار ج22 ص150، الكافي ج1، الإرشاد، السيرة النبوية، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wilada",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3875,7 +3872,7 @@
    "desc": "وفاة الشيخ المفيد محمد بن محمد بن النعمان العكبري، أستاذ السيدين، سنة 413 هـ. مكان الوفاة: بغداد - العراق، مرقده قرب الإمامين الكاظمين.",
    "source": "رجال النجاشي ص399، الذريعة، بحار الأنوار، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3927,7 +3924,7 @@
    "desc": "استشهاد الإمام الباقر (ع) مسموماً سنة 114 هـ.",
    "source": "الدروس الشرعية، فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": "shahada_khas",
    "aamalExtra": []
   },
   {
@@ -3979,7 +3976,7 @@
    "desc": "استشهاد سفير الحسين مسلم بن عقيل (ع) في الكوفة.",
    "source": "الإرشاد ج2 ص62، تاريخ الطبري ج5، بحار الأنوار ج44 ص355",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -3992,7 +3989,7 @@
    "desc": "شهادة أولاد مسلم بن عقيل محمد وإبراهيم (ع) مظلومين بعد شهادة أبيهما.",
    "source": "مقتل الطالبيين للأصفهاني، بحار الأنوار ج44 ص349، اللهوف ص58",
    "calendar": "hijri",
-   "aamalTemplate": "ghayr_masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4005,7 +4002,7 @@
    "desc": "ذكرى استشهاد هانئ بن عروة رضي الله عنه سنة 60هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "مقاتل الطالبيين، الإرشاد",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4057,7 +4054,7 @@
    "desc": "رواية ليوم التصدق.",
    "source": "رواية ليوم التصدق في بحار الأنوار ج35 ص183",
    "calendar": "hijri",
-   "aamalTemplate": "mubahala",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4070,7 +4067,7 @@
    "desc": "ذكرى وفاة هاجر عليها السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4083,7 +4080,7 @@
    "desc": "ولادة الإمام علي الهادي (ع) سنة 212 هـ.",
    "source": "الكافي",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -4109,7 +4106,7 @@
    "desc": "استمرار بيعة الغدير في اليوم التالي.",
    "source": "الغدير للأميني ج1، بحار الأنوار ج37 ص170",
    "calendar": "hijri",
-   "aamalTemplate": "ghadir",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4122,7 +4119,7 @@
    "desc": "وفاة الصحابي الجليل أبي ذر الغفاري، أول من جهر بالإسلام، من الأركان الأربعة، نفي بأمر عثمان إلى الربذة وتوفي فيها سنة 32 هـ جوعاً. مكان الوفاة: الربذة - صحراء نجد بين مكة والمدينة.",
    "source": "بحار الأنوار ج22 ص414، اختيار معرفة الرجال ص14، رجال الكشي، الغدير ج8، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4135,7 +4132,7 @@
    "desc": "ذكرى ولادة الإمام موسى الكاظم عليه السلام. الحدث متداول بهذا التاريخ.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -4148,7 +4145,7 @@
    "desc": "استشهاد ميثم بن يحيى التمار، صاحب أمير المؤمنين (ع) وحامل سره، صلبه عبيد الله بن زياد بأمر يزيد سنة 60 هـ. مكان الاستشهاد: الكوفة - العراق، قرب دار الرزق.",
    "source": "بحار الأنوار ج42 ص132، اختيار معرفة الرجال ص78، سفينة البحار، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4187,7 +4184,7 @@
    "desc": "نزول سورة الإنسان (هل أتى) في فضل أهل البيت (ع) لإطعامهم المسكين واليتيم والأسير. مكان النزول: المدينة المنورة.",
    "source": "الكافي ج1 وج2، بحار الأنوار ج35 ص245، تفسير القمي، شواهد التنزيل ج2، تفسير الميزان ج20، الإرشاد، إعلام الورى",
    "calendar": "hijri",
-   "aamalTemplate": "mubahala",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4200,7 +4197,7 @@
    "desc": "استشهاد يحيى بن زيد الشهيد في جوزجان - خراسان سنة 125 هـ ثائراً ضد الأمويين. مكان الاستشهاد: جوزجان - أفغانستان حالياً.",
    "source": "بحار الأنوار ج46 ص185، مقاتل الطالبيين ص143، منتهى الآمال",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4226,7 +4223,7 @@
    "desc": "رواية تذكر ولادته في 27 ذي الحجة.",
    "source": "مسار الشيعة",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wilada",
+   "aamalTemplate": "milad_khas",
    "aamalExtra": []
   },
   {
@@ -4239,7 +4236,7 @@
    "desc": "ذكرى وفاة علي بن الإمام جعفر الصادق عليه السلام سنة 210هـ. اليوم متداول، ولم يرد بنص قديم.",
    "source": "الحدث متداول بهذا التاريخ",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
    "aamalExtra": []
   },
   {
@@ -4259,13 +4256,91 @@
    "id": 326,
    "day": 29,
    "month": 12,
-   "title": "وفاة عمر بن الخطاب",
+   "title": "هلاك عمر بن الخطاب",
    "type": "wafat",
    "strength": "مشهورة",
-   "desc": "وفاة عمر بن الخطاب.",
+   "desc": "هلاك عمر بن الخطاب.",
    "source": "فيض العلام",
    "calendar": "hijri",
-   "aamalTemplate": "masoom_wafat",
+   "aamalTemplate": null,
+   "aamalExtra": []
+  },
+  {
+   "id": 360,
+   "day": 1,
+   "month": 7,
+   "title": "أول شهر رجب",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "أول شهر رجب.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "rajab_awwal",
+   "aamalExtra": []
+  },
+  {
+   "id": 361,
+   "day": 13,
+   "month": 7,
+   "title": "أيام البيض - 13 رجب",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "أيام البيض - 13 رجب.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "bayd",
+   "aamalExtra": []
+  },
+  {
+   "id": 362,
+   "day": 14,
+   "month": 7,
+   "title": "أيام البيض وليلة النصف من رجب",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "أيام البيض وليلة النصف من رجب.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "nisf_rajab",
+   "aamalExtra": []
+  },
+  {
+   "id": 363,
+   "day": 15,
+   "month": 7,
+   "title": "يوم النصف من رجب",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "يوم النصف من رجب.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "nisf_rajab",
+   "aamalExtra": []
+  },
+  {
+   "id": 364,
+   "day": 13,
+   "month": 8,
+   "title": "أيام البيض - 13 شعبان",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "أيام البيض - 13 شعبان.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "bayd",
+   "aamalExtra": []
+  },
+  {
+   "id": 365,
+   "day": 14,
+   "month": 8,
+   "title": "أيام البيض - 14 شعبان",
+   "type": "event",
+   "strength": "مشهورة",
+   "desc": "أيام البيض - 14 شعبان.",
+   "source": "إقبال الأعمال، مفاتيح الجنان",
+   "calendar": "hijri",
+   "aamalTemplate": "bayd",
    "aamalExtra": []
   }
  ],
@@ -4303,27 +4378,20 @@
    "source": "مفاتيح الجنان، مصباح المتهجد ص738، الإقبال، وسائل الشيعة ج8 وج10"
   },
   "mabaath": {
-   "label": "أعمال المبعث",
+   "label": "أعمال ليلة ويوم 27 رجب",
    "items": [
     "الغسل رجاء المطلوبية، ولا يغني عن الوضوء",
     "الصيام يعدل صيام سبعين سنة",
     "زيارة النبي (ص) وأمير المؤمنين (ع) ولو عن بعد",
     "صلاة 12 ركعة يقرأ في كل ركعة الحمد وسورة",
     "الإكثار من الصلاة على محمد وآل محمد",
-    "قراءة دعاء المبعث"
-   ],
-   "source": "مصباح المتهجد ص756، إقبال الأعمال ج2، مفاتيح الجنان، وسائل الشيعة ج10"
-  },
-  "isra": {
-   "label": "أعمال الإسراء والمعراج",
-   "items": [
-    "الغسل رجاء المطلوبية، ولا يغني عن الوضوء",
-    "الصيام شكراً",
+    "قراءة دعاء المبعث",
     "قراءة سورة الإسراء والتدبر في آياتها",
     "الإكثار من الدعاء والاستغفار",
     "زيارة النبي (ص) عن بعد"
    ],
-   "source": "بحار الأنوار ج18، إقبال الأعمال، مفاتيح الجنان"
+   "source": "مصباح المتهجد ص756، إقبال الأعمال ج2، مفاتيح الجنان، وسائل الشيعة ج10، بحار الأنوار ج18، إقبال الأعمال، مفاتيح الجنان",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "nisf_shaban": {
    "label": "أعمال النصف من شعبان",
@@ -4335,7 +4403,8 @@
     "قراءة دعاء العهد 40 صباحاً",
     "الصيام في نهار النصف من شعبان"
    ],
-   "source": "مصباح المتهجد ص829، إقبال الأعمال ج3 ص301، مفاتيح الجنان، كامل الزيارات ص179"
+   "source": "مصباح المتهجد ص829، إقبال الأعمال ج3 ص301، مفاتيح الجنان، كامل الزيارات ص179",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "laylat_qadr": {
    "label": "أعمال ليالي القدر",
@@ -4349,7 +4418,8 @@
     "زيارة الإمام الحسين (ع)",
     "الإكثار من دعاء اللهم إنك عفو تحب العفو فاعف عني"
    ],
-   "source": "مفاتيح الجنان ص631-648، إقبال الأعمال ج1، مصباح المتهجد، الكافي ج4"
+   "source": "مفاتيح الجنان ص631-648، إقبال الأعمال ج1، مصباح المتهجد، الكافي ج4",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "dahw": {
    "label": "أعمال دحو الأرض",
@@ -4360,7 +4430,8 @@
     "قراءة دعاء دحو الأرض: اللهم داحي الكعبة...",
     "زيارة الإمام الرضا (ع)"
    ],
-   "source": "إقبال الأعمال ج2 ص470، بحار الأنوار ج56 ص88، وسائل الشيعة ج8، مفاتيح الجنان"
+   "source": "إقبال الأعمال ج2 ص470، بحار الأنوار ج56 ص88، وسائل الشيعة ج8، مفاتيح الجنان",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "mubahala": {
    "label": "أعمال يوم المباهلة",
@@ -4372,7 +4443,8 @@
     "الصدقة على الفقراء اقتداءً بأهل البيت",
     "الإكثار من الدعاء والتوسل"
    ],
-   "source": "مفاتيح الجنان - أعمال يوم المباهلة، إقبال الأعمال، بحار الأنوار ج21 وج35"
+   "source": "مفاتيح الجنان - أعمال يوم المباهلة، إقبال الأعمال، بحار الأنوار ج21 وج35",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "arafah": {
    "label": "أعمال يوم عرفة",
@@ -4383,11 +4455,13 @@
     "زيارة الإمام الحسين (ع) - تعدل ألف حجة",
     "الإكثار من الاستغفار والتوبة"
    ],
-   "source": "مفاتيح الجنان ص449، إقبال الأعمال ج2 ص61، مصباح المتهجد، بحار الأنوار ج94"
+   "source": "مفاتيح الجنان ص449، إقبال الأعمال ج2 ص61، مصباح المتهجد، بحار الأنوار ج94",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "fitr": {
    "label": "أعمال عيد الفطر",
    "items": [
+    "إحياء ليلة العيد بالصلاة والدعاء وزيارة الحسين (ع)",
     "الغسل، وهو من الأغسال المستحبة ويغني عن الوضوء",
     "صلاة عيد الفطر ركعتان مع التكبيرات",
     "التكبير بعد الصلاة: الله أكبر...",
@@ -4395,7 +4469,8 @@
     "زيارة الحسين (ع) وقراءة دعاء الندبة",
     "الإكثار من التكبير والتهليل"
    ],
-   "source": "الكافي ج4 ص166، من لا يحضره الفقيه ج1، مفاتيح الجنان، وسائل الشيعة ج7"
+   "source": "الكافي ج4 ص166، من لا يحضره الفقيه ج1، مفاتيح الجنان، وسائل الشيعة ج7",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
   "adha": {
    "label": "أعمال عيد الأضحى",
@@ -4404,82 +4479,71 @@
     "التكبير بعد الصلوات",
     "ذبح الأضحية وتقسيمها ثلثاً للفقراء",
     "زيارة الإمام الحسين (ع)",
-    "قراءة دعاء الندبة"
+    "قراءة دعاء الندبة",
+    "التكبير في أيام التشريق عقب الصلوات"
    ],
-   "source": "الكافي ج4 ص207، من لا يحضره الفقيه ج2، مفاتيح الجنان، وسائل الشيعة ج14"
+   "source": "الكافي ج4 ص207، من لا يحضره الفقيه ج2، مفاتيح الجنان، وسائل الشيعة ج14",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
-  "fath_makkah": {
-   "label": "أعمال فتح مكة",
+  "mawlid_nabi": {
+   "label": "أعمال مولد النبي (ص)",
    "items": [
-    "صلاة ركعتين شكراً لله",
-    "قراءة سورة الفتح",
-    "الإكثار من التكبير والشكر",
-    "الصدقة"
+    "الصيام",
+    "زيارة النبي (ص) ولو عن بعد",
+    "الإكثار من الصلاة على محمد وآل محمد"
    ],
-   "source": "بحار الأنوار ج21، السيرة النبوية، مفاتيح الجنان"
+   "source": "مفاتيح الجنان - أعمال شهر ربيع الأول، إقبال الأعمال، مصباح المتهجد"
   },
-  "baqee": {
-   "label": "أعمال هدم قبور البقيع",
+  "rajab_awwal": {
+   "label": "أعمال أول رجب",
    "items": [
-    "الغسل لزيارتهم رجاء المطلوبية، ولا يغني عن الوضوء",
-    "زيارة أئمة البقيع عن بعد - زيارة الجامعة",
-    "إقامة مجلس حزن وذكر مظلوميتهم",
-    "الإطعام والبذل حباً لهم وقربة لله تعالى",
-    "الدعاء بتعجيل الفرج وظهور الحق"
+    "الغسل رجاء المطلوبية، ولا يغني عن الوضوء",
+    "الصيام",
+    "زيارة الإمام الحسين (ع)",
+    "الإكثار من الاستغفار والدعاء"
    ],
-   "source": "مفاتيح الجنان - زيارة أئمة البقيع، بحار الأنوار"
+   "source": "إقبال الأعمال، مفاتيح الجنان - أعمال شهر رجب",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
-  "ghayr_masoom_wilada": {
-   "label": "ولادة غير معصوم",
+  "nisf_rajab": {
+   "label": "أعمال ليلة ويوم النصف من رجب",
    "items": [
-    "إقامة مجلس فرح وذكر فضائله",
-    "التزيّن وإظهار الفرح",
-    "الإطعام والبذل حباً له وقربة لله تعالى"
+    "الغسل رجاء المطلوبية، ولا يغني عن الوضوء",
+    "إحياء الليلة بالصلاة والدعاء",
+    "الصيام في يوم النصف",
+    "زيارة الإمام الحسين (ع)"
    ],
-   "source": "أعمال عامة مستحبة: إحياء أمر أهل البيت (ع) - الكافي، عيون أخبار الرضا"
+   "source": "إقبال الأعمال، مفاتيح الجنان - أعمال شهر رجب",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
-  "ghayr_masoom_wafat": {
-   "label": "وفاة غير معصوم",
+  "bayd": {
+   "label": "أعمال أيام البيض",
    "items": [
-    "زيارة المتوفى عن بعد وقراءة الفاتحة وسورة الإخلاص",
-    "إقامة مجلس ذكر وذكر فضائله",
-    "قراءة القرآن وإهداء ثوابه لروحه",
-    "الصدقة عنه والدعاء له"
+    "الصيام",
+    "الغسل رجاء المطلوبية، ولا يغني عن الوضوء",
+    "صلاة الليالي البيض ودعاء المجير في ليلة النصف"
    ],
-   "source": "أعمال عامة مستحبة: الصدقة عن الميت وإهداء الثواب - الكافي، من لا يحضره الفقيه"
+   "source": "إقبال الأعمال، مفاتيح الجنان - أعمال أيام البيض",
+   "note": "تنبيه: ثبوت استحباب بعض هذه الأعمال، كالغسل، يُراجع فيه مرجع التقليد"
   },
-  "masoom_wilada": {
-   "label": "ولادة معصوم",
+  "milad_khas": {
+   "label": "أعمال الميلاد",
    "items": [
-    "الغسل لزيارته رجاء المطلوبية، ولا يغني عن الوضوء",
-    "زيارة المعصوم المولود ولو عن بعد وقراءة زيارته المخصوصة",
-    "إقامة مجلس فرح وذكر مناقبه وفضائله",
-    "التزيّن وإظهار الفرح",
-    "الإطعام والبذل حباً له وقربة لله تعالى"
+    "قراءة الزيارة الخاصة بصاحب المناسبة إن وُجدت، ولو عن بعد",
+    "إظهار الفرح والسرور",
+    "التزيّن",
+    "الإطعام والبذل حباً لصاحب المناسبة وقربة لله تعالى"
    ],
-   "source": "أعمال عامة مستحبة: إحياء أمر أهل البيت (ع) - الكافي، عيون أخبار الرضا، كامل الزيارات، والغسل على رأي السيد السيستاني"
+   "source": "إحياء أمر أهل البيت (ع) - الكافي، عيون أخبار الرضا، والزيارات - كامل الزيارات، مفاتيح الجنان"
   },
-  "masoom_wafat": {
-   "label": "شهادة معصوم",
+  "shahada_khas": {
+   "label": "أعمال الشهادة والوفاة",
    "items": [
-    "الغسل لزيارته رجاء المطلوبية، ولا يغني عن الوضوء",
-    "زيارة المعصوم الشهيد عن بعد وقراءة زيارته المخصوصة",
-    "إقامة مجلس عزاء وذكر مناقبه وفضائله",
-    "الإطعام والبذل حباً له وقربة لله تعالى",
-    "لبس السواد مواساة لأهل البيت (ع)"
+    "قراءة الزيارة الخاصة بصاحب المناسبة إن وُجدت، ولو عن بعد",
+    "إظهار الحزن والمواساة",
+    "الإطعام والبذل حباً لصاحب المناسبة وقربة لله تعالى"
    ],
-   "source": "أعمال عامة مستحبة: إحياء أمر أهل البيت (ع) - الكافي، عيون أخبار الرضا، كامل الزيارات، والغسل على رأي السيد السيستاني"
-  },
-  "eid_amm": {
-   "label": "عيد عام",
-   "items": [
-    "التطيب ولبس أحسن الثياب",
-    "صلاة العيد أو صلاة مخصوصة لهذا اليوم",
-    "زيارة المعصوم والدعاء المخصوص",
-    "إظهار الفرح والسرور والصدقة وصلة الرحم",
-    "الإكثار من التكبير والتهليل"
-   ],
-   "source": "مفاتيح الجنان، إقبال الأعمال، مصباح المتهجد، وسائل الشيعة"
+   "source": "إحياء أمر أهل البيت (ع) - الكافي، عيون أخبار الرضا، والزيارات - كامل الزيارات، مفاتيح الجنان"
   }
  },
  "shortcuts": [
