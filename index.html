@@ -9975,30 +9975,6 @@ function Pa(n,e,r) {
             })]
           }),s("div", {
             className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
-              onClick:()=>v22SetAcc(v22Acc==="acc"?null:"acc"),style: {
-                cursor:"pointer"
-              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات",a("span", {
-                style: {
-                  float:"left",opacity:.55
-                },children:v22Acc==="acc"?"▴":"▾"
-              })]
-            }),v22Acc==="acc"&&s("div", {
-              className:"mt-2",children:[s("p", {
-                className:"text-[12px] text-white/60 mb-1",children:fe?"مسجل دخول ✓":"سجل دخول لإدارة الأقسام والمناسبات"
-              }),fe?a("button", {
-                onClick:()=> {
-                  if(window.doLogoutSurgical)window.doLogoutSurgical()
-                },className:"w-full h-11 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-[13px]",
-                children:"🚪 تسجيل خروج"
-              }):a("button", {
-                onClick:()=> {
-                  if(window.openLogin)window.openLogin()
-                },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
-                children:"تسجيل دخول"
-              })]
-            })]
-          }),s("div", {
-            className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
               onClick:()=>v22SetAcc(v22Acc==="hijri"?null:"hijri"),style: {
                 cursor:"pointer"
               },className:"font-bold text-white text-[14px]",children:["🔄 إدارة التاريخ الهجري",a("span", {
@@ -10165,17 +10141,30 @@ function Pa(n,e,r) {
                 children:"فحص الحسّاس المختار"
               })]
             })]
-          }),fe?s("div", {
-            className:"border border-purple-500/40 rounded-xl p-3 bg-purple-900/10",children:[s("h3", {
-              onClick:()=>v22SetAcc(v22Acc==="admin"?null:"admin"),style: {
+          }),s("div", {
+            className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
+              onClick:()=>v22SetAcc(v22Acc==="acc"?null:"acc"),style: {
                 cursor:"pointer"
-              },className:"font-bold text-white text-[14px]",children:["🛠️ إدارة",a("span", {
+              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات والإدارة",a("span", {
                 style: {
                   float:"left",opacity:.55
-                },children:v22Acc==="admin"?"▴":"▾"
+                },children:v22Acc==="acc"?"▴":"▾"
               })]
-            }),v22Acc==="admin"&&s("div", {
-              className:"mt-2",children:[s("div", {
+            }),v22Acc==="acc"&&s("div", {
+              className:"mt-2",children:[s("p", {
+                className:"text-[12px] text-white/60 mb-1",children:fe?"مسجل دخول ✓":"سجل دخول لإدارة الأقسام والمناسبات"
+              }),fe?a("button", {
+                onClick:()=> {
+                  if(window.doLogoutSurgical)window.doLogoutSurgical()
+                },className:"w-full h-11 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-[13px]",
+                children:"🚪 تسجيل خروج"
+              }):a("button", {
+                onClick:()=> {
+                  if(window.openLogin)window.openLogin()
+                },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
+                children:"تسجيل دخول"
+              }),fe&&s("div", {
+                className:"mt-2",children:[s("div", {
                 className:"grid grid-cols-2 gap-2",children:[a("button", {
                   onClick:()=> {
                     Pt(!0)
@@ -10197,8 +10186,7 @@ function Pa(n,e,r) {
                 })]
               })]
             })]
-          }):s("div", {
-            className:"border border-white/10 rounded-xl p-3 text-center text-[12px] text-white/50 mt-auto",children:"🔒 إدارة الأقسام والمناسبات مقفولة - سجل دخول لفتحها"
+          })]
           })]
         })]
       })]
@@ -11280,7 +11268,7 @@ select:disabled{opacity:0.78;pointer-events:none}
 <!-- بوكس 1: نطاق مدينتك -->
 <div class="live-box-wrapper" data-box="city">
 <div class="live-box active-box" id="box-city">
-<div class="live-box-title">📍 نطاق مدينتك</div>
+<div class="live-box-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>📍 نطاق مدينتك</span><span style="font-size:12px;font-weight:700;opacity:.75">اختر من مدن تقويم الصائغ</span></div>
 <div class="live-box-inner">
 <div class="sayegh-controls">
 <div class="sayegh-row" style="display:flex;gap:8px;align-items:center"><div id="sayegh-city-name-display" title="اضغط للبحث عن مدينة" style="flex:1;padding:10px 12px;border-radius:10px;background:var(--c-0f2318);border:1px solid var(--c-rgba-212-175-55-0p2);color:var(--c-333);font-size:13px;min-height:42px;display:flex;align-items:center;cursor:pointer">—</div><button class="sayegh-btn" id="btn-open-city">🔗 المصدر</button></div><div class="sayegh-row" id="sayegh-scope-search-row" style="display:none;margin-top:8px;flex-direction:column;gap:6px"><input id="sayegh-scope-search" type="text" placeholder="ابحث عن مدينة..." autocomplete="off" style="width:100%;padding:10px 12px;border-radius:10px;background:var(--c-0f2318);border:1px solid var(--c-rgba-212-175-55-0p2);color:var(--c-333);font-size:13px;outline:none" /><div id="sayegh-scope-results" style="display:none;max-height:200px;overflow:auto;border:1px solid var(--c-rgba-212-175-55-0p2);border-radius:10px;background:var(--c-0f2318)"></div></div>
@@ -12901,15 +12889,68 @@ document.addEventListener('click', function(e){ try{ if(e.target && e.target.clo
 
 <script id="sayegh-city-full-logic">
 (function(){
-const SOURCES_DIRECT = [];
-async function fetchDirect(targetUrl){try{let r;if(window._fetchUnified){r=await window._fetchUnified(targetUrl+"?_cb="+Date.now(),{cache:"no-store"},4500);}else{let c=new AbortController();let t=setTimeout(()=>c.abort(),4500);r=await fetch(targetUrl+"?_cb="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);}if(r&&r.ok){let h=await r.text();if(h.length>800)return{html:h};}}catch(e){}for(let p of SOURCES_DIRECT){try{let url=p.tmpl+(p.encode?encodeURIComponent(targetUrl):targetUrl);let r=await fetch(url,{cache:"no-store"});if(!r.ok)continue;let txt=p.type==="json"?(await r.json()).contents||"":await r.text();if(txt.length>800)return{html:txt};}catch(e){}}return null;}
+async function fetchDirect(targetUrl){
+ /* قناة الصائغ: نفس اتصال زر النجف حرفيا. CapacitorHttp أولا داخل التطبيق، ثم fetch مباشر. */
+ try{
+  if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
+   var rCap = await Promise.race([
+    window.Capacitor.Plugins.CapacitorHttp.get({url:targetUrl, headers:{'Accept':'text/html'}}),
+    new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('مهلة الاتصال')); }, 12000); })
+   ]);
+   var tCap = (rCap && rCap.data!=null) ? (typeof rCap.data==='string' ? rCap.data : JSON.stringify(rCap.data)) : '';
+   if(tCap && tCap.length>500) return {html:tCap};
+  }
+ }catch(e){}
+ try{
+  var ctrl=new AbortController(); var to=setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 12000);
+  try{
+   var res=await fetch(targetUrl+(targetUrl.indexOf('?')===-1?'?':'&')+'_t='+Date.now(),{cache:'no-store', signal:ctrl.signal});
+   if(res && res.ok){ var h=await res.text(); if(h && h.length>500) return {html:h}; }
+  }finally{ clearTimeout(to); }
+ }catch(e){}
+ return null;
+}
 function toWestern(s){ return window._toLat ? window._toLat(s) : (s||""); }
 function strip(s){ return window._normalizeArabic ? window._normalizeArabic(s) : (s||""); }
 function getHijriFinal(){try{let f=null;if(window.getFinalHijri)f=window.getFinalHijri();else if(window.FINAL_HIJRI)f=window.FINAL_HIJRI;else if(window.FINAL)f=window.FINAL;if(f&&f.hy&&f.hm){return{y:parseInt(f.hy),m:parseInt(f.hm)-1,hy:f.hy,hm:f.hm,hd:f.hd,hmName:f.hmName||"",finalStr:f.finalStr||""};}}catch(e){}try{let raw=localStorage.getItem('taqweem_final_unified');if(raw){let obj=JSON.parse(raw);if(obj&&obj.hy&&obj.hm)return{y:parseInt(obj.hy),m:parseInt(obj.hm)-1,hy:obj.hy,hm:obj.hm,hd:obj.hd,hmName:obj.hmName||"",finalStr:obj.finalStr||""};}}catch(e){}var _uq=window._ummAlQuraToday?window._ummAlQuraToday():null; if(_uq) return{y:_uq.hy,m:_uq.hm-1,hy:_uq.hy,hm:_uq.hm,hd:_uq.hd,hmName:"",finalStr:""}; return{y:new Date().getFullYear(),m:0,hy:0,hm:1,hd:1,hmName:"",finalStr:"جارٍ الجلب…"};}
-const MONTHS={0:["محرم"],1:["صفر"],2:["ربيع الاول","ربيع الأول"],3:["ربيع الثاني","ربيع الاخر"],4:["جمادى الاولى","جمادى الأولى"],5:["جمادى الاخرة","جمادى الآخرة"],6:["رجب"],7:["شعبان"],8:["رمضان"],9:["شوال"],10:["ذو القعدة","ذو القعده"],11:["ذو الحجة","ذو الحجه"]};
+const MONTHS={0:["محرم الحرام","محرم"],1:["صفر"],2:["ربيع الاول","ربيع الأول"],3:["ربيع الثاني","ربيع الاخر","ربيع الآخر"],4:["جمادى الاولى","جمادى الأولى","جمادى الاول","جمادى الأول"],5:["جمادى الاخرة","جمادى الآخرة","جمادى الثاني","جمادى الثانية","جمادى الاخر","جمادى الآخر"],6:["رجب"],7:["شعبان"],8:["رمضان"],9:["شوال"],10:["ذو القعدة","ذو القعده","ذي القعدة","ذي القعده"],11:["ذو الحجة","ذو الحجه","ذي الحجة","ذي الحجه"]};
 function parseMsgs(h){let msgs=[];let re=/<div class="tgme_widget_message_wrap[^>]*>[\s\S]*?data-post="[^"]*\/(\d+)"[\s\S]*?<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>[\s\S]*?<time[^>]*datetime="([^"]+)"[^>]*>([^<]+)<\/time>/gi,m;while((m=re.exec(h))!==null){let id=parseInt(m[1]);let txt=m[2].replace(/<br.*?>/gi,"\n").replace(/<[^>]+>/g,"").trim();if(txt.length>30)msgs.push({id,text:txt,displayDate:m[4]});}return msgs;}
-function is48(t){let c=strip(t);if(!c.includes("الموضوع"))return false;return c.includes("رصد هلال")||c.includes("رصد الهلال")||c.includes("تعذر رؤيه هلال")||c.includes("تعذر رؤيه الهلال");}
-function hasMonthYear(t,monthIdx,year){let c=strip(t);let hasM=(MONTHS[monthIdx]||[]).some(n=>c.includes(strip(n)));if(!hasM)return false;return toWestern(t).includes(year.toString());}
+/* منطق البيان: كلمة الموضوع هي المفتاح، بلا شرط أي فاصل بعدها.
+   التطبيع أولا، ثم أخذ ما بعد الموضوع لآخر السطر، وإكماله بالسطر التالي إن كان قصيرا.
+   القبول فقط إذا اجتمع في هذا المقطع: فعل استهلال + هلال + شهر + سنة. */
+function normBayan(s){
+ let t=String(s||"");
+ t=t.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
+ t=t.replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
+ t=t.replace(/[\u064B-\u0652\u0640\*\_]/g,"");
+ t=t.replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+ t=t.replace(/([^\d])(\d{4})(?!\d)/g,"$1 $2");
+ return t;
+}
+function subjectSeg(t){
+ let lines=normBayan(t).split(/\n+/);
+ for(let i=0;i<lines.length;i++){
+  let p=lines[i].indexOf("الموضوع");
+  if(p===-1) continue;
+  let seg=lines[i].slice(p+"الموضوع".length);
+  if(seg.replace(/[^ا-ي0-9]/g,"").length<10 && lines[i+1]) seg+=" "+lines[i+1];
+  return seg;
+ }
+ return "";
+}
+function is48(t){
+ let seg=subjectSeg(t);
+ if(!seg) return false;
+ if(seg.indexOf("هلال")===-1) return false;
+ return /(رصد|تحري|تعذر|ثبوت|اعلان|استهلال|رويه)/.test(seg);
+}
+function hasMonthYear(t,monthIdx,year){
+ let seg=subjectSeg(t);
+ if(!seg) return false;
+ let hasM=(MONTHS[monthIdx]||[]).some(function(n){return seg.indexOf(normBayan(n))!==-1;});
+ if(!hasM) return false;
+ return seg.indexOf(String(year))!==-1;
+}
 function openBayanModal(){let old=document.getElementById("nojumi-bayan-modal");if(old)old.remove();let d=document.createElement("div");d.id="nojumi-bayan-modal";d.style.cssText="position:fixed;inset:0;z-index:999999;background:" + TK("c-rgba-0-0-0-0p88") + ";display:flex;align-items:center;justify-content:center;padding:12px;";d.innerHTML="<div id=\"nojumi-bayan-box\" style=\"background:" + TK("c-132a1a") + ";border:1px solid " + TK("c-rgba-212-175-55-0p25") + ";border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:0;box-shadow:0 20px 60px " + TK("c-rgba-0-0-0-0p8") + ";\"></div>";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d){d.remove();}});return document.getElementById("nojumi-bayan-box");}
 window.showSayeghBayanList=async function(){
 const box=openBayanModal();const channel="SayeghCalendar";const hijriFinal=getHijriFinal();const curIdx=hijriFinal.m;const curYear=hijriFinal.y;const nextIdx=(curIdx+1)%12;const nextYear=nextIdx===0?curYear+1:curYear;const prevIdx=(curIdx-1+12)%12;const prevYear=prevIdx===11?curYear-1:curYear;
@@ -15383,7 +15424,7 @@ async function njP_getTimes(force){
      }catch(e){}
     }catch(e){}
     var cc=0; try{ var rawC=localStorage.getItem('sayegh_dynamic_cities_v3'); if(rawC) cc=JSON.parse(rawC).length; else { var rawU=localStorage.getItem('_unified_user_cities_v1'); if(rawU) cc=JSON.parse(rawU).length; } }catch(e){}
-    var elE=document.getElementById('dm-events-count'); if(elE) elE.textContent=ce+' مضافة';
+    if(window.__taqIsEditor&&window.__taqIsEditor()){ try{ ce=(JSON.parse(localStorage.getItem('customEvents_v2')||'[]')||[]).filter(function(ev){return window.__taqOwns(ev);}).length; }catch(e){} } var elE=document.getElementById('dm-events-count'); if(elE) elE.textContent=ce+' مضافة';
     var elC=document.getElementById('dm-cities-count'); if(elC) elC.textContent=cc+' مدينة';
     
    }catch(e){}
@@ -15449,7 +15490,7 @@ async function njP_getTimes(force){
     await exportJSON_APK('my-events.json',_out);
     statusEl.textContent='✅ تم تصدير '+_evs.length+' مناسبة و '+_grps.length+' قسم: my-events.json';
     return;
-   } var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||null; if(!base){ try{ base=JSON.parse(localStorage.getItem('taq_data_cache_v1')||'null'); }catch(e){} } if(!base) base={version:1,lastUpdate:new Date().toISOString().slice(0,10),sections:[],events:[],aamalByDate:{},shortcuts:[]}; var customFiltered=getCustomEventsFiltered(); var deletedIds=getDeletedIds(); var delSet=new Set(deletedIds.map(String)); var map=new Map(); (base.events||[]).forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); customFiltered.forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); var mergedEvents=Array.from(map.values()); var customGroups=[]; try{ customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); }catch(e){} var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var fname='taq-data.json'; await exportJSON_APK(fname, out); statusEl.textContent='✅ تم تصدير '+mergedEvents.length+' مناسبة: '+fname; }catch(e){ document.getElementById('dm-events-status').textContent='❌ فشل: '+e.message; } };
+   } var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||null; if(!base){ try{ base=JSON.parse(localStorage.getItem('taq_data_cache_v1')||'null'); }catch(e){} } if(!base) base={version:1,lastUpdate:new Date().toISOString().slice(0,10),sections:[],events:[],aamalByDate:{},shortcuts:[]}; var customFiltered=getCustomEventsFiltered(); var deletedIds=getDeletedIds(); var delSet=new Set(deletedIds.map(String)); var map=new Map(); (base.events||[]).forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); customFiltered.forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); var mergedEvents=Array.from(map.values()); var customGroups=[]; try{ customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); }catch(e){} var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); try{ var _ugAll=JSON.parse(localStorage.getItem('customUserGroups_v1')||'[]')||[]; _ugAll.forEach(function(g){ if(g&&!mergedSections.find(function(x){return x.id===g.id;})) mergedSections=mergedSections.concat([g]); }); }catch(e){} var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var fname='taq-data.json'; await exportJSON_APK(fname, out); statusEl.textContent='✅ تم تصدير '+mergedEvents.length+' مناسبة: '+fname; }catch(e){ document.getElementById('dm-events-status').textContent='❌ فشل: '+e.message; } };
 
   rootDiv.querySelector('#dm-export-cities').onclick=async function(){
    try{
