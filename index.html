@@ -1631,17 +1631,15 @@ window.__taqPrompt=function(t){return new Promise(function(res){var p=card(),o=p
     var CACHE_KEY='taq_data_cache_v1';
     var data=null;
     try{ var raw=localStorage.getItem(CACHE_KEY); if(raw){ var p=JSON.parse(raw); if(p && Array.isArray(p.events) && Array.isArray(p.sections)) data=p; } }catch(e){}
-    if(!data){
-      try{
-        var xhr=new XMLHttpRequest();
-        xhr.open('GET','./taq-data.json',false);
-        xhr.send(null);
-        if(xhr.status===200 || xhr.status===0){
-          var p2=JSON.parse(xhr.responseText||'{}');
-          if(p2 && Array.isArray(p2.events) && Array.isArray(p2.sections)){ data=p2; try{ localStorage.setItem(CACHE_KEY, JSON.stringify(p2)); }catch(e){} }
-        }
-      }catch(e){}
-    }
+    try{
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','./taq-data.json',false);
+      xhr.send(null);
+      if(xhr.status===200 || xhr.status===0){
+        var p2=JSON.parse(xhr.responseText||'{}');
+        if(p2 && Array.isArray(p2.events) && Array.isArray(p2.sections) && (!data || (p2.version||0)>(data.version||0))){ data=p2; try{ localStorage.setItem(CACHE_KEY, JSON.stringify(p2)); }catch(e){} }
+      }
+    }catch(e){}
     window.__TAQ_DATA__=data;
     window.getTaqData=function(){ try{ if(window.__TAQ_DATA__) return window.__TAQ_DATA__; var c=localStorage.getItem(CACHE_KEY); if(c) return JSON.parse(c); }catch(e){} return null; };
     if(!data){
@@ -6875,104 +6873,16 @@ function Is(n,e,r) {
 var ln=["محرم الحرام","صفر المظفر","ربيع الأول","ربيع الثاني","جمادى الأولى","جمادى الآخرة","رجب الأصب","شعبان المعظم",
 "رمضان المبارك","شوال المكرم","ذو القعدة الحرام","ذو الحجة الحرام"],Gy=["الجمعة","السبت","الأحد","الاثنين","الثلاثاء",
 "الأربعاء","الخميس"],ht=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول",
-"تشرين الثاني","كانون الأول"],xy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.aamalByDate|| {
-
-}),jy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.events||[]);
+"تشرين الثاني","كانون الأول"],xy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.workTemplates||{}),jy=(window.__TAQ_DATA__&&window.__TAQ_DATA__.events||[]);
 function Ca(n) {
-  let e=`${n.month}-${n.day}`,r=xy[e];
-  if(r&&r.length>0) {
-    if(e==="1-10"&&(n.title.includes("الحسين")||n.title.includes("عاشوراء"))||e==="2-20"&&n.title.includes("الأربعين")||e==="12-18"&&n.title.includes("الغدير")||e==="7-27"&&(n.title.includes("المبعث")||n.title.includes("الإسراء"))||e==="8-15"&&(n.title.includes("المهدي")||n.title.includes("النصف"))||e==="7-13"&&n.title.includes("علي")||(e.startsWith("9-19")||e.startsWith("9-21")||e.startsWith("9-23"))||e==="10-1"&&n.title.includes("الفطر")||e==="12-10"&&n.title.includes("الأضحى")||["1-10",
-    "2-20","12-18","7-27","8-15","7-13","9-19","9-21","9-23","10-1","12-10","9-10"].includes(e))return {
-      aamal:r.map((u)=>u.title+(u.desc?`: ${u.desc}`:"")),aamalSource:r.map((u)=>u.source).filter(Boolean).join("، ")||r[0].source
-    }
-  }let t=n.title;
-  if(t.includes("عاشوراء")||t.includes("الحسين")&&n.month===1&&n.day===10||t.includes("استشهاد الإمام الحسين"))return {
-    aamal:["قراءة زيارة عاشوراء مع اللعن والسلام مائة مرة","الإمساك عن الطعام والشراب حتى العصر ثم الإفطار بشربة ماء",
-    "إقامة مجالس العزاء والبكاء على سيد الشهداء","قراءة سورة الفجر و سورة الإخلاص وإهداؤها للحسين (ع)"],aamalSource:"مفاتيح الجنان - الشيخ عباس القمي، كامل الزيارات لابن قولويه، بحار الأنوار ج45"
-  };
-  if(t.includes("الأربعين")||t.includes("أربعين"))return {
-    aamal:["الغسل بنية زيارة الأربعين","قراءة زيارة الأربعين المروية عن الإمام الصادق (ع)","صلاة ركعتين وإهداؤهما إلى سيد الشهداء",
-    "الإكثار من الاستغفار والدعاء بتعجيل الفرج","المشي إلى كربلاء لمن استطاع"],aamalSource:"مصباح المتهجد للطوسي ص730، كامل الزيارات ص324، مفاتيح الجنان"
-  };
-  if(t.includes("الغدير"))return {
-    aamal:["الغسل كفارة ستين سنة ويغني عن الوضوء","الصيام يعدل صيام الدهر وكفارة 60 سنة","زيارة أمير المؤمنين (ع) في النجف الأشرف - زيارة أمين الله والزيارة المطلقة",
-    "صلاة يوم الغدير ركعتان قبل الزوال بنصف ساعة، الحمد والتوحيد والقدر 10 مرات","المؤاخاة بين المؤمنين وقول واخيتك في الله",
-    "قراءة دعاء الندبة","التهنئة بقول الحمد لله الذي جعلنا من المتمسكين بولاية أمير المؤمنين"],aamalSource:"مفاتيح الجنان، مصباح المتهجد ص738، الإقبال، وسائل الشيعة ج8 وج10"
-  };
-  if(t.includes("المبعث النبوي")||t.includes("المبعث"))return {
-    aamal:["الغسل مستحب مؤكد","الصيام يعدل صيام سبعين سنة","زيارة النبي (ص) وأمير المؤمنين (ع) ولو عن بعد","صلاة 12 ركعة يقرأ في كل ركعة الحمد وسورة",
-    "الإكثار من الصلاة على محمد وآل محمد","قراءة دعاء المبعث"],aamalSource:"مصباح المتهجد ص756، إقبال الأعمال ج2، مفاتيح الجنان، وسائل الشيعة ج10"
-  };
-  if(t.includes("الإسراء والمعراج"))return {
-    aamal:["الغسل","الصيام شكراً","قراءة سورة الإسراء والتدبر في آياتها","الإكثار من الدعاء والاستغفار","زيارة النبي (ص) عن بعد"],
-    aamalSource:"بحار الأنوار ج18، إقبال الأعمال، مفاتيح الجنان"
-  };
-  if(t.includes("المهدي")||n.month===8&&n.day===15||t.includes("النصف من شعبان"))return {
-    aamal:["الغسل في ليلة النصف ونهارها","إحياء الليلة بالصلاة والدعاء والاستغفار","زيارة الإمام الحسين (ع) - أفضل الليالي بعد ليلة القدر",
-    "قراءة دعاء كميل ودعاء الفرج","قراءة دعاء العهد 40 صباحاً","الصيام في نهار النصف من شعبان"],aamalSource:"مصباح المتهجد ص829، إقبال الأعمال ج3 ص301، مفاتيح الجنان، كامل الزيارات ص179"
-  };
-  if(t.includes("ليلة القدر")||t.includes("ضربة الإمام علي")||n.month===9&&[19,21,23].includes(n.day))return {
-    aamal:["الغسل عند غروب الشمس","إحياء الليلة بالعبادة","صلاة 100 ركعة أو ما تيسر","قراءة دعاء الجوشن الكبير",
-    "قراءة سور العنكبوت والروم والدخان","وضع المصحف على الرأس والدعاء: اللهم بحق هذا القرآن...","زيارة الإمام الحسين (ع)",
-    "الإكثار من دعاء اللهم إنك عفو تحب العفو فاعف عني"],aamalSource:"مفاتيح الجنان ص631-648، إقبال الأعمال ج1، مصباح المتهجد، الكافي ج4"
-  };
-  if(t.includes("دحو الأرض"))return {
-    aamal:["الغسل عند الضحى","الصيام يعدل صيام 70 سنة","صلاة ركعتين عند الضحى بالحمد والشمس 5 مرات","قراءة دعاء دحو الأرض: اللهم داحي الكعبة...",
-    "زيارة الإمام الرضا (ع)"],aamalSource:"إقبال الأعمال ج2 ص470، بحار الأنوار ج56 ص88، وسائل الشيعة ج8، مفاتيح الجنان"
-  };
-  if(t.includes("المباهلة")||t.includes("التصدق بالخاتم")||t.includes("هل أتى")||t.includes("سورة هل أتى"))return {
-    aamal:["الغسل","الصيام شكراً","قراءة آية المباهلة وآية الولاية","زيارة أمير المؤمنين (ع) بزيارة المباهلة المخصوصة",
-    "الصدقة على الفقراء اقتداءً بأهل البيت","الإكثار من الدعاء والتوسل"],aamalSource:"مفاتيح الجنان - أعمال يوم المباهلة، إقبال الأعمال، بحار الأنوار ج21 وج35"
-  };
-  if(t.includes("عرفة")||n.month===12&&n.day===9&&t.includes("عرفة"))return {
-    aamal:["الغسل قبل الزوال","صوم يوم عرفة لمن لا يضعفه عن الدعاء","قراءة دعاء عرفة للإمام الحسين (ع) ودعاء الإمام الصادق",
-    "زيارة الإمام الحسين (ع) - تعدل ألف حجة","الإكثار من الاستغفار والتوبة"],aamalSource:"مفاتيح الجنان ص449، إقبال الأعمال ج2 ص61، مصباح المتهجد، بحار الأنوار ج94"
-  };
-  if(t.includes("عيد الفطر"))return {
-    aamal:["الغسل ولبس أحسن الثياب والتطيب","صلاة عيد الفطر ركعتان مع التكبيرات","التكبير بعد الصلاة: الله أكبر...",
-    "إخراج زكاة الفطرة قبل الصلاة","زيارة الحسين (ع) وقراءة دعاء الندبة","الإكثار من التكبير والتهليل"],aamalSource:"الكافي ج4 ص166، من لا يحضره الفقيه ج1، مفاتيح الجنان، وسائل الشيعة ج7"
-  };
-  if(t.includes("عيد الأضحى")||t.includes("الأضحى"))return {
-    aamal:["الغسل وصلاة العيد","التكبير بعد الصلوات","ذبح الأضحية وتقسيمها ثلثاً للفقراء","زيارة الإمام الحسين (ع)",
-    "قراءة دعاء الندبة"],aamalSource:"الكافي ج4 ص207، من لا يحضره الفقيه ج2، مفاتيح الجنان، وسائل الشيعة ج14"
-  };
-  if(t.includes("فتح مكة"))return {
-    aamal:["الغسل","صلاة ركعتين شكراً لله","قراءة سورة الفتح","الإكثار من التكبير والشكر","الصدقة"],aamalSource:"بحار الأنوار ج21، السيرة النبوية، مفاتيح الجنان"
-  };
-  if(t.includes("غزوة بدر")||t.includes("بدر")||t.includes("أحد")||t.includes("حنين")||t.includes("الأحزاب")||t.includes("تبوك"))return {
-    aamal:["الغسل","قراءة القرآن وآيات الجهاد والصبر","زيارة شهداء الغزوة ولو عن بعد وقراءة الفاتحة","الدعاء للمجاهدين ونصرة الإسلام",
-    "الصدقة"],aamalSource:"بحار الأنوار، السيرة النبوية، مفاتيح الجنان - زيارة الشهداء"
-  };
-  if(t.includes("هدم قبور")||t.includes("البقيع"))return {
-    aamal:["زيارة أئمة البقيع عن بعد - زيارة الجامعة","قراءة القرآن وإهداء ثوابه لأئمة البقيع","إقامة مجلس حزن وذكر مظلوميتهم",
-    "الدعاء بتعجيل الفرج وظهور الحق"],aamalSource:"مفاتيح الجنان - زيارة أئمة البقيع، بحار الأنوار"
-  };
-  if(t.includes("أم البنين")||t.includes("العباس")||t.includes("القاسم")||t.includes("علي الأكبر")||t.includes("مسلم بن عقيل")||t.includes("سكينة")||t.includes("رقية")||t.includes("أم كلثوم")||t.includes("زينب")||t.includes("فاطمة المعصومة")||t.includes("خديجة")||t.includes("سلمان")||t.includes("أبي طالب")||t.includes("إبراهيم ابن النبي")||t.includes("حمزة"))if(n.type==="wilada")return {
-    aamal:["الغسل بنية الاستحباب","الصوم شكراً","زيارة المولود الشريف عن بعد وقراءة زيارته","قراءة سيرته وذكر فضائله",
-    "الصدقة وإطعام المؤمنين"],aamalSource:"مفاتيح الجنان، بحار الأنوار، إقبال الأعمال، العوالم"
-  };
-  else return {
-    aamal:["الغسل","زيارة المتوفى عن بعد وقراءة الفاتحة وسورة الإخلاص","إقامة مجلس ذكر وذكر فضائله","قراءة القرآن وإهداء ثوابه لروحه",
-    "الصدقة عنه والدعاء له"],aamalSource:"مفاتيح الجنان، كامل الزيارات، بحار الأنوار، سفينة البحار"
-  };
-  if(n.type==="wilada")return {
-    aamal:["الغسل بنية الاستحباب","الصيام شكراً لله على نعمة الولادة الميمونة","زيارة المعصوم المولود ولو عن بعد وقراءة زيارته المخصوصة",
-    "الإكثار من الصلاة على محمد وآل محمد","الصدقة وإطعام المؤمنين وإدخال السرور عليهم","قراءة القرآن ودعاء الفرج"],
-    aamalSource:"مفاتيح الجنان - أعمال المواليد، إقبال الأعمال - السيد ابن طاووس، بحار الأنوار، الكافي"
-  };
-  if(n.type==="wafat")return {
-    aamal:["الغسل","زيارة المعصوم الشهيد عن بعد وقراءة زيارته المخصوصة","إقامة مجلس عزاء وذكر مناقبه وفضائله","قراءة القرآن الكريم وإهداء ثوابه لروحه الطاهرة",
-    "الصدقة عنه والدعاء له ولوالديه","لبس السواد مواساة لأهل البيت (ع)"],aamalSource:"مفاتيح الجنان - زيارات المعصومين، كامل الزيارات، بحار الأنوار، الإرشاد"
-  };
-  if(n.type==="eid")return {
-    aamal:["الغسل والتطيب ولبس أحسن الثياب","الصيام إذا كان مستحباً في هذا اليوم","صلاة العيد أو صلاة مخصوصة لهذا اليوم",
-    "زيارة المعصوم والدعاء المخصوص","إظهار الفرح والسرور والصدقة وصلة الرحم","الإكثار من التكبير والتهليل"],aamalSource:"مفاتيح الجنان، إقبال الأعمال، مصباح المتهجد، وسائل الشيعة"
-  };
-  return {
-    aamal:["الغسل والتطهر","قراءة القرآن والدعاء المأثور لهذا اليوم","زيارة المعصومين (ع) عن بعد","الصدقة والتسبيح والاستغفار",
-    "الإكثار من ذكر الله والصلاة على محمد وآل محمد"],aamalSource:"مفاتيح الجنان، إقبال الأعمال للسيد ابن طاووس، بحار الأنوار، مصباح المتهجد"
-  }
-}var by=" | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي، إعلام الورى للطبرسي";
+  let k=n.aamalTemplate||(n.type==="wilada"?"masoom_wilada":n.type==="wafat"?"masoom_wafat":n.type==="eid"?"eid_amm":null);
+  if(n.aamalTemplate===null&&n.id!==undefined&&n.calendar)return {aamal:[],aamalSource:""};
+  let t=xy[k];if(!t)return {aamal:[],aamalSource:""};
+  let extra=(n.aamalExtra||[]).map((u)=>u.title);
+  let src=[t.source].concat((n.aamalExtra||[]).map((u)=>u.source)).filter(Boolean).join("، ");
+  return {aamal:t.items.concat(extra),aamalSource:src}
+}
+var by=" | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي، إعلام الورى للطبرسي";
 function nh(n) {
   let e=n.title;
   if(e.includes("عبد المطلب"))return!0;
@@ -7545,7 +7455,7 @@ function Pa(n,e,r) {
     }catch(e) {
       return 1
     }
-  }),[cr,St]=N.useState(null),[ug,Sug]=N.useState([]),[$i,Oi]=N.useState(null),[Vi,Qi]=N.useState(""),[Qa,Ii]=N.useState(""),[Fi,Ia]=N.useState(""),
+  }),[cr,St]=N.useState(null),[$i,Oi]=N.useState(null),[Vi,Qi]=N.useState(""),[Qa,Ii]=N.useState(""),[Fi,Ia]=N.useState(""),
   [Fa,Ba]=N.useState("\uD83D\uDCC1"),[Zl,wt]=N.useState(""),[Bi,Nt]=N.useState(""),[Sc,setSc]=[0,function() {
 
   }],[Sft,setSft]=[0,function() {
@@ -7955,7 +7865,7 @@ function Pa(n,e,r) {
   },rd=()=> {
     try {
       var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__|| {
-        events:[],sections:[],aamalByDate: {
+        events:[],sections:[],workTemplates: {
 
         },shortcuts:[]
       };
@@ -7976,7 +7886,7 @@ function Pa(n,e,r) {
       var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]);
       var out= {
         version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,
-        aamalByDate:base.aamalByDate|| {
+        workTemplates:base.workTemplates|| {
 
         },shortcuts:base.shortcuts||[]
       };
@@ -8001,34 +7911,23 @@ function Pa(n,e,r) {
 
     }
   },Wl=()=> {
-    let b=cr&&cr.length>0?cr:Aa;
-    return [...b,...ug.filter((g)=>!b.find((x)=>x.id===g.id))]
+    return cr&&cr.length>0?cr:Aa
   },td=()=> {
     if(!Fi.trim()) {
       T("اسم القسم مطلوب");
       return
-    }let o=cr&&cr.length>0?cr:Aa,k= {
-      id:Math.max(0,...Wl().map(($)=>$.id))+1,label:Fi.trim(),icon:Fa.trim()||"\uD83D\uDCC1",ownerId:(window.__taqCurUser()||{}).id||null
-    };
-    if(window.__taqIsEditor())Sug((f)=>[...f,k]);
-    else St([...o,k]);
-    Li((f)=> {
+    }let o=Wl(),k= {
+      id:Math.max(0,...o.map(($)=>$.id))+1,label:Fi.trim(),icon:Fa.trim()||"\uD83D\uDCC1",ownerId:(window.__taqCurUser&&window.__taqCurUser()||{}).id||null
+    },z=[...o,k];
+    St(z),Li((f)=> {
       let s=new Set(f);
       s.add(k.id);
       return s
     }),Ia(""),Ba("\uD83D\uDCC1"),T(`تمت إضافة القسم ${k.label} ✓`)
   },ld=async(o)=> {
-    let sec=Wl().find((z)=>z.id===o);
-    if(window.__taqIsEditor()) {
-      if(!window.__taqOwns(sec)){T("هذا قسم أساسي، لا يمكن حذفه");return;}
-      Sug((f)=>f.filter((z)=>z.id!==o)),Qe((z)=>z.map(($)=>$.ownerGroupId===o&&window.__taqOwns($)? {
-        ...$,ownerGroupId:15
-      }:$)),T("تم حذف القسم ✓");
-      return;
-    }if(sec&&sec.ownerId){T("هذا قسم مضاف من مستخدم، لا يمكن حذفه من هنا");return;}
     if(o<=37) {
       if(!await window.__taqConfirm("هذا قسم أساسي، هل تريد حذفه؟ سيتم نقل مناسباته إلى مناسبات عامة."))return
-    }let k=(cr&&cr.length>0?cr:Aa).filter((z)=>z.id!==o);
+    }let k=Wl().filter((z)=>z.id!==o);
     St(k),Qe((z)=>z.map(($)=>$.ownerGroupId===o? {
       ...$,ownerGroupId:15
     }:$)),T("تم حذف القسم ✓")
@@ -8039,27 +7938,17 @@ function Pa(n,e,r) {
     if(!Vi.trim()) {
       T("الاسم مطلوب");
       return
-    }let sec=Wl().find((k)=>k.id===$i);
-    if(window.__taqIsEditor()&&!window.__taqOwns(sec)){T("هذا قسم أساسي، لا يمكن تعديله");return;}
-    if(!window.__taqIsEditor()&&sec&&sec.ownerId){T("هذا قسم مضاف من مستخدم، لا يمكن تعديله من هنا");return;}
-    let upd=(k)=>k.id===$i? {
+    }let f=Wl().map((k)=>k.id===$i? {
       ...k,label:Vi.trim(),icon:Qa.trim()||"\uD83D\uDCC1"
-    }:k;
-    if(window.__taqIsEditor())Sug((f)=>f.map(upd));
-    else St((cr&&cr.length>0?cr:Aa).map(upd));
-    Oi(null),Qi(""),Ii(""),T("تم تعديل القسم ✓")
+    }:k);
+    St(f),Oi(null),Qi(""),Ii(""),T("تم تعديل القسم ✓")
   },Wa=(o,f)=> {
-    let sec=Wl().find((F)=>F.id===o);
-    if(window.__taqIsEditor()&&!window.__taqOwns(sec))return;
-    if(!window.__taqIsEditor()&&sec&&sec.ownerId)return;
-    let k=window.__taqIsEditor()?ug:(cr&&cr.length>0?cr:Aa),z=k.findIndex((F)=>F.id===o);
+    let k=Wl(),z=k.findIndex((F)=>F.id===o);
     if(z===-1)return;
     let $=z+f;
     if($<0||$>=k.length)return;
     let g=[...k],[L]=g.splice(z,1);
-    g.splice($,0,L);
-    if(window.__taqIsEditor())Sug(g);
-    else St(g)
+    g.splice($,0,L),St(g)
   },od=(o)=> {
     Pt(!1),Tl(null),Ui(!0),Ln( {
       title:"",day:v||1,month:p||1,type:"event",strength:"مشهورة",strengthDisplay:"مشهورة",ownerGroupId:o,desc:"",
@@ -8152,14 +8041,6 @@ function Pa(n,e,r) {
         }catch {
 
         }
-      }let _ug=localStorage.getItem("customUserGroups_v1");
-      if(_ug) {
-        try {
-          let _uv=JSON.parse(_ug);
-          if(Array.isArray(_uv))Sug(_uv)
-        }catch {
-
-        }
       }
     }catch {
 
@@ -8189,12 +8070,6 @@ function Pa(n,e,r) {
 
     }
   },[cr]),N.useEffect(()=> {
-    try {
-      localStorage.setItem("customUserGroups_v1",JSON.stringify(ug))
-    }catch {
-
-    }
-  },[ug]),N.useEffect(()=> {
     try {
       let o=localStorage.getItem("smartReminders");
       if(o) {
@@ -8589,9 +8464,8 @@ function Pa(n,e,r) {
       if($.add(L),z.push(g),z.length>=3)break
     }return z
   },[l,U,Ra]),Aa=(window.__TAQ_DATA__&&window.__TAQ_DATA__.sections||[]),ae=N.useMemo(()=> {
-    let b=cr&&cr.length>0?cr:Aa;
-    return [...b,...ug.filter((g)=>!b.find((x)=>x.id===g.id))]
-  },[cr,ug]),Xi=(o)=> {
+    return cr&&cr.length>0?cr:Aa
+  },[cr]),Xi=(o)=> {
     if(o.ownerGroupId&&typeof o.ownerGroupId==="number")return o.ownerGroupId;
     let f=o.title;
     if(f.includes("فاطمة بنت أسد"))return 34;
@@ -9975,6 +9849,30 @@ function Pa(n,e,r) {
             })]
           }),s("div", {
             className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
+              onClick:()=>v22SetAcc(v22Acc==="acc"?null:"acc"),style: {
+                cursor:"pointer"
+              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات",a("span", {
+                style: {
+                  float:"left",opacity:.55
+                },children:v22Acc==="acc"?"▴":"▾"
+              })]
+            }),v22Acc==="acc"&&s("div", {
+              className:"mt-2",children:[s("p", {
+                className:"text-[12px] text-white/60 mb-1",children:fe?"مسجل دخول ✓":"سجل دخول لإدارة الأقسام والمناسبات"
+              }),fe?a("button", {
+                onClick:()=> {
+                  if(window.doLogoutSurgical)window.doLogoutSurgical()
+                },className:"w-full h-11 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-[13px]",
+                children:"🚪 تسجيل خروج"
+              }):a("button", {
+                onClick:()=> {
+                  if(window.openLogin)window.openLogin()
+                },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
+                children:"تسجيل دخول"
+              })]
+            })]
+          }),s("div", {
+            className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
               onClick:()=>v22SetAcc(v22Acc==="hijri"?null:"hijri"),style: {
                 cursor:"pointer"
               },className:"font-bold text-white text-[14px]",children:["🔄 إدارة التاريخ الهجري",a("span", {
@@ -10141,30 +10039,17 @@ function Pa(n,e,r) {
                 children:"فحص الحسّاس المختار"
               })]
             })]
-          }),s("div", {
-            className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
-              onClick:()=>v22SetAcc(v22Acc==="acc"?null:"acc"),style: {
+          }),fe?s("div", {
+            className:"border border-purple-500/40 rounded-xl p-3 bg-purple-900/10",children:[s("h3", {
+              onClick:()=>v22SetAcc(v22Acc==="admin"?null:"admin"),style: {
                 cursor:"pointer"
-              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات والإدارة",a("span", {
+              },className:"font-bold text-white text-[14px]",children:["🛠️ إدارة",a("span", {
                 style: {
                   float:"left",opacity:.55
-                },children:v22Acc==="acc"?"▴":"▾"
+                },children:v22Acc==="admin"?"▴":"▾"
               })]
-            }),v22Acc==="acc"&&s("div", {
-              className:"mt-2",children:[s("p", {
-                className:"text-[12px] text-white/60 mb-1",children:fe?"مسجل دخول ✓":"سجل دخول لإدارة الأقسام والمناسبات"
-              }),fe?a("button", {
-                onClick:()=> {
-                  if(window.doLogoutSurgical)window.doLogoutSurgical()
-                },className:"w-full h-11 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-[13px]",
-                children:"🚪 تسجيل خروج"
-              }):a("button", {
-                onClick:()=> {
-                  if(window.openLogin)window.openLogin()
-                },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
-                children:"تسجيل دخول"
-              }),fe&&s("div", {
-                className:"mt-2",children:[s("div", {
+            }),v22Acc==="admin"&&s("div", {
+              className:"mt-2",children:[s("div", {
                 className:"grid grid-cols-2 gap-2",children:[a("button", {
                   onClick:()=> {
                     Pt(!0)
@@ -10186,7 +10071,8 @@ function Pa(n,e,r) {
                 })]
               })]
             })]
-          })]
+          }):s("div", {
+            className:"border border-white/10 rounded-xl p-3 text-center text-[12px] text-white/50 mt-auto",children:"🔒 إدارة الأقسام والمناسبات مقفولة - سجل دخول لفتحها"
           })]
         })]
       })]
@@ -10771,16 +10657,16 @@ function Pa(n,e,r) {
                     },className:"h-8 px-3 rounded-full bg-white/10 text-white/60 text-[11px] font-bold",children:"إلغاء"
                   })]
                 }):s(Ol, {
-                  children:[(window.__taqIsEditor()?window.__taqOwns(o):!o.ownerId)&&a("button", {
+                  children:[a("button", {
                     onClick:()=>ud(o),className:"h-8 px-3 rounded-full bg-blue-600/20 border border-blue-500/20 text-blue-300 text-[11px] font-bold hover:bg-blue-600/30",
                     children:"تعديل"
-                  }),(window.__taqIsEditor()?window.__taqOwns(o):!o.ownerId)&&a("button", {
+                  }),a("button", {
                     onClick:()=>ld(o.id),className:"h-8 px-3 rounded-full bg-red-600/20 border border-red-500/20 text-red-300 text-[11px] font-bold hover:bg-red-600/30",
                     children:"حذف"
-                  }),(window.__taqIsEditor()?window.__taqOwns(o):!o.ownerId)&&a("button", {
+                  }),a("button", {
                     onClick:()=>Wa(o.id,-1),className:"h-8 w-8 rounded-full bg-white/10 border border-white/10 text-white/60 text-[12px] hover:bg-white/20",
                     children:"↑"
-                  }),(window.__taqIsEditor()?window.__taqOwns(o):!o.ownerId)&&a("button", {
+                  }),a("button", {
                     onClick:()=>Wa(o.id,1),className:"h-8 w-8 rounded-full bg-white/10 border border-white/10 text-white/60 text-[12px] hover:bg-white/20",
                     children:"↓"
                   }),a("button", {
@@ -11268,7 +11154,7 @@ select:disabled{opacity:0.78;pointer-events:none}
 <!-- بوكس 1: نطاق مدينتك -->
 <div class="live-box-wrapper" data-box="city">
 <div class="live-box active-box" id="box-city">
-<div class="live-box-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>📍 نطاق مدينتك</span><span style="font-size:12px;font-weight:700;opacity:.75">اختر من مدن تقويم الصائغ</span></div>
+<div class="live-box-title">📍 نطاق مدينتك</div>
 <div class="live-box-inner">
 <div class="sayegh-controls">
 <div class="sayegh-row" style="display:flex;gap:8px;align-items:center"><div id="sayegh-city-name-display" title="اضغط للبحث عن مدينة" style="flex:1;padding:10px 12px;border-radius:10px;background:var(--c-0f2318);border:1px solid var(--c-rgba-212-175-55-0p2);color:var(--c-333);font-size:13px;min-height:42px;display:flex;align-items:center;cursor:pointer">—</div><button class="sayegh-btn" id="btn-open-city">🔗 المصدر</button></div><div class="sayegh-row" id="sayegh-scope-search-row" style="display:none;margin-top:8px;flex-direction:column;gap:6px"><input id="sayegh-scope-search" type="text" placeholder="ابحث عن مدينة..." autocomplete="off" style="width:100%;padding:10px 12px;border-radius:10px;background:var(--c-0f2318);border:1px solid var(--c-rgba-212-175-55-0p2);color:var(--c-333);font-size:13px;outline:none" /><div id="sayegh-scope-results" style="display:none;max-height:200px;overflow:auto;border:1px solid var(--c-rgba-212-175-55-0p2);border-radius:10px;background:var(--c-0f2318)"></div></div>
@@ -12889,68 +12775,15 @@ document.addEventListener('click', function(e){ try{ if(e.target && e.target.clo
 
 <script id="sayegh-city-full-logic">
 (function(){
-async function fetchDirect(targetUrl){
- /* قناة الصائغ: نفس اتصال زر النجف حرفيا. CapacitorHttp أولا داخل التطبيق، ثم fetch مباشر. */
- try{
-  if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
-   var rCap = await Promise.race([
-    window.Capacitor.Plugins.CapacitorHttp.get({url:targetUrl, headers:{'Accept':'text/html'}}),
-    new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('مهلة الاتصال')); }, 12000); })
-   ]);
-   var tCap = (rCap && rCap.data!=null) ? (typeof rCap.data==='string' ? rCap.data : JSON.stringify(rCap.data)) : '';
-   if(tCap && tCap.length>500) return {html:tCap};
-  }
- }catch(e){}
- try{
-  var ctrl=new AbortController(); var to=setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 12000);
-  try{
-   var res=await fetch(targetUrl+(targetUrl.indexOf('?')===-1?'?':'&')+'_t='+Date.now(),{cache:'no-store', signal:ctrl.signal});
-   if(res && res.ok){ var h=await res.text(); if(h && h.length>500) return {html:h}; }
-  }finally{ clearTimeout(to); }
- }catch(e){}
- return null;
-}
+const SOURCES_DIRECT = [];
+async function fetchDirect(targetUrl){try{let r;if(window._fetchUnified){r=await window._fetchUnified(targetUrl+"?_cb="+Date.now(),{cache:"no-store"},4500);}else{let c=new AbortController();let t=setTimeout(()=>c.abort(),4500);r=await fetch(targetUrl+"?_cb="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);}if(r&&r.ok){let h=await r.text();if(h.length>800)return{html:h};}}catch(e){}for(let p of SOURCES_DIRECT){try{let url=p.tmpl+(p.encode?encodeURIComponent(targetUrl):targetUrl);let r=await fetch(url,{cache:"no-store"});if(!r.ok)continue;let txt=p.type==="json"?(await r.json()).contents||"":await r.text();if(txt.length>800)return{html:txt};}catch(e){}}return null;}
 function toWestern(s){ return window._toLat ? window._toLat(s) : (s||""); }
 function strip(s){ return window._normalizeArabic ? window._normalizeArabic(s) : (s||""); }
 function getHijriFinal(){try{let f=null;if(window.getFinalHijri)f=window.getFinalHijri();else if(window.FINAL_HIJRI)f=window.FINAL_HIJRI;else if(window.FINAL)f=window.FINAL;if(f&&f.hy&&f.hm){return{y:parseInt(f.hy),m:parseInt(f.hm)-1,hy:f.hy,hm:f.hm,hd:f.hd,hmName:f.hmName||"",finalStr:f.finalStr||""};}}catch(e){}try{let raw=localStorage.getItem('taqweem_final_unified');if(raw){let obj=JSON.parse(raw);if(obj&&obj.hy&&obj.hm)return{y:parseInt(obj.hy),m:parseInt(obj.hm)-1,hy:obj.hy,hm:obj.hm,hd:obj.hd,hmName:obj.hmName||"",finalStr:obj.finalStr||""};}}catch(e){}var _uq=window._ummAlQuraToday?window._ummAlQuraToday():null; if(_uq) return{y:_uq.hy,m:_uq.hm-1,hy:_uq.hy,hm:_uq.hm,hd:_uq.hd,hmName:"",finalStr:""}; return{y:new Date().getFullYear(),m:0,hy:0,hm:1,hd:1,hmName:"",finalStr:"جارٍ الجلب…"};}
-const MONTHS={0:["محرم الحرام","محرم"],1:["صفر"],2:["ربيع الاول","ربيع الأول"],3:["ربيع الثاني","ربيع الاخر","ربيع الآخر"],4:["جمادى الاولى","جمادى الأولى","جمادى الاول","جمادى الأول"],5:["جمادى الاخرة","جمادى الآخرة","جمادى الثاني","جمادى الثانية","جمادى الاخر","جمادى الآخر"],6:["رجب"],7:["شعبان"],8:["رمضان"],9:["شوال"],10:["ذو القعدة","ذو القعده","ذي القعدة","ذي القعده"],11:["ذو الحجة","ذو الحجه","ذي الحجة","ذي الحجه"]};
+const MONTHS={0:["محرم"],1:["صفر"],2:["ربيع الاول","ربيع الأول"],3:["ربيع الثاني","ربيع الاخر"],4:["جمادى الاولى","جمادى الأولى"],5:["جمادى الاخرة","جمادى الآخرة"],6:["رجب"],7:["شعبان"],8:["رمضان"],9:["شوال"],10:["ذو القعدة","ذو القعده"],11:["ذو الحجة","ذو الحجه"]};
 function parseMsgs(h){let msgs=[];let re=/<div class="tgme_widget_message_wrap[^>]*>[\s\S]*?data-post="[^"]*\/(\d+)"[\s\S]*?<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>[\s\S]*?<time[^>]*datetime="([^"]+)"[^>]*>([^<]+)<\/time>/gi,m;while((m=re.exec(h))!==null){let id=parseInt(m[1]);let txt=m[2].replace(/<br.*?>/gi,"\n").replace(/<[^>]+>/g,"").trim();if(txt.length>30)msgs.push({id,text:txt,displayDate:m[4]});}return msgs;}
-/* منطق البيان: كلمة الموضوع هي المفتاح، بلا شرط أي فاصل بعدها.
-   التطبيع أولا، ثم أخذ ما بعد الموضوع لآخر السطر، وإكماله بالسطر التالي إن كان قصيرا.
-   القبول فقط إذا اجتمع في هذا المقطع: فعل استهلال + هلال + شهر + سنة. */
-function normBayan(s){
- let t=String(s||"");
- t=t.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
- t=t.replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);});
- t=t.replace(/[\u064B-\u0652\u0640\*\_]/g,"");
- t=t.replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
- t=t.replace(/([^\d])(\d{4})(?!\d)/g,"$1 $2");
- return t;
-}
-function subjectSeg(t){
- let lines=normBayan(t).split(/\n+/);
- for(let i=0;i<lines.length;i++){
-  let p=lines[i].indexOf("الموضوع");
-  if(p===-1) continue;
-  let seg=lines[i].slice(p+"الموضوع".length);
-  if(seg.replace(/[^ا-ي0-9]/g,"").length<10 && lines[i+1]) seg+=" "+lines[i+1];
-  return seg;
- }
- return "";
-}
-function is48(t){
- let seg=subjectSeg(t);
- if(!seg) return false;
- if(seg.indexOf("هلال")===-1) return false;
- return /(رصد|تحري|تعذر|ثبوت|اعلان|استهلال|رويه)/.test(seg);
-}
-function hasMonthYear(t,monthIdx,year){
- let seg=subjectSeg(t);
- if(!seg) return false;
- let hasM=(MONTHS[monthIdx]||[]).some(function(n){return seg.indexOf(normBayan(n))!==-1;});
- if(!hasM) return false;
- return seg.indexOf(String(year))!==-1;
-}
+function is48(t){let c=strip(t);if(!c.includes("الموضوع"))return false;return c.includes("رصد هلال")||c.includes("رصد الهلال")||c.includes("تعذر رؤيه هلال")||c.includes("تعذر رؤيه الهلال");}
+function hasMonthYear(t,monthIdx,year){let c=strip(t);let hasM=(MONTHS[monthIdx]||[]).some(n=>c.includes(strip(n)));if(!hasM)return false;return toWestern(t).includes(year.toString());}
 function openBayanModal(){let old=document.getElementById("nojumi-bayan-modal");if(old)old.remove();let d=document.createElement("div");d.id="nojumi-bayan-modal";d.style.cssText="position:fixed;inset:0;z-index:999999;background:" + TK("c-rgba-0-0-0-0p88") + ";display:flex;align-items:center;justify-content:center;padding:12px;";d.innerHTML="<div id=\"nojumi-bayan-box\" style=\"background:" + TK("c-132a1a") + ";border:1px solid " + TK("c-rgba-212-175-55-0p25") + ";border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:0;box-shadow:0 20px 60px " + TK("c-rgba-0-0-0-0p8") + ";\"></div>";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d){d.remove();}});return document.getElementById("nojumi-bayan-box");}
 window.showSayeghBayanList=async function(){
 const box=openBayanModal();const channel="SayeghCalendar";const hijriFinal=getHijriFinal();const curIdx=hijriFinal.m;const curYear=hijriFinal.y;const nextIdx=(curIdx+1)%12;const nextYear=nextIdx===0?curYear+1:curYear;const prevIdx=(curIdx-1+12)%12;const prevYear=prevIdx===11?curYear-1:curYear;
@@ -15424,7 +15257,7 @@ async function njP_getTimes(force){
      }catch(e){}
     }catch(e){}
     var cc=0; try{ var rawC=localStorage.getItem('sayegh_dynamic_cities_v3'); if(rawC) cc=JSON.parse(rawC).length; else { var rawU=localStorage.getItem('_unified_user_cities_v1'); if(rawU) cc=JSON.parse(rawU).length; } }catch(e){}
-    if(window.__taqIsEditor&&window.__taqIsEditor()){ try{ ce=(JSON.parse(localStorage.getItem('customEvents_v2')||'[]')||[]).filter(function(ev){return window.__taqOwns(ev);}).length; }catch(e){} } var elE=document.getElementById('dm-events-count'); if(elE) elE.textContent=ce+' مضافة';
+    var elE=document.getElementById('dm-events-count'); if(elE) elE.textContent=ce+' مضافة';
     var elC=document.getElementById('dm-cities-count'); if(elC) elC.textContent=cc+' مدينة';
     
    }catch(e){}
@@ -15481,16 +15314,7 @@ async function njP_getTimes(force){
   }
     function getBaseEventsSmart(){ try{ var d=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||null; if(d && Array.isArray(d.events)) return d.events.slice(); var c=null; try{ c=JSON.parse(localStorage.getItem('taq_data_cache_v1')||'null'); }catch(e){} if(c && Array.isArray(c.events)) return c.events.slice(); return []; }catch(e){ return []; } }
 
-  rootDiv.querySelector('#dm-export-events').onclick=async function(){ try{ var statusEl=document.getElementById('dm-events-status'); statusEl.textContent='جاري التصدير...';
-   if(window.__taqIsEditor&&window.__taqIsEditor()){
-    var _me=window.__taqCurUser();
-    var _evs=getCustomEventsFiltered().filter(function(e){return window.__taqOwns(e);});
-    var _grps=[]; try{ _grps=(JSON.parse(localStorage.getItem('customUserGroups_v1')||'[]')||[]).filter(function(g){return window.__taqOwns(g);}); }catch(e){}
-    var _out={customEvents:_evs,customUserGroups:_grps};
-    await exportJSON_APK('my-events.json',_out);
-    statusEl.textContent='✅ تم تصدير '+_evs.length+' مناسبة و '+_grps.length+' قسم: my-events.json';
-    return;
-   } var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||null; if(!base){ try{ base=JSON.parse(localStorage.getItem('taq_data_cache_v1')||'null'); }catch(e){} } if(!base) base={version:1,lastUpdate:new Date().toISOString().slice(0,10),sections:[],events:[],aamalByDate:{},shortcuts:[]}; var customFiltered=getCustomEventsFiltered(); var deletedIds=getDeletedIds(); var delSet=new Set(deletedIds.map(String)); var map=new Map(); (base.events||[]).forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); customFiltered.forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); var mergedEvents=Array.from(map.values()); var customGroups=[]; try{ customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); }catch(e){} var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); try{ var _ugAll=JSON.parse(localStorage.getItem('customUserGroups_v1')||'[]')||[]; _ugAll.forEach(function(g){ if(g&&!mergedSections.find(function(x){return x.id===g.id;})) mergedSections=mergedSections.concat([g]); }); }catch(e){} var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,aamalByDate:base.aamalByDate||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var fname='taq-data.json'; await exportJSON_APK(fname, out); statusEl.textContent='✅ تم تصدير '+mergedEvents.length+' مناسبة: '+fname; }catch(e){ document.getElementById('dm-events-status').textContent='❌ فشل: '+e.message; } };
+  rootDiv.querySelector('#dm-export-events').onclick=async function(){ try{ var statusEl=document.getElementById('dm-events-status'); statusEl.textContent='جاري التصدير...'; var base=(window.getTaqData&&window.getTaqData())||window.__TAQ_DATA__||null; if(!base){ try{ base=JSON.parse(localStorage.getItem('taq_data_cache_v1')||'null'); }catch(e){} } if(!base) base={version:1,lastUpdate:new Date().toISOString().slice(0,10),sections:[],events:[],workTemplates:{},shortcuts:[]}; var customFiltered=getCustomEventsFiltered(); var deletedIds=getDeletedIds(); var delSet=new Set(deletedIds.map(String)); var map=new Map(); (base.events||[]).forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); customFiltered.forEach(function(e){ if(e&&e.id!==undefined&&!delSet.has(String(e.id))) map.set(String(e.id),e); }); var mergedEvents=Array.from(map.values()); var customGroups=[]; try{ customGroups=JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]'); }catch(e){} var mergedSections=(customGroups&&customGroups.length>0)?customGroups:(base.sections||[]); var out={version:(base.version||1)+1,lastUpdate:new Date().toISOString().slice(0,10),sections:mergedSections,events:mergedEvents,workTemplates:base.workTemplates||{},shortcuts:base.shortcuts||[]}; try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify(out)); }catch(e){} var fname='taq-data.json'; await exportJSON_APK(fname, out); statusEl.textContent='✅ تم تصدير '+mergedEvents.length+' مناسبة: '+fname; }catch(e){ document.getElementById('dm-events-status').textContent='❌ فشل: '+e.message; } };
 
   rootDiv.querySelector('#dm-export-cities').onclick=async function(){
    try{
@@ -15519,27 +15343,7 @@ async function njP_getTimes(force){
    try{
     var data=await importJSON_File_APK(file);
     if(currentImportType==='events'){
-     var statusEl=document.getElementById('dm-events-status'); statusEl.textContent='جاري الاستيراد...';
-     if(window.__taqIsEditor&&window.__taqIsEditor()){
-      var _me2=window.__taqCurUser();
-      var _baseIds={}; try{ ((window.__TAQ_DATA__&&window.__TAQ_DATA__.events)||[]).forEach(function(e){_baseIds[String(e.id)]=1;}); }catch(e){}
-      var _inE=Array.isArray(data.customEvents)?data.customEvents:(Array.isArray(data.events)?data.events.filter(function(e){return e&&!_baseIds[String(e.id)];}):[]);
-      var _inG=Array.isArray(data.customUserGroups)?data.customUserGroups:[];
-      var _exE=[]; try{ _exE=JSON.parse(localStorage.getItem('customEvents_v2')||'[]')||[]; }catch(e){}
-      var _exG=[]; try{ _exG=JSON.parse(localStorage.getItem('customUserGroups_v1')||'[]')||[]; }catch(e){}
-      var _maxE=0; _exE.forEach(function(e){if(e&&+e.id>_maxE)_maxE=+e.id;}); Object.keys(_baseIds).forEach(function(id){if(+id>_maxE)_maxE=+id;});
-      var _maxG=37; _exG.forEach(function(g){if(g&&+g.id>_maxG)_maxG=+g.id;});
-      try{ (JSON.parse(localStorage.getItem('customOwnerGroups_v2')||'[]')||[]).forEach(function(g){if(g&&+g.id>_maxG)_maxG=+g.id;}); }catch(e){}
-      var _mapG={};
-      _inG.forEach(function(g){ if(!g||!g.label) return; var _ng=Object.assign({},g,{id:++_maxG,ownerId:_me2.id}); _mapG[String(g.id)]=_ng.id; _exG.push(_ng); });
-      var _n=0;
-      _inE.forEach(function(e){ if(!e||!e.title) return; var _ne=Object.assign({},e,{id:++_maxE,ownerId:_me2.id}); if(_mapG[String(e.ownerGroupId)]) _ne.ownerGroupId=_mapG[String(e.ownerGroupId)]; _exE.push(_ne); _n++; });
-      localStorage.setItem('customEvents_v2',JSON.stringify(_exE));
-      localStorage.setItem('customUserGroups_v1',JSON.stringify(_exG));
-      statusEl.textContent='✅ تم استيراد '+_n+' مناسبة و '+Object.keys(_mapG).length+' قسم. سيتم التحديث...';
-      setTimeout(()=>{ location.reload(); },1200); return;
-     }
-     if(data && Array.isArray(data.events) && Array.isArray(data.sections)){ try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify({version:data.version||1,lastUpdate:data.lastUpdate||new Date().toISOString().slice(0,10),sections:data.sections,events:data.events,aamalByDate:data.aamalByDate||{},shortcuts:data.shortcuts||[]})); }catch(e){} statusEl.textContent='✅ تم استيراد taq-data.json: '+data.events.length+' مناسبة. سيتم التحديث...'; setTimeout(()=>{ location.reload(); },1200); return; }
+     var statusEl=document.getElementById('dm-events-status'); statusEl.textContent='جاري الاستيراد...'; if(data && Array.isArray(data.events) && Array.isArray(data.sections)){ try{ localStorage.setItem('taq_data_cache_v1', JSON.stringify({version:data.version||1,lastUpdate:data.lastUpdate||new Date().toISOString().slice(0,10),sections:data.sections,events:data.events,workTemplates:data.workTemplates||{},shortcuts:data.shortcuts||[]})); }catch(e){} statusEl.textContent='✅ تم استيراد taq-data.json: '+data.events.length+' مناسبة. سيتم التحديث...'; setTimeout(()=>{ location.reload(); },1200); return; }
      // NEW FORMAT: allEvents / customEvents / baseEvents
      var toImport=[];
      if(data.allEvents && Array.isArray(data.allEvents) && data.allEvents.length>0){
@@ -15648,16 +15452,6 @@ async function njP_getTimes(force){
 
   window.openDataManager=function(tab){
    try{ if(typeof updateCounts==='function') updateCounts(); }catch(e){} /* الخطوة 13: فوري - rootDiv موجود أصلا */
-   try{
-    var _ed=window.__taqIsEditor&&window.__taqIsEditor();
-    var _accC=document.getElementById('dm-accordion-cities');
-    var _conC=document.getElementById('dm-content-cities');
-    if(_accC) _accC.style.display=_ed?'none':'';
-    if(_conC&&_ed) _conC.style.display='none';
-    var _desc=document.getElementById('dm-events-desc');
-    if(_desc) _desc.textContent=_ed?'مناسباتك وأقسامك المضافة فقط.':'كل المناسبات الأساسية + المضافة.';
-    if(_ed) tab='events';
-   }catch(e){}
    rootDiv.style.display='block';
    // افتح الاكورديون المطلوب تلقائيا
    try{
@@ -19217,13 +19011,15 @@ function worksFor(h,wd,gy,gm,gd){
   if(ok)out[l[2]].push(l);
  });
  try{
-  var by=(window.__TAQ_DATA__&&window.__TAQ_DATA__.aamalByDate)||{};
-  (by[h.m+'-'+h.d]||[]).forEach(function(x,i2){
-   out.k.push(['AM-'+h.m+'-'+h.d+'-'+i2,x.title+(x.desc?': '+x.desc:''),'k',null]);
-  });
-  if(nightH)(by[nightH.m+'-'+nightH.d]||[]).forEach(function(x,i2){
-   out.k.push(['AM-'+nightH.m+'-'+nightH.d+'-'+i2,'ليلة غد: '+x.title,'k',null]);
-  });
+  var _td=window.__TAQ_DATA__||{},_tpl=_td.workTemplates||{},_gen={masoom_wilada:1,masoom_wafat:1,ghayr_masoom_wilada:1,ghayr_masoom_wafat:1,eid_amm:1};
+  var _push=function(mm,dd,prefix){
+   (_td.events||[]).filter(function(ev){return ev.month===mm&&ev.day===dd&&ev.aamalTemplate&&!_gen[ev.aamalTemplate];}).forEach(function(ev){
+    var tp=_tpl[ev.aamalTemplate];if(!tp)return;
+    tp.items.forEach(function(it,i2){out.k.push(['AM-'+mm+'-'+dd+'-'+ev.id+'-'+i2,prefix+it,'k',null]);});
+   });
+  };
+  _push(h.m,h.d,'');
+  if(nightH)_push(nightH.m,nightH.d,'ليلة غد: ');
  }catch(e){}
  return out;
 }
