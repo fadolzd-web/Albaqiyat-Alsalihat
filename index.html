@@ -20328,13 +20328,13 @@ function done(){
 load('hadith-data.json',function(v){todayH=v;done();});
 load('ayat-data.json',function(v){todayA=v;done();});
 })();</script>
-<style id="taq-moonq-style">#taq-moonq-overlay{--moon-muted:var(--khira-muted);--moon-input-bg:var(--taqibat-card);--moon-ghost-bg:var(--taqibat-bg);--moon-btn-ink:var(--khira-btn-ink);--moon-city-a:var(--taqibat-accent);--moon-city-b:var(--khira-accent);--moon-toast-bg:var(--taqibat-card);--moon-toast-ink:var(--taqibat-ink);--moon-err-bg:var(--tasbih-danger)}
+<style id="taq-moonq-style">#taq-moonq-overlay{--moon-muted:var(--khira-muted);--moon-input-bg:var(--taqibat-card);--moon-ghost-bg:var(--taqibat-card);--moon-btn-ink:var(--khira-btn-ink);--moon-city-a:var(--taqibat-accent);--moon-city-b:var(--khira-accent);--moon-toast-bg:var(--taqibat-card);--moon-toast-ink:var(--taqibat-ink);--moon-err-bg:var(--tasbih-danger)}
 #taq-moonq-overlay .card{background:var(--taqibat-card);border:1px solid var(--taqibat-border);border-radius:14px;padding:12px;margin-bottom:12px}
 #taq-moonq-overlay button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--khira-btn-bg);color:var(--khira-btn-ink)}
-#taq-moonq-overlay button.ghost{background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
+#taq-moonq-overlay button.ghost{background:var(--moon-ghost-bg);color:var(--taqibat-ink);border:1px solid var(--taqibat-border)}
 #taq-moonq-overlay input,#taq-moonq-overlay select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--taqibat-border);background:var(--moon-input-bg);color:var(--taqibat-ink);font-size:15px;margin:6px 0}
 #taq-moonq-overlay .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#taq-moonq-overlay .top .city{flex:1;text-align:right;background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
+#taq-moonq-overlay .top .city{flex:1;text-align:right;background:var(--moon-ghost-bg);color:var(--taqibat-ink);border:1px solid var(--taqibat-border)}
 #taq-moonq-overlay .coords{color:var(--moon-muted);font-size:12px;width:100%}
 #taq-moonq-overlay h2{font-size:15px;color:var(--taqibat-accent);margin:4px 0 8px}
 #taq-moonq-overlay .row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--taqibat-border)}
@@ -20344,10 +20344,10 @@ load('ayat-data.json',function(v){todayA=v;done();});
 #taq-moonq-overlay .val small{display:block;color:var(--moon-muted);font-weight:400;font-size:11px}
 #taq-moonq-overlay .diff{min-width:70px;text-align:left;color:var(--taqibat-accent);font-size:12px}
 #taq-moonq-overlay .head .val,#taq-moonq-overlay .head .diff{color:var(--moon-muted);font-size:11px;font-weight:700}
-#taq-moonq-overlay .info{background:none;padding:2px 4px;font-size:13px}
+#taq-moonq-overlay .info{background:var(--taqibat-card);color:var(--taqibat-accent);border:1px solid var(--taqibat-border);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 #taq-moonq-overlay .modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}
 #taq-moonq-overlay .sheet{background:var(--taqibat-card);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-#taq-moonq-overlay .res button{display:block;width:100%;text-align:right;margin:6px 0;background:var(--moon-ghost-bg);color:var(--taqibat-ink);font-weight:400}
+#taq-moonq-overlay .res button{display:block;width:100%;text-align:right;margin:6px 0;background:var(--moon-ghost-bg);color:var(--taqibat-ink);font-weight:400;border:1px solid var(--taqibat-border)}
 #taq-moonq-overlay #mqToast{position:fixed;left:14px;right:14px;bottom:18px;background:var(--moon-toast-bg);color:var(--moon-toast-ink);border-radius:14px;padding:14px;font-size:14px;display:none;z-index:10;box-shadow:0 8px 30px #0008}
 #taq-moonq-overlay .err{background:var(--moon-err-bg);color:#fff;border-radius:12px;padding:12px;display:none;margin-bottom:12px}
 #taq-moonq-overlay .moreHead{width:100%;text-align:right;background:none;color:var(--taqibat-accent);font-size:15px;padding:4px}
@@ -20368,7 +20368,7 @@ load('ayat-data.json',function(v){todayA=v;done();});
 #taq-moonq-overlay .cmpVal small{display:block;color:var(--moon-muted);font-weight:400;font-size:11px}
 #taq-moonq-overlay .cmpDiff{text-align:center;color:var(--taqibat-accent);font-size:12px;font-weight:700;margin-top:6px}
 #taq-moonq-overlay .tabs{display:flex;gap:8px;margin-bottom:12px}
-#taq-moonq-overlay .tabs button{flex:1;background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
+#taq-moonq-overlay .tabs button{flex:1;background:var(--moon-ghost-bg);color:var(--taqibat-ink);border:1px solid var(--taqibat-border)}
 #taq-moonq-overlay .tabs button.on{background:var(--khira-btn-bg);color:var(--khira-btn-ink)}
 #taq-moonq-overlay .prayer-body{padding-bottom:calc(14px + var(--taq-sab))}
 #taq-moonq-overlay .sheet{padding-bottom:calc(16px + var(--taq-sab))}
@@ -20555,14 +20555,22 @@ function parseRows(txt){
   return rows;
 }
 async function httpJson(url){
-  if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
-    const r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url,headers:{'Accept':'application/json'}});
-    if(r.status<200||r.status>=300)throw new Error("لم يرد الخادم - الرمز "+r.status);
-    return typeof r.data==="string"?JSON.parse(r.data):r.data;
+  let lastErr=null;
+  for(let attempt=0;attempt<4;attempt++){
+    try{
+      if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
+        const r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url,headers:{'Accept':'application/json'}});
+        if(r.status===503||r.status===429){lastErr=new Error("لم يرد الخادم - الرمز "+r.status);continue;}
+        if(r.status<200||r.status>=300)throw new Error("لم يرد الخادم - الرمز "+r.status);
+        return typeof r.data==="string"?JSON.parse(r.data):r.data;
+      }
+      const r=await fetch(url);
+      if(r.status===503||r.status===429){lastErr=new Error("لم يرد الخادم - الرمز "+r.status);continue;}
+      if(!r.ok)throw new Error("لم يرد الخادم - الرمز "+r.status);
+      return r.json();
+    }catch(e){ if(e&&/الرمز/.test(e.message||""))throw e; lastErr=e; }
   }
-  const r=await fetch(url);
-  if(!r.ok)throw new Error("لم يرد الخادم - الرمز "+r.status);
-  return r.json();
+  throw lastErr||new Error("فشل الاتصال");
 }
 async function horizons(command,quantity,start,stop,step,site){
   const center=site?"coord@399":"500@399";
@@ -20826,7 +20834,7 @@ function diffOf(k,a,b){
   return "";
 }
 function rowHTML(r,data,conj){
-  const info="<button class='info' data-mq='toast' data-arg='"+encodeURIComponent(r.explain)+"'>❗</button>";
+  const info="<button class='info' data-mq='toast' data-arg='"+encodeURIComponent(r.explain)+"'>شرح</button>";
   if(data.length===1)
     return "<div class='row'><span class='lbl'>"+r.label+"</span>"+info
       +"<span class='val'>"+valueOf(r.k,data[0],conj)+"</span></div>";
@@ -20885,7 +20893,7 @@ async function loadIstihlal(){
         +"</div></div>";
       $("istOut").innerHTML=h+"</div>";
     }
-    $("statusRasd").textContent="تم - أيام الاستهلال من ناسا مباشرة، والحكم استنادا إلى معيار عودة";
+    $("istOut").innerHTML+="<div class='card' style='font-size:13px;line-height:1.9'>النتيجة حساب فلكي استنادا إلى بيانات القمر من موقع ناسا ومعيار عودة، وليست حكما شرعيا، وهي فقط للمساعدة على الاستهلال.</div>";$("statusRasd").textContent="";
   }catch(e){
     if(seq!==loadSeq)return;
     const el=$("errRasd");el.style.display="block";
@@ -20921,19 +20929,20 @@ async function loadCities(cities,btnId,btnLabel,statusId,errId,outId,doneText){
 }
 function load(){
   loadCities([mainCity],"goBtn","البيانات الفلكية","statusData","errData","out",
-    "تم - كل البيانات من ناسا مباشرة عند غروب الشمس");
+    "");
 }
 function loadCompare(){
   if(!secondCity){toast("اختر المدينة الثانية أولا");return;}
   loadCities([mainCity,secondCity],"cmpGoBtn","قارن","statusCmp","errCmp","cmpOut",
-    "تم - بيانات المدينتين من ناسا مباشرة عند غروب الشمس في كل منهما");
+    "");
 }
 
 window.__mq={showCity:showCity,applyMain:applyMain,applySecond:applySecond,closeModal:closeModal,hideToast:hideToast,load:load,loadCompare:loadCompare,loadIstihlal:loadIstihlal,openPicker:openPicker,openSecond:openSecond,showPage:showPage,toast:toast,toggleMore:toggleMore};
 }
 window.openMoonQPage=function(){
  var old=document.getElementById('taq-moonq-overlay');if(old)old.remove();
- var ov=document.createElement('div');ov.id='taq-moonq-overlay';ov.className='prayer-overlay';
+ if(window.__mqOv){document.body.appendChild(window.__mqOv);if(window.__mq)window.__mq.showCity();if(window.__taqPushLayer)window.__taqPushLayer('moonq');return;}
+ var ov=document.createElement('div');window.__mqOv=ov;ov.id='taq-moonq-overlay';ov.className='prayer-overlay';
  ov.innerHTML='<div class="prayer-box"><div class="prayer-head"><div style="font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px"><img src="'+ICON+'" alt="" style="height:36px;width:auto;display:block">القمر</div><button aria-label="إغلاق" data-mq-close="1" style="background:none;border:0;font-size:20px;cursor:pointer;color:inherit;padding:4px 8px">✕</button></div><div class="prayer-body">'+BODY+'</div></div>';
  document.body.appendChild(ov);
  ov.addEventListener('click',function(e){
