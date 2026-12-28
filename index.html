@@ -20328,16 +20328,16 @@ function done(){
 load('hadith-data.json',function(v){todayH=v;done();});
 load('ayat-data.json',function(v){todayA=v;done();});
 })();</script>
-<style id="taq-moonq-style">#taq-moonq-overlay{--taqibat-bg:#0b1f14;--taqibat-card:#12291a;--taqibat-ink:#ffffff;--taqibat-title:#d4af37;--taqibat-accent:#d4af37;--taqibat-border:#1f4030;--taqibat-head-bg:#12291a;--taqibat-head-ink:#ffffff;--taqibat-head-border:#1f4030;--moon-muted:#9db8a8;--moon-input-bg:#0a1a10;--moon-ghost-bg:#1c3a28;--moon-btn-ink:#10240f;--moon-city-a:#d4af37;--moon-city-b:#7fc4e8;--moon-toast-bg:#f3e9c8;--moon-toast-ink:#20301f;--moon-err-bg:#7f1d1d}
+<style id="taq-moonq-style">#taq-moonq-overlay{--moon-muted:var(--khira-muted);--moon-input-bg:var(--taqibat-card);--moon-ghost-bg:var(--taqibat-bg);--moon-btn-ink:var(--khira-btn-ink);--moon-city-a:var(--taqibat-accent);--moon-city-b:var(--khira-accent);--moon-toast-bg:var(--taqibat-card);--moon-toast-ink:var(--taqibat-ink);--moon-err-bg:var(--tasbih-danger)}
 #taq-moonq-overlay .card{background:var(--taqibat-card);border:1px solid var(--taqibat-border);border-radius:14px;padding:12px;margin-bottom:12px}
-#taq-moonq-overlay button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--taqibat-accent);color:var(--moon-btn-ink)}
+#taq-moonq-overlay button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--khira-btn-bg);color:var(--khira-btn-ink)}
 #taq-moonq-overlay button.ghost{background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
 #taq-moonq-overlay input,#taq-moonq-overlay select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--taqibat-border);background:var(--moon-input-bg);color:var(--taqibat-ink);font-size:15px;margin:6px 0}
 #taq-moonq-overlay .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #taq-moonq-overlay .top .city{flex:1;text-align:right;background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
 #taq-moonq-overlay .coords{color:var(--moon-muted);font-size:12px;width:100%}
 #taq-moonq-overlay h2{font-size:15px;color:var(--taqibat-accent);margin:4px 0 8px}
-#taq-moonq-overlay .row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--taqibat-ink)fff14}
+#taq-moonq-overlay .row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--taqibat-border)}
 #taq-moonq-overlay .row:last-child{border-bottom:0}
 #taq-moonq-overlay .lbl{flex:1;font-size:13px;color:var(--taqibat-ink)}
 #taq-moonq-overlay .val{font-weight:800;font-size:14px;text-align:left;min-width:92px}
@@ -20349,7 +20349,7 @@ load('ayat-data.json',function(v){todayA=v;done();});
 #taq-moonq-overlay .sheet{background:var(--taqibat-card);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
 #taq-moonq-overlay .res button{display:block;width:100%;text-align:right;margin:6px 0;background:var(--moon-ghost-bg);color:var(--taqibat-ink);font-weight:400}
 #taq-moonq-overlay #mqToast{position:fixed;left:14px;right:14px;bottom:18px;background:var(--moon-toast-bg);color:var(--moon-toast-ink);border-radius:14px;padding:14px;font-size:14px;display:none;z-index:10;box-shadow:0 8px 30px #0008}
-#taq-moonq-overlay .err{background:var(--moon-err-bg);border-radius:12px;padding:12px;display:none;margin-bottom:12px}
+#taq-moonq-overlay .err{background:var(--moon-err-bg);color:#fff;border-radius:12px;padding:12px;display:none;margin-bottom:12px}
 #taq-moonq-overlay .moreHead{width:100%;text-align:right;background:none;color:var(--taqibat-accent);font-size:15px;padding:4px}
 #taq-moonq-overlay .stickyBar{position:sticky;top:0;z-index:5;background:var(--taqibat-head-bg);color:var(--taqibat-head-ink);border:1px solid var(--taqibat-head-border);border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:800;font-size:14px;text-align:center}
 #taq-moonq-overlay .dotA{color:var(--moon-city-a)}
@@ -20369,7 +20369,7 @@ load('ayat-data.json',function(v){todayA=v;done();});
 #taq-moonq-overlay .cmpDiff{text-align:center;color:var(--taqibat-accent);font-size:12px;font-weight:700;margin-top:6px}
 #taq-moonq-overlay .tabs{display:flex;gap:8px;margin-bottom:12px}
 #taq-moonq-overlay .tabs button{flex:1;background:var(--moon-ghost-bg);color:var(--taqibat-ink)}
-#taq-moonq-overlay .tabs button.on{background:var(--taqibat-accent);color:var(--moon-btn-ink)}
+#taq-moonq-overlay .tabs button.on{background:var(--khira-btn-bg);color:var(--khira-btn-ink)}
 #taq-moonq-overlay .prayer-body{padding-bottom:calc(14px + var(--taq-sab))}
 #taq-moonq-overlay .sheet{padding-bottom:calc(16px + var(--taq-sab))}
 </style>
@@ -20468,8 +20468,7 @@ async function searchCity(key){
   if(!q){toast("اكتب اسم المدينة");return;}
   box.textContent="جارٍ البحث...";
   try{
-    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&q="+encodeURIComponent(q));
-    const arr=await r.json();
+    const arr=await httpJson("https://nominatim.openstreetmap.org/search?format=json&limit=5&q="+encodeURIComponent(q));
     if(!arr.length){box.textContent="لم يتم العثور على مدينة بهذا الاسم";return;}
     box.innerHTML="";
     for(const it of arr){
@@ -20526,8 +20525,7 @@ function wrapDiff(a,b){let d=(a-b)%360;if(d>180)d-=360;if(d<-180)d+=360;return d
 
 async function timezone(city){
   try{
-    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+city.lat+"&longitude="+city.lon+"&timezone=auto&forecast_days=1");
-    const j=await r.json();
+    const j=await httpJson("https://api.open-meteo.com/v1/forecast?latitude="+city.lat+"&longitude="+city.lon+"&timezone=auto&forecast_days=1");
     if(typeof j.utc_offset_seconds==="number")return {off:j.utc_offset_seconds,name:j.timezone||""};
   }catch(e){}
   return {off:Math.round(city.lon/15)*3600,name:"توقيت شمسي تقريبي"};
@@ -20556,6 +20554,16 @@ function parseRows(txt){
   rows.header=headLine.split(",").map(x=>x.trim());
   return rows;
 }
+async function httpJson(url){
+  if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
+    const r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url,headers:{'Accept':'application/json'}});
+    if(r.status<200||r.status>=300)throw new Error("لم يرد الخادم - الرمز "+r.status);
+    return typeof r.data==="string"?JSON.parse(r.data):r.data;
+  }
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("لم يرد الخادم - الرمز "+r.status);
+  return r.json();
+}
 async function horizons(command,quantity,start,stop,step,site){
   const center=site?"coord@399":"500@399";
   const sc=site?"&SITE_COORD='"+site.lon+","+site.lat+","+(site.altM/1000)+"'":"";
@@ -20563,11 +20571,7 @@ async function horizons(command,quantity,start,stop,step,site){
     +"'&EPHEM_TYPE='OBSERVER'&CENTER='"+center+"'"+sc
     +"&START_TIME='"+fmtUTC(start)+"'&STOP_TIME='"+fmtUTC(stop)+"'&STEP_SIZE='"+step
     +"'&QUANTITIES='"+quantity+"'&CSV_FORMAT='YES'&CAL_FORMAT='CAL'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'";
-  let r=await fetch(url);
-  for(let attempt=0;!r.ok&&(r.status===503||r.status===429)&&attempt<3;attempt++)
-    r=await fetch(url);
-  if(!r.ok)throw new Error("لم ترد ناسا - الرمز "+r.status);
-  const j=await r.json();
+  const j=await httpJson(url);
   if(j.signature&&j.signature.error)throw new Error(j.signature.error);
   return parseRows(j.result||"");
 }
