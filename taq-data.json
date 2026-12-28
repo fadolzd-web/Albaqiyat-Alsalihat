@@ -1,5 +1,5 @@
 {
- "version": 122,
+ "version": 126,
  "lastUpdate": "2026-12-21",
  "sections": [
   {
@@ -163,6 +163,11 @@
    "icon": "⚔️"
   },
   {
+   "id": 38,
+   "label": "الأنبياء عليهم السلام",
+   "icon": "🌿"
+  },
+  {
    "id": 15,
    "label": "مناسبات عامة وأعياد",
    "icon": "🎉"
@@ -190,30 +195,18 @@
  ],
  "events": [
   {
-   "id": 1,
-   "day": 1,
-   "month": 1,
-   "title": "رأس السنة الهجرية",
-   "type": "event",
-   "strength": "مشهورة",
-   "desc": "بداية العام الهجري الجديد.",
-   "source": "مصباح المتهجد، إقبال الأعمال",
-   "calendar": "hijri",
-   "aamalTemplate": null,
-   "aamalExtra": []
-  },
-  {
    "id": 2,
    "day": 1,
    "month": 1,
    "title": "ولادة السيدة فاطمة بنت أسد (ع) - على رواية ذكرها المؤرخون",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ولادة السيدة فاطمة بنت أسد بن هاشم في مكة المكرمة قبل البعثة النبوية. زوجة أبي طالب وكافلة النبي (ص). مكان الولادة: مكة المكرمة. | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي، إعلام الورى للطبرسي",
+   "desc": "ولادة السيدة فاطمة بنت أسد بن هاشم في مكة المكرمة قبل البعثة النبوية. زوجة أبي طالب وكافلة النبي (ص). مكان الولادة: مكة المكرمة.",
    "source": "بحار الأنوار ج35، منتهى الآمال، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 3,
@@ -226,7 +219,8 @@
    "source": "بحار الأنوار ج45، الإرشاد، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 4,
@@ -239,7 +233,8 @@
    "source": "مفاتيح الجنان عن إقبال الأعمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 5,
@@ -252,7 +247,8 @@
    "source": "الإرشاد للشيخ المفيد ج2 ص68، بحار الأنوار ج44",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 6,
@@ -265,7 +261,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 7,
@@ -278,7 +275,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 18,
@@ -291,7 +289,8 @@
    "source": "الإرشاد للشيخ المفيد، اللهوف",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 8,
@@ -304,7 +303,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 9,
@@ -317,7 +317,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 10,
@@ -330,7 +331,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 161,
@@ -343,7 +345,8 @@
    "source": "الذريعة ج14، وفيات الأعيان ج4، بحار الأنوار، الغدير",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 11,
@@ -356,7 +359,8 @@
    "source": "اللهوف لابن طاووس ص48، الإرشاد ج2 ص86",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 12,
@@ -369,7 +373,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 16
   },
   {
    "id": 13,
@@ -382,7 +387,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 32
   },
   {
    "id": 14,
@@ -395,7 +401,8 @@
    "source": "المشهور بهذا الترتيب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 19
   },
   {
    "id": 32,
@@ -408,7 +415,8 @@
    "source": "الإرشاد للشيخ المفيد، اللهوف",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 15,
@@ -421,7 +429,8 @@
    "source": "بحار الأنوار ج45، مقتل الحسين للمقرم، الإرشاد ج2",
    "calendar": "hijri",
    "aamalTemplate": "ashura",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 16,
@@ -434,7 +443,8 @@
    "source": "الإرشاد للشيخ المفيد ج2 ص95، بحار الأنوار ج45 ص40، مقتل الحسين للمقرم",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 16
   },
   {
    "id": 17,
@@ -447,7 +457,8 @@
    "source": "اللهوف لابن طاووس ص48، الإرشاد ج2 ص32، بحار الأنوار ج45 ص43",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 19
   },
   {
    "id": 19,
@@ -460,7 +471,8 @@
    "source": "اللهوف لابن طاووس، بحار الأنوار ج45، مقتل الحسين",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 33
   },
   {
    "id": 20,
@@ -473,7 +485,8 @@
    "source": "اللهوف، الإرشاد ج2، بحار الأنوار ج44",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 32
   },
   {
    "id": 341,
@@ -482,11 +495,12 @@
    "title": "ولادة عقيل بن أبي طالب (ع)",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة عقيل بن أبي طالب (ع). الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة عقيل بن أبي طالب (ع). الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 22,
@@ -499,7 +513,8 @@
    "source": "نفس المهموم للقمي ص372، بحار الأنوار ج45",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 23,
@@ -509,10 +524,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى وحشة أهل البيت عليهم السلام بعد استشهاد الإمام الحسين عليه السلام وأصحابه يوم عاشوراء سنة 61هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 24,
@@ -525,7 +541,8 @@
    "source": "الدروس الشرعية",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 25,
@@ -538,7 +555,8 @@
    "source": "الإرشاد للشيخ المفيد - أصل الرحيل، والوصول حسابا",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 26,
@@ -551,7 +569,8 @@
    "source": "المناقب لابن شهرآشوب، اللهوف",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 27,
@@ -560,11 +579,12 @@
    "title": "إرسال رؤوس شهداء الطف إلى الشام (61 هـ)",
    "type": "event",
    "strength": "رواية",
-   "desc": "إرسال رؤوس شهداء الطف إلى يزيد مع زحر بن قيس. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الإرشاد للشيخ المفيد - أصل الإرسال، واليوم متداول",
+   "desc": "إرسال رؤوس شهداء الطف إلى يزيد مع زحر بن قيس. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 29,
@@ -577,7 +597,8 @@
    "source": "إعلام الورى - حسابا من رواية الأربعين يوما",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 30,
@@ -586,11 +607,12 @@
    "title": "إخراج السبايا من الكوفة إلى الشام (61 هـ)",
    "type": "event",
    "strength": "رواية",
-   "desc": "رحيل سبايا آل محمد (ص) من الكوفة إلى الشام. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "رحيل سبايا آل محمد (ص) من الكوفة إلى الشام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 98,
@@ -603,7 +625,8 @@
    "source": "رجال النجاشي ص403، الذريعة، منتهى الآمال، بحار الأنوار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 31,
@@ -616,7 +639,8 @@
    "source": "مصباح المتهجد، فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 33,
@@ -629,7 +653,8 @@
    "source": "مقاتل الطالبيين",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 36
   },
   {
    "id": 34,
@@ -642,7 +667,8 @@
    "source": "رواية تذكر وصول الرأس الشريف في أنوار المشعشعين ج2",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 35,
@@ -655,7 +681,8 @@
    "source": "كشف الغمة",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 11
   },
   {
    "id": 36,
@@ -668,7 +695,8 @@
    "source": "اللهوف ص95، بحار الأنوار ج45 ص188",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 37,
@@ -681,7 +709,8 @@
    "source": "بحار الأنوار ج32 ص420، تاريخ الطبري ج5، الغدير ج3",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 38,
@@ -694,7 +723,8 @@
    "source": "بحار الأنوار ج46 ص165، الإرشاد ج2 ص175، عمدة الطالب، مقاتل الطالبيين للأصفهاني ص86، منتهى الآمال ج2",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 36
   },
   {
    "id": 39,
@@ -703,11 +733,12 @@
    "title": "ادخل سبايا آل رسول الله في مجلس يزيد",
    "type": "event",
    "strength": "رواية",
-   "desc": "إدخال سبايا آل رسول الله (ص) في مجلس يزيد. الدخول إلى دمشق مشهور في أول صفر، واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "إدخال سبايا آل رسول الله (ص) في مجلس يزيد. الدخول إلى دمشق مشهور في أول صفر، والحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 40,
@@ -720,7 +751,8 @@
    "source": "رواية في بحار الأنوار ج45 عن المناقب لابن شهر آشوب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 25
   },
   {
    "id": 41,
@@ -733,7 +765,8 @@
    "source": "ويكي شيعة - توفيت السيدة رقية في الخامس من شهر صفر سنة 61 هـ، وفاتها في 5 صفر 61 هـ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 26
   },
   {
    "id": 42,
@@ -746,7 +779,8 @@
    "source": "بحار الأنوار ج45 ص63، إعلام الورى ص217",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 43,
@@ -759,7 +793,8 @@
    "source": "الكافي ج1 ص476، إعلام الورى للطبرسي ج2 ص21",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 9
   },
   {
    "id": 44,
@@ -772,7 +807,8 @@
    "source": "الإرشاد ج2 ص15، بحار الأنوار ج44 ص144",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 45,
@@ -785,7 +821,8 @@
    "source": "بحار الأنوار ج22 ص352، رجال الكشي ص16، اختيار معرفة الرجال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 47,
@@ -798,7 +835,8 @@
    "source": "سيرة الخوئي، معجم رجال الحديث",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 328,
@@ -807,11 +845,12 @@
    "title": "خروج سبايا الحسين من الشام",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى خروج سبايا الحسين من الشام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى خروج سبايا الحسين من الشام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 50,
@@ -824,7 +863,8 @@
    "source": "بحار الأنوار ج32 ص408، وقعة صفين لنصر بن مزاحم، الغدير ج9، منتهى الآمال، الإرشاد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 70,
@@ -837,7 +877,8 @@
    "source": "بحار الأنوار عن سعد السعود",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 51,
@@ -846,11 +887,12 @@
    "title": "غزوة الأبواء",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة الأبواء، أولى غزوات النبي محمد صلى الله عليه وآله وسلم، سنة 2هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة الأبواء، أولى غزوات النبي محمد صلى الله عليه وآله وسلم، سنة 2هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 52,
@@ -863,7 +905,8 @@
    "source": "بحار الأنوار ج44 ص199، العوالم ج17",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 26
   },
   {
    "id": 53,
@@ -873,10 +916,11 @@
    "type": "wafat",
    "strength": "رواية",
    "desc": "ذكرى شهادة محمد بن أبي بكر رضوان الله عليه في مصر سنة 38هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 54,
@@ -885,11 +929,12 @@
    "title": "ولادة سلمان المحمدي (رض) - على رواية ذكرها المؤرخون",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ولادة سلمان الفارسي في أصفهان - إيران قبل البعثة. مكان الولادة: أصفهان - جي. | المصدر الشيعي الأساسي: بحار الأنوار للمجلسي، الكافي للكليني، الإرشاد للشيخ المفيد، منتهى الآمال للقمي",
+   "desc": "ولادة سلمان الفارسي في أصفهان - إيران قبل البعثة. مكان الولادة: أصفهان - جي.",
    "source": "بحار الأنوار ج22، الكافي، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 55,
@@ -902,7 +947,8 @@
    "source": "بحار الأنوار عن تفسير القمي - حسابا",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 56,
@@ -915,7 +961,8 @@
    "source": "رواها القاضي النعمان، خلاف المشهور",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 346,
@@ -924,11 +971,12 @@
    "title": "شهادة أويس القرني",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى شهادة أويس القرني. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى شهادة أويس القرني. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 58,
@@ -941,7 +989,8 @@
    "source": "مصباح المتهجد للطوسي ص730، كامل الزيارات لابن قولويه ص324",
    "calendar": "hijri",
    "aamalTemplate": "arbaeen",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 59,
@@ -954,7 +1003,8 @@
    "source": "إقبال الأعمال لابن طاووس، بحار الأنوار ج98 ص334",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 327,
@@ -967,7 +1017,8 @@
    "source": "مصباح المتهجد للشيخ الطوسي ص730",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 61,
@@ -980,7 +1031,8 @@
    "source": "بحار الأنوار ج35 ص17، الكافي ج1 ص453، الإرشاد للمفيد ج1 ص5، منتهى الآمال ج1 ص108، إعلام الورى ص137",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 62,
@@ -993,7 +1045,8 @@
    "source": "حسابا من رواية وفاة النبي (ص) في 28 صفر",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 329,
@@ -1002,11 +1055,12 @@
    "title": "وفاة مريم بنت عمران",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة مريم بنت عمران. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة مريم بنت عمران. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 64,
@@ -1016,10 +1070,11 @@
    "type": "wafat",
    "strength": "رواية",
    "desc": "استشهاد ولدي مسلم بن عقيل. قيل مكثا في الحبس سنة، وقيل قتلا في 23 ذي الحجة سنة 62 هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 330,
@@ -1028,11 +1083,12 @@
    "title": "استشهاد النبي يحيى بن زكريا عليه السلام",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد النبي يحيى بن زكريا عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد النبي يحيى بن زكريا عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 66,
@@ -1045,7 +1101,8 @@
    "source": "الكافي ج1 ص295، بحار الأنوار ج22 ص504",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 67,
@@ -1058,7 +1115,8 @@
    "source": "الإرشاد ج2 ص15، بحار الأنوار ج44 ص144، المناقب ج4",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 69,
@@ -1071,7 +1129,8 @@
    "source": "إعلام الورى ص239، بحار الأنوار ج45",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 25
   },
   {
    "id": 71,
@@ -1084,7 +1143,8 @@
    "source": "إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 72,
@@ -1097,7 +1157,8 @@
    "source": "عيون أخبار الرضا للصدوق ج2 ص473، بحار الأنوار ج49",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 73,
@@ -1110,7 +1171,8 @@
    "source": "الكافي ج8 ص312، تفسير القمي - آية الشراء، بحار الأنوار ج19",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 74,
@@ -1123,7 +1185,8 @@
    "source": "حسابا من رواية الدفن ليلة الأربعاء",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 75,
@@ -1132,11 +1195,12 @@
    "title": "غزوة الجندل",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة الجندل (دومة الجندل) سنة 5هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة الجندل (دومة الجندل) سنة 5هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 354,
@@ -1145,11 +1209,12 @@
    "title": "صلح الإمام الحسن المجتبى عليه السلام",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى صلح الإمام الحسن المجتبى عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى صلح الإمام الحسن المجتبى عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 77,
@@ -1162,7 +1227,8 @@
    "source": "الكافي ج8، بحار الأنوار ج19 ص103، السيرة النبوية لابن هشام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 78,
@@ -1175,7 +1241,8 @@
    "source": "مسار الشيعة للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 79,
@@ -1188,7 +1255,8 @@
    "source": "ويكي شيعة - توفيت السيدة سكينة بالمدينة يوم الخميس لخمس خلون من شهر ربيع الأول سنة 117 هـ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 25
   },
   {
    "id": 80,
@@ -1201,7 +1269,8 @@
    "source": "بحار الأنوار ج15، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 28
   },
   {
    "id": 81,
@@ -1214,7 +1283,8 @@
    "source": "الكافي ج1 ص503، الإرشاد ج2 ص334، إعلام الورى ج2",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 13
   },
   {
    "id": 355,
@@ -1223,11 +1293,12 @@
    "title": "ولادة الإمام الحسن العسكري عليه السلام (على رواية)",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة الإمام الحسن العسكري عليه السلام (على رواية). الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة الإمام الحسن العسكري عليه السلام (على رواية). الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 13
   },
   {
    "id": 83,
@@ -1240,7 +1311,8 @@
    "source": "بحار الأنوار ج95 ص351، زاد المعاد للمجلسي",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 85,
@@ -1253,7 +1325,8 @@
    "source": "الكافي ج5، بحار الأنوار ج16 ص12، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 18
   },
   {
    "id": 86,
@@ -1266,7 +1339,8 @@
    "source": "بحار الأنوار ج22 ص153، الكافي، الإرشاد، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 356,
@@ -1275,11 +1349,12 @@
    "title": "وفاة عبد المطلب بن هاشم جد النبي محمد صلى الله عليه وآله وسلم",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة عبد المطلب بن هاشم جد النبي محمد صلى الله عليه وآله وسلم. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة عبد المطلب بن هاشم جد النبي محمد صلى الله عليه وآله وسلم. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 27
   },
   {
    "id": 97,
@@ -1292,7 +1367,8 @@
    "source": "بحار الأنوار عن ابن بابويه",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 331,
@@ -1301,11 +1377,12 @@
    "title": "مولد السيدة مريم بنت عمران عليها السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى مولد السيدة مريم بنت عمران عليها السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى مولد السيدة مريم بنت عمران عليها السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 347,
@@ -1314,11 +1391,12 @@
    "title": "ولادة السيدة نفيسة الحسنية",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة السيدة نفيسة الحسنية. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة السيدة نفيسة الحسنية. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 90,
@@ -1331,7 +1409,8 @@
    "source": "الكافي ج1 ص448، رواية العامة 12 ربيع الأول",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 91,
@@ -1344,7 +1423,8 @@
    "source": "مسار الشيعة للشيخ المفيد، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 93,
@@ -1357,7 +1437,8 @@
    "source": "مسار الشيعة للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 94,
@@ -1366,11 +1447,12 @@
    "title": "غزوة صفوان",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة صفوان (ويُطلق عليها أيضاً غزوة بدر الأولى) سنة 2هـ، وفي رواية أخرى وقعت في شهر جمادى الأول. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة صفوان (ويُطلق عليها أيضاً غزوة بدر الأولى) سنة 2هـ، وفي رواية أخرى وقعت في شهر جمادى الأول. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 28,
@@ -1383,7 +1465,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 95,
@@ -1396,7 +1479,8 @@
    "source": "الكافي ج3، بحار الأنوار ج19 ص34",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 96,
@@ -1409,7 +1493,8 @@
    "source": "بحار الأنوار ج22، رجال الكشي ص6، الإرشاد، منتهى الآمال، سفينة البحار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 99,
@@ -1422,7 +1507,8 @@
    "source": "مسار الشيعة للمفيد، فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": "mawlid_nabi",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 100,
@@ -1435,7 +1521,8 @@
    "source": "الكافي ج1 ص472، الإرشاد ج2 ص180، إعلام الورى ج1",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 8
   },
   {
    "id": 102,
@@ -1448,7 +1535,8 @@
    "source": "بحار الأنوار ج42، رجال الكشي ص34، سفينة البحار، مفاتيح الجنان - دعاء كميل، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 103,
@@ -1461,7 +1549,8 @@
    "source": "بحار الأنوار ج42 ص150، رجال الكشي، سفينة البحار، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 104,
@@ -1470,11 +1559,12 @@
    "title": "إهداء النبي محمد صلى الله عليه وآله وسلم أرض فدك لابنته السيدة فاطمة الزهراء عليها السلام",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى إهداء النبي محمد صلى الله عليه وآله وسلم أرض فدك لابنته السيدة فاطمة الزهراء عليها السلام، وذلك بعد فتح خيبر تقريباً، سنة 7هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى إهداء النبي محمد صلى الله عليه وآله وسلم أرض فدك لابنته السيدة فاطمة الزهراء عليها السلام، وذلك بعد فتح خيبر تقريباً، سنة 7هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 105,
@@ -1483,11 +1573,12 @@
    "title": "غزوة بني النضير",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة بني النضير سنة 4هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة بني النضير سنة 4هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 106,
@@ -1500,7 +1591,8 @@
    "source": "تاريخ قم - حسابا من رواية الإقامة 17 يوما",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 24
   },
   {
    "id": 84,
@@ -1513,7 +1605,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 107,
@@ -1526,7 +1619,8 @@
    "source": "الكافي ج5 ص568، بحار الأنوار ج43 ص92",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 108,
@@ -1536,10 +1630,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى دخول أمير المؤمنين علي بن أبي طالب عليه السلام المدينة المنورة برفقة \"الفواطم\" (فاطمة بنت أسد، وفاطمة الزهراء، وفاطمة بنت الزبير)، بُعيد هجرة النبي صلى الله عليه وآله وسلم، سنة 1هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 109,
@@ -1552,7 +1647,8 @@
    "source": "إعلام الورى - حسابا من رواية الإقامة بقباء",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 68,
@@ -1565,7 +1661,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 7
   },
   {
    "id": 110,
@@ -1578,7 +1675,8 @@
    "source": "وقائع الأيام والشهور",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 348,
@@ -1587,11 +1685,12 @@
    "title": "وفاة الصحابي الجليل بلال الحبشي",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة الصحابي الجليل بلال الحبشي. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة الصحابي الجليل بلال الحبشي. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 112,
@@ -1604,7 +1703,8 @@
    "source": "مصباح الكفعمي، الفيض الكاشاني",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 13
   },
   {
    "id": 113,
@@ -1613,11 +1713,12 @@
    "title": "ولادة السيد عبدالعظيم الحسني",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة السيد عبدالعظيم الحسني رضوان الله عليه سنة 173هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "نور الآفاق، المعتمد عند آستانة عبد العظيم",
+   "desc": "ذكرى ولادة السيد عبدالعظيم الحسني رضوان الله عليه سنة 173هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 46,
@@ -1630,7 +1731,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 114,
@@ -1643,7 +1745,8 @@
    "source": "بحار الأنوار ج15، الكافي",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 28
   },
   {
    "id": 115,
@@ -1656,7 +1759,8 @@
    "source": "المناقب لابن شهرآشوب، الإرشاد ج2",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 13
   },
   {
    "id": 116,
@@ -1669,7 +1773,8 @@
    "source": "مروج الذهب للمسعودي",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 117,
@@ -1682,7 +1787,8 @@
    "source": "مسار الشيعة للمفيد، مصباح المتهجد للطوسي",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 13
   },
   {
    "id": 118,
@@ -1695,7 +1801,8 @@
    "source": "تاريخ قم ص213، بحار الأنوار ج48",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 24
   },
   {
    "id": 119,
@@ -1708,7 +1815,8 @@
    "source": "بحار الأنوار ج15، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 29
   },
   {
    "id": 120,
@@ -1721,7 +1829,8 @@
    "source": "بحار الأنوار ج15",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 29
   },
   {
    "id": 121,
@@ -1734,7 +1843,8 @@
    "source": "بحار الأنوار ج45 ص333، تاريخ الطبري ج5",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 57,
@@ -1747,7 +1857,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 122,
@@ -1756,11 +1867,12 @@
    "title": "وفاة السيد موسى المبرقع",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة السيد موسى المبرقع بن الإمام محمد الجواد عليه السلام بمدينة قم سنة 296هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة السيد موسى المبرقع بن الإمام محمد الجواد عليه السلام بمدينة قم سنة 296هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 60,
@@ -1773,7 +1885,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 123,
@@ -1786,7 +1899,8 @@
    "source": "إعلام الورى ص217، بحار الأنوار ج45 ص62، العوالم ج11",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 17
   },
   {
    "id": 124,
@@ -1795,11 +1909,12 @@
    "title": "استشهاد جعفر الطيار عليه السلام وغزوة مؤتة",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد جعفر بن أبي طالب الطيار عليه السلام في غزوة مؤتة سنة 8هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد جعفر بن أبي طالب الطيار عليه السلام في غزوة مؤتة سنة 8هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 31
   },
   {
    "id": 332,
@@ -1808,11 +1923,12 @@
    "title": "وفاة نبي الله شعيب",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة نبي الله شعيب. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة نبي الله شعيب. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 126,
@@ -1825,7 +1941,8 @@
    "source": "بحار الأنوار ج32، تاريخ الطبري ج4، الإرشاد ج1",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 129,
@@ -1838,7 +1955,8 @@
    "source": "رواية أخرى في كشف الغمة للإربلي ج2 ص76",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 349,
@@ -1847,11 +1965,12 @@
    "title": "وفاة سيدنا عبدالله بن عبد المطلب والد رسول الله",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة سيدنا عبدالله بن عبد المطلب والد رسول الله. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة سيدنا عبدالله بن عبد المطلب والد رسول الله. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 28
   },
   {
    "id": 131,
@@ -1864,7 +1983,8 @@
    "source": "بحار الأنوار ج43 ص158، الكافي ج1 ص458، المناقب ج3",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 132,
@@ -1873,11 +1993,12 @@
    "title": "استشهاد إبراهيم الأشتر",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد إبراهيم بن مالك الأشتر سنة 71هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد إبراهيم بن مالك الأشتر سنة 71هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 134,
@@ -1890,7 +2011,8 @@
    "source": "مسار الشيعة للمفيد، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 138,
@@ -1899,11 +2021,12 @@
    "title": "غزوة ذات الرقاع",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة ذات الرقاع سنة 4هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة ذات الرقاع سنة 4هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 350,
@@ -1912,11 +2035,12 @@
    "title": "شهادة زيد بن صوحان",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى شهادة زيد بن صوحان. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى شهادة زيد بن صوحان. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 140,
@@ -1929,7 +2053,8 @@
    "source": "ذكرها المسعودي، خلاف المشهور 20 رمضان",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 141,
@@ -1938,11 +2063,12 @@
    "title": "وفاة القاسم بن الإمام الكاظم عليه السلام",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة القاسم بن الإمام موسى الكاظم عليه السلام سنة 189هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة القاسم بن الإمام موسى الكاظم عليه السلام سنة 189هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 142,
@@ -1955,7 +2081,8 @@
    "source": "مرآة العقول عن ابن إسحاق - حسابا من رواية العمر",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 27
   },
   {
    "id": 333,
@@ -1964,11 +2091,12 @@
    "title": "ولادة نبي الله إسماعيل",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة نبي الله إسماعيل. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة نبي الله إسماعيل. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 144,
@@ -1981,7 +2109,8 @@
    "source": "دلائل الإمامة، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 146,
@@ -1994,7 +2123,8 @@
    "source": "رواية في سفينة البحار ج5، خلاف المشهور 13 جمادى الثانية",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 21
   },
   {
    "id": 147,
@@ -2007,7 +2137,8 @@
    "source": "عمدة الطالب، بحار الأنوار ج45، سفينة البحار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 21
   },
   {
    "id": 149,
@@ -2020,7 +2151,8 @@
    "source": "رواية متأخرة في أنوار المشعشعين",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 21
   },
   {
    "id": 151,
@@ -2030,10 +2162,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى هدم الكعبة المشرفة على يد الحجاج بن يوسف الثقفي سنة 73هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 357,
@@ -2042,11 +2175,12 @@
    "title": "وقعة الجمل",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى وقعة الجمل. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وقعة الجمل. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 152,
@@ -2056,10 +2190,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى زواج والدَي النبي محمد صلى الله عليه وآله وسلم، عبدالله بن عبدالمطلب وآمنة بنت وهب، قبل الهجرة النبوية بعشرات السنين. السنة الهجرية الدقيقة غير مؤكدة عندنا حالياً بسبب اختلاف المصادر.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 153,
@@ -2072,7 +2207,8 @@
    "source": "مسار الشيعة للمفيد، دلائل الإمامة",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 154,
@@ -2081,11 +2217,12 @@
    "title": "وفاة السيدة أم كلثوم بنت أمير المؤمنين",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة السيدة أم كلثوم بنت أمير المؤمنين علي بن أبي طالب عليه السلام سنة 61هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة السيدة أم كلثوم بنت أمير المؤمنين علي بن أبي طالب عليه السلام سنة 61هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 334,
@@ -2094,11 +2231,12 @@
    "title": "ولادة نبي الله يعقوب",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة نبي الله يعقوب. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة نبي الله يعقوب. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 156,
@@ -2107,11 +2245,12 @@
    "title": "استشهاد السيد علي بن الإمام الباقر",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد السيد علي بن الإمام محمد الباقر عليه السلام سنة 116هـ، في أردهال بمدينة كاشان. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد السيد علي بن الإمام محمد الباقر عليه السلام سنة 116هـ، في أردهال بمدينة كاشان. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 36
   },
   {
    "id": 157,
@@ -2120,11 +2259,12 @@
    "title": "وفاة السيد محمد بن الإمام الهادي",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة السيد محمد بن الإمام علي الهادي عليه السلام، الملقّب بـ\"سبع الدجيل\"، سنة 252هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة السيد محمد بن الإمام علي الهادي عليه السلام، الملقّب بـ\"سبع الدجيل\"، سنة 252هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 158,
@@ -2137,7 +2277,8 @@
    "source": "الإرشاد ج2 ص165، إعلام الورى ج1، الكافي ج1",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 7
   },
   {
    "id": 162,
@@ -2150,7 +2291,8 @@
    "source": "الإرشاد ج2 ص297، بحار الأنوار ج50 ص115",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 12
   },
   {
    "id": 163,
@@ -2163,20 +2305,8 @@
    "source": "الإرشاد ج2، بحار الأنوار ج50، كشف الغمة ج2",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
-  },
-  {
-   "id": 164,
-   "day": 7,
-   "month": 7,
-   "title": "إيمان سيدنا أبي طالب (ع)",
-   "type": "event",
-   "strength": "رواية",
-   "desc": "إيمان سيدنا أبي طالب (ع) ونصرته للنبي (ص)، مؤمن قريش وحامي الإسلام.",
-   "source": "بحار الأنوار ج35، الغدير للأميني ج7، إيمان أبي طالب للشيخ المفيد",
-   "calendar": "hijri",
-   "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 12
   },
   {
    "id": 358,
@@ -2185,11 +2315,12 @@
    "title": "ولادة نبي الله عيسى بن مريم عليه السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة نبي الله عيسى بن مريم عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة نبي الله عيسى بن مريم عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 166,
@@ -2202,7 +2333,8 @@
    "source": "حسابا من رواية أن عمره ستة أشهر",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 33
   },
   {
    "id": 167,
@@ -2215,7 +2347,8 @@
    "source": "مصباح المتهجد للطوسي",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 11
   },
   {
    "id": 168,
@@ -2228,7 +2361,8 @@
    "source": "بحار الأنوار ج44 ص334، مقاتل الطالبيين ص54",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 169,
@@ -2241,7 +2375,8 @@
    "source": "أمالي الشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 170,
@@ -2259,7 +2394,8 @@
      "title": "الصيام، وهو من أيام البيض",
      "source": "إقبال الأعمال، مفاتيح الجنان - أعمال أيام البيض"
     }
-   ]
+   ],
+   "ownerGroupId": 3
   },
   {
    "id": 171,
@@ -2272,7 +2408,8 @@
    "source": "بحار الأنوار ج45 ص162، إعلام الورى ص256، أخبار الزينبات للعبيدلي",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 17
   },
   {
    "id": 172,
@@ -2285,7 +2422,8 @@
    "source": "بحار الأنوار ج45 ص138، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 173,
@@ -2298,7 +2436,8 @@
    "source": "بحار الأنوار ج32 ص370، الغدير ج9، تاريخ الطبري، منتهى الآمال، نهج البلاغة",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 174,
@@ -2311,7 +2450,8 @@
    "source": "إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 8
   },
   {
    "id": 175,
@@ -2324,7 +2464,8 @@
    "source": "مسار الشيعة للشيخ المفيد، إقبال الأعمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 353,
@@ -2333,11 +2474,12 @@
    "title": "استشهاد مالك الأشتر النخعي",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد مالك الأشتر النخعي. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد مالك الأشتر النخعي. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 177,
@@ -2350,7 +2492,8 @@
    "source": "الكافي ج6، بحار الأنوار ج22 ص155",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 179,
@@ -2363,7 +2506,8 @@
    "source": "بحار الأنوار ج21 ص194، السيرة النبوية لابن هشام ج4، تفسير القمي",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 180,
@@ -2376,7 +2520,8 @@
    "source": "بحار الأنوار ج22، الإرشاد، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 31
   },
   {
    "id": 181,
@@ -2389,7 +2534,8 @@
    "source": "رجال النجاشي، مقدمة الكافي، الذريعة",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 351,
@@ -2398,11 +2544,12 @@
    "title": "ولادة السيدة سكينة بنت الحسين عليها السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة السيدة سكينة بنت الحسين عليها السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة السيدة سكينة بنت الحسين عليها السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 25
   },
   {
    "id": 183,
@@ -2415,7 +2562,8 @@
    "source": "بحار الأنوار ج21 ص10، السيرة النبوية لابن هشام، الكافي ج8",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 185,
@@ -2433,7 +2581,8 @@
      "title": "زيارة الإمام الكاظم (ع) في الكاظمية بزيارته المخصوصة",
      "source": "مفاتيح الجنان - زيارة الإمام الكاظم (ع)"
     }
-   ]
+   ],
+   "ownerGroupId": 9
   },
   {
    "id": 186,
@@ -2446,7 +2595,8 @@
    "source": "الإرشاد ج2، بحار الأنوار ج46، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 36
   },
   {
    "id": 187,
@@ -2459,7 +2609,8 @@
    "source": "الكافي ج1 ص448، بحار الأنوار ج35، السيرة الحلبية",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 22
   },
   {
    "id": 189,
@@ -2472,7 +2623,8 @@
    "source": "الكافي ج1 ص446، بحار الأنوار ج18 ص205، تفسير القمي ج2",
    "calendar": "hijri",
    "aamalTemplate": "mabaath",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 190,
@@ -2485,7 +2637,8 @@
    "source": "الكافي ج1 ص442، بحار الأنوار ج18 ص289، تفسير القمي",
    "calendar": "hijri",
    "aamalTemplate": "mabaath",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 191,
@@ -2498,7 +2651,8 @@
    "source": "رواية في المناقب لابن شهر آشوب ج1 ص125",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 22
   },
   {
    "id": 192,
@@ -2511,7 +2665,8 @@
    "source": "الإرشاد للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 193,
@@ -2524,7 +2679,8 @@
    "source": "بحار الأنوار ج35 ص60، إعلام الورى ص44، السيرة الحلبية",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 22
   },
   {
    "id": 194,
@@ -2537,7 +2693,8 @@
    "source": "بحار الأنوار - حسابا من آخر يوم من رجب",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 160,
@@ -2550,7 +2707,8 @@
    "source": "بحار الأنوار ج44 ص122، تاريخ الطبري ج5، الإرشاد ج1، سفينة البحار ج2، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 196,
@@ -2563,7 +2721,8 @@
    "source": "رواية في إقبال الأعمال للسيد ابن طاووس ج3",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 17
   },
   {
    "id": 197,
@@ -2576,7 +2735,8 @@
    "source": "بحار الأنوار ج33 ص500، الغدير ج9، رجال الكشي ص71، نهج البلاغة - رسالة مالك، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 198,
@@ -2589,7 +2749,8 @@
    "source": "رواية في بحار الأنوار ج45 نقلاً عن الطراز المذهب",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 17
   },
   {
    "id": 199,
@@ -2598,11 +2759,12 @@
    "title": "فرض صوم شهر رمضان المبارك",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى فرض صوم شهر رمضان المبارك سنة 2هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "وقائع الأيام لعباس القمي",
+   "desc": "ذكرى فرض صوم شهر رمضان المبارك سنة 2هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 218,
@@ -2615,7 +2777,8 @@
    "source": "بحار الأنوار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 200,
@@ -2633,7 +2796,8 @@
      "title": "قراءة دعاء يوم مولد الإمام الحسين (ع)",
      "source": "مفاتيح الجنان - أعمال شهر شعبان"
     }
-   ]
+   ],
+   "ownerGroupId": 5
   },
   {
    "id": 201,
@@ -2651,7 +2815,8 @@
      "title": "قراءة دعاء يوم مولد الإمام الحسين (ع)",
      "source": "مفاتيح الجنان - أعمال شهر شعبان"
     }
-   ]
+   ],
+   "ownerGroupId": 5
   },
   {
    "id": 202,
@@ -2664,7 +2829,8 @@
    "source": "أنيس الشيعة نقلا عن المقرّم",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 16
   },
   {
    "id": 203,
@@ -2677,7 +2843,8 @@
    "source": "الكافي ج1 ص466، الإرشاد ج2 ص137",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 204,
@@ -2690,7 +2857,8 @@
    "source": "عمدة الطالب، بحار الأنوار ج45، سفينة البحار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 21
   },
   {
    "id": 205,
@@ -2703,7 +2871,8 @@
    "source": "الإرشاد للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 206,
@@ -2712,11 +2881,12 @@
    "title": "غزوة بني سعد",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة بني سعد سنة 6هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة بني سعد سنة 6هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 207,
@@ -2729,7 +2899,8 @@
    "source": "الإرشاد ج2، بحار الأنوار ج44، اللهوف",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 32
   },
   {
    "id": 208,
@@ -2742,7 +2913,8 @@
    "source": "رواية في إقبال الأعمال للسيد ابن طاووس ج3 ص302",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 26
   },
   {
    "id": 322,
@@ -2755,7 +2927,8 @@
    "source": "إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 6
   },
   {
    "id": 209,
@@ -2768,7 +2941,8 @@
    "source": "بحار الأنوار ج15، الكافي",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 27
   },
   {
    "id": 210,
@@ -2781,7 +2955,8 @@
    "source": "أنيس الشيعة نقلا عن المقرّم",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 19
   },
   {
    "id": 211,
@@ -2794,7 +2969,8 @@
    "source": "مصباح المتهجد ص829، إقبال الأعمال ج3 ص301، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "nisf_shaban",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 14
   },
   {
    "id": 352,
@@ -2803,11 +2979,12 @@
    "title": "ولادة القاسم بن الإمام الحسن عليه السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة القاسم بن الإمام الحسن عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة القاسم بن الإمام الحسن عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 32
   },
   {
    "id": 213,
@@ -2820,7 +2997,8 @@
    "source": "الكافي ج1 ص514، كمال الدين للصدوق ص425، الغيبة للطوسي",
    "calendar": "hijri",
    "aamalTemplate": "nisf_shaban",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 14
   },
   {
    "id": 214,
@@ -2833,7 +3011,8 @@
    "source": "بحار الأنوار ج42، إعلام الورى، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 215,
@@ -2846,7 +3025,8 @@
    "source": "الذريعة ج17، رجال النجاشي ص377، بحار الأنوار ج1، مقدمة الكافي",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 216,
@@ -2859,7 +3039,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 14
   },
   {
    "id": 217,
@@ -2872,7 +3053,8 @@
    "source": "ويكي شيعة - الولادة 57 هـ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 26
   },
   {
    "id": 219,
@@ -2885,7 +3067,8 @@
    "source": "رواية في إقبال الأعمال، خلاف المشهور في رمضان",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 220,
@@ -2898,7 +3081,8 @@
    "source": "بحار الأنوار ج22، الإصابة ج1، منتهى الآمال، سفينة البحار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 252,
@@ -2911,7 +3095,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 221,
@@ -2924,7 +3109,8 @@
    "source": "منتهى الآمال، رجال النجاشي ص389، الذريعة، بحار الأنوار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 335,
@@ -2933,11 +3119,12 @@
    "title": "مولد نبي الله يعقوب عليه السلام - رواية",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى مولد نبي الله يعقوب عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى مولد نبي الله يعقوب عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 223,
@@ -2946,11 +3133,12 @@
    "title": "وفاة نفيسة الحسنية بمصر",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة نفيسة الحسنية بمصر سنة 208هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة نفيسة الحسنية بمصر سنة 208هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 224,
@@ -2959,11 +3147,12 @@
    "title": "وفاة النائب الأول للإمام المهدي عثمان بن سعيد العمري",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة عثمان بن سعيد العمري رضوان الله عليه، النائب الأول للإمام المهدي عجّل الله فرجه، سنة 267هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة عثمان بن سعيد العمري رضوان الله عليه، النائب الأول للإمام المهدي عجّل الله فرجه، سنة 267هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 14
   },
   {
    "id": 225,
@@ -2972,11 +3161,12 @@
    "title": "نزول صحف نبي الله إبراهيم عليه السلام",
    "type": "event",
    "strength": "مشهورة",
-   "desc": "ذكرى نزول صحف النبي إبراهيم عليه السلام. حدث سابق للتاريخ الهجري بقرون، ولا يوجد له تاريخ بالسنة الهجرية.",
+   "desc": "ذكرى نزول صحف النبي إبراهيم عليه السلام.",
    "source": "الكافي ج2 ص629",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 227,
@@ -2989,7 +3179,8 @@
    "source": "رواية في تاريخ اليعقوبي ج2 ص179",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 228,
@@ -2998,11 +3189,12 @@
    "title": "نزول التوراة على نبي الله موسى عليه السلام",
    "type": "event",
    "strength": "مشهورة",
-   "desc": "ذكرى نزول التوراة على النبي موسى عليه السلام. حدث سابق للتاريخ الهجري بقرون، ولا يوجد له تاريخ بالسنة الهجرية.",
+   "desc": "ذكرى نزول التوراة على النبي موسى عليه السلام.",
    "source": "الكافي ج2 ص629",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 233,
@@ -3015,7 +3207,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 229,
@@ -3025,10 +3218,11 @@
    "type": "wafat",
    "strength": "رواية",
    "desc": "ذكرى وفاة أبي طالب عليه السلام، مؤمن قريش، عم النبي صلى الله عليه وآله وسلم وكافله وحاميه، سنة 3 قبل الهجرة النبوية، وفق إحدى الروايات.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 22
   },
   {
    "id": 230,
@@ -3037,11 +3231,12 @@
    "title": "خروج النبي الأكرم صلى الله عليه وآله وسلم إلى بدر",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى خروج النبي محمد صلى الله عليه وآله وسلم إلى غزوة بدر سنة 2هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى خروج النبي محمد صلى الله عليه وآله وسلم إلى غزوة بدر سنة 2هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 340,
@@ -3050,11 +3245,12 @@
    "title": "مولد نبي الله يحيى عليه السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى مولد نبي الله يحيى عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى مولد نبي الله يحيى عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 232,
@@ -3067,7 +3263,8 @@
    "source": "الكافي ج1، بحار الأنوار ج19 ص20، إعلام الورى ص123",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 18
   },
   {
    "id": 234,
@@ -3080,7 +3277,8 @@
    "source": "إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 235,
@@ -3093,7 +3291,8 @@
    "source": "الكافي ج8، بحار الأنوار ج19 ص123، السيرة النبوية",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 226,
@@ -3102,11 +3301,12 @@
    "title": "نزول إنجيل نبي الله عيسى عليه السلام",
    "type": "event",
    "strength": "مشهورة",
-   "desc": "ذكرى نزول الإنجيل على النبي عيسى عليه السلام. حدث سابق للتاريخ الهجري بقرون، ولا يوجد له تاريخ بالسنة الهجرية.",
+   "desc": "ذكرى نزول الإنجيل على النبي عيسى عليه السلام.",
    "source": "الكافي ج2 ص629",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 236,
@@ -3119,7 +3319,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 237,
@@ -3128,11 +3329,12 @@
    "title": "استشهاد المختار الثقفي",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى استشهاد المختار بن أبي عبيد الثقفي سنة 67هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى استشهاد المختار بن أبي عبيد الثقفي سنة 67هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 238,
@@ -3145,7 +3347,8 @@
    "source": "الكافي ج1 ص461، الإرشاد ج2 ص5، بحار الأنوار ج43 ص256",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 4
   },
   {
    "id": 239,
@@ -3154,11 +3357,12 @@
    "title": "مغادرة مسلم بن عقيل عليه السلام مكة إلى الكوفة",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى مغادرة مسلم بن عقيل عليه السلام مكة متوجهاً إلى الكوفة سنة 60هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "مروج الذهب للمسعودي",
+   "desc": "ذكرى مغادرة مسلم بن عقيل عليه السلام مكة متوجهاً إلى الكوفة سنة 60هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 250,
@@ -3171,7 +3375,8 @@
    "source": "مسار الشيعة",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 11
   },
   {
    "id": 240,
@@ -3184,7 +3389,8 @@
    "source": "الكافي ج5، بحار الأنوار ج19 ص251، السيرة النبوية",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 241,
@@ -3193,11 +3399,12 @@
    "title": "نزول الزبور على نبي الله داود عليه السلام",
    "type": "event",
    "strength": "مشهورة",
-   "desc": "ذكرى نزول الزبور على النبي داود عليه السلام. حدث سابق للتاريخ الهجري بقرون، ولا يوجد له تاريخ بالسنة الهجرية.",
+   "desc": "ذكرى نزول الزبور على النبي داود عليه السلام.",
    "source": "الكافي ج2 ص629",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 242,
@@ -3210,7 +3417,8 @@
    "source": "الإرشاد ج1 ص16، بحار الأنوار ج42 ص281، الكافي",
    "calendar": "hijri",
    "aamalTemplate": "laylat_qadr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 243,
@@ -3223,7 +3431,8 @@
    "source": "الإرشاد للشيخ المفيد، الكافي",
    "calendar": "hijri",
    "aamalTemplate": "laylat_qadr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 244,
@@ -3236,7 +3445,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 245,
@@ -3249,7 +3459,8 @@
    "source": "بحار الأنوار ج21 ص95، السيرة النبوية لابن هشام ج4",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 246,
@@ -3262,7 +3473,8 @@
    "source": "الإرشاد للشيخ المفيد - حسابا بين الضربة والوفاة",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 247,
@@ -3275,7 +3487,8 @@
    "source": "الإرشاد ج1 ص17، بحار الأنوار ج42 ص282، الكافي ج1",
    "calendar": "hijri",
    "aamalTemplate": "laylat_qadr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 248,
@@ -3288,7 +3501,8 @@
    "source": "الكافي ج4 ص156، بحار الأنوار ج94 ص10، إقبال الأعمال ج1 ص268، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "laylat_qadr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 251,
@@ -3301,7 +3515,8 @@
    "source": "الكافي ج4 ص156، بحار الأنوار ج94 ص10، إقبال الأعمال ج1",
    "calendar": "hijri",
    "aamalTemplate": "laylat_qadr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 253,
@@ -3314,7 +3529,8 @@
    "source": "الكافي ج2 ص629",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 337,
@@ -3323,11 +3539,12 @@
    "title": "ولادة النبي سليمان بن داوود عليه السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة النبي سليمان بن داوود عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة النبي سليمان بن داوود عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 342,
@@ -3336,11 +3553,12 @@
    "title": "نزول الصحف على نبي الله إدريس عليه السلام",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى نزول الصحف على نبي الله إدريس عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى نزول الصحف على نبي الله إدريس عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 249,
@@ -3353,7 +3571,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 256,
@@ -3366,7 +3585,8 @@
    "source": "الذريعة، روضات الجنات ج2، بحار الأنوار، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 343,
@@ -3375,11 +3595,12 @@
    "title": "نزول الصحف على أبو البشر آدم عليه السلام",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى نزول الصحف على أبو البشر آدم عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى نزول الصحف على أبو البشر آدم عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 258,
@@ -3392,7 +3613,8 @@
    "source": "الكافي ج4 ص166، من لا يحضره الفقيه ج1، وسائل الشيعة ج7",
    "calendar": "hijri",
    "aamalTemplate": "fitr",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 259,
@@ -3401,11 +3623,12 @@
    "title": "معركة قرقرة الكدر",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى معركة قرقرة الكدر سنة 2هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى معركة قرقرة الكدر سنة 2هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 260,
@@ -3418,7 +3641,8 @@
    "source": "بحار الأنوار ج21 ص152، السيرة النبوية",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 261,
@@ -3431,7 +3655,8 @@
    "source": "الإرشاد ج2 ص60، اللهوف ص37، بحار الأنوار ج44 ص352",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 262,
@@ -3444,7 +3669,8 @@
    "source": "رواية في تاريخ اليعقوبي ج2، المشهور أنها في شوال سنة 5 هـ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 263,
@@ -3454,10 +3680,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى غزوة حنين سنة 8هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 264,
@@ -3470,7 +3697,8 @@
    "source": "بحار الأنوار ج20 ص54، السيرة النبوية، الإرشاد ج1 ص68",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 30
   },
   {
    "id": 265,
@@ -3483,7 +3711,8 @@
    "source": "كشف الارتياب للمحقق الأميني، تاريخ الوهابيين",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 266,
@@ -3496,7 +3725,8 @@
    "source": "بحار الأنوار ج15، الكافي، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 27
   },
   {
    "id": 324,
@@ -3509,7 +3739,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 267,
@@ -3522,7 +3753,8 @@
    "source": "بحار الأنوار ج20 ص54، السيرة النبوية، الإرشاد ج1",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 30
   },
   {
    "id": 268,
@@ -3535,7 +3767,8 @@
    "source": "إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 269,
@@ -3544,11 +3777,12 @@
    "title": "وفاة السيد عبدالعظيم الحسني",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة السيد عبدالعظيم الحسني رضوان الله عليه سنة 252هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "نور الآفاق، المعتمد عند آستانة عبد العظيم",
+   "desc": "ذكرى وفاة السيد عبدالعظيم الحسني رضوان الله عليه سنة 252هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 323,
@@ -3561,7 +3795,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 270,
@@ -3574,7 +3809,8 @@
    "source": "بحار الأنوار - حسابا من غد يوم أحد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 271,
@@ -3583,11 +3819,12 @@
    "title": "غزوة الخندق (الأحزاب)",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة الخندق، وتُسمّى أيضاً غزوة الأحزاب، وقعت في شوال من السنة الخامسة للهجرة، وفيها قُتل عمرو بن عبد ود على يد أمير المؤمنين علي عليه السلام. الشهر ثابت بالمصادر واليوم متداول. وفي سنة الغزوة خلاف.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة الخندق، وتُسمّى أيضاً غزوة الأحزاب، وقعت في شوال من السنة الخامسة للهجرة، وفيها قُتل عمرو بن عبد ود على يد أمير المؤمنين علي عليه السلام. الحدث متداول في هذا التاريخ. وفي سنة الغزوة خلاف.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 336,
@@ -3596,11 +3833,12 @@
    "title": "وفاة نبي الله يعقوب عليه السلام - رواية",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة نبي الله يعقوب عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة نبي الله يعقوب عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 273,
@@ -3613,7 +3851,8 @@
    "source": "مفاتيح الجنان على بعض الأقوال",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 8
   },
   {
    "id": 274,
@@ -3626,7 +3865,8 @@
    "source": "بحار الأنوار ج48 ص316، مستدرك سفينة البحار ج8",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 24
   },
   {
    "id": 344,
@@ -3635,11 +3875,12 @@
    "title": "رفع إبراهيم وإسماعيل عليهما السلام القواعد من البيت",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى رفع إبراهيم وإسماعيل عليهما السلام القواعد من البيت. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى رفع إبراهيم وإسماعيل عليهما السلام القواعد من البيت. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 345,
@@ -3648,11 +3889,12 @@
    "title": "فلق البحر لنبي الله موسى ونجاته من فرعون",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى فلق البحر لنبي الله موسى ونجاته من فرعون. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى فلق البحر لنبي الله موسى ونجاته من فرعون. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 278,
@@ -3665,7 +3907,8 @@
    "source": "رواية في عيون أخبار الرضا ج1 ص25، خلاف المشهور 11 ذو القعدة",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 275,
@@ -3678,7 +3921,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 279,
@@ -3691,7 +3935,8 @@
    "source": "عيون أخبار الرضا ج1 ص25، الكافي ج1، الإرشاد ج2",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 280,
@@ -3700,11 +3945,12 @@
    "title": "صلح الحديبية",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى صلح الحديبية سنة 6هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى صلح الحديبية سنة 6هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 281,
@@ -3714,10 +3960,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى نقل الإمام موسى الكاظم عليه السلام من المدينة المنورة وحبسه، سنة 179هـ على أحد الأقوال.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 9
   },
   {
    "id": 338,
@@ -3726,11 +3973,12 @@
    "title": "مولد نبي الله إسحاق عليه السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى مولد نبي الله إسحاق عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى مولد نبي الله إسحاق عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 283,
@@ -3743,7 +3991,8 @@
    "source": "رواية في دلائل الإمامة، خلاف المشهور 17 صفر وآخر ذو القعدة",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 10
   },
   {
    "id": 285,
@@ -3752,11 +4001,12 @@
    "title": "غزوة بني قريظة",
    "type": "event",
    "strength": "رواية",
-   "desc": "ذكرى غزوة بني قريظة سنة 4هـ. الشهر ثابت بالمصادر واليوم متداول.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى غزوة بني قريظة سنة 4هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 286,
@@ -3769,7 +4019,8 @@
    "source": "إقبال الأعمال ج2 ص470، بحار الأنوار ج56 ص88، وسائل الشيعة ج8",
    "calendar": "hijri",
    "aamalTemplate": "dahw",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 287,
@@ -3779,10 +4030,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى خروج النبي صلى الله عليه وآله وسلم إلى مكة لحجة الوداع",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 288,
@@ -3791,11 +4043,12 @@
    "title": "وفاة أبي ذر الغفاري",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة الصحابي الجليل أبي ذر الغفاري رضوان الله عليه بمنطقة الربذة سنة 32هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة الصحابي الجليل أبي ذر الغفاري رضوان الله عليه بمنطقة الربذة سنة 32هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 289,
@@ -3808,7 +4061,8 @@
    "source": "آخر ذي القعدة - الكافي",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 11
   },
   {
    "id": 284,
@@ -3821,7 +4075,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 11
   },
   {
    "id": 290,
@@ -3834,7 +4089,8 @@
    "source": "الكافي ج5 ص568، بحار الأنوار ج43 ص92، المناقب ج3 ص347",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 2
   },
   {
    "id": 291,
@@ -3847,7 +4103,8 @@
    "source": "بحار الأنوار ج22 ص150، الكافي ج1، الإرشاد، السيرة النبوية، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 292,
@@ -3860,7 +4117,8 @@
    "source": "مصباح المتهجد للشيخ الطوسي",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 38
   },
   {
    "id": 293,
@@ -3873,7 +4131,8 @@
    "source": "رجال النجاشي ص399، الذريعة، بحار الأنوار، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 37
   },
   {
    "id": 294,
@@ -3883,10 +4142,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى دخول النبي محمد صلى الله عليه وآله وسلم مكة المكرمة لحجة الوداع سنة 10هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 1
   },
   {
    "id": 296,
@@ -3896,10 +4156,11 @@
    "type": "event",
    "strength": "رواية",
    "desc": "ذكرى غزوة السويق سنة 2هـ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 23
   },
   {
    "id": 325,
@@ -3912,7 +4173,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 297,
@@ -3925,7 +4187,8 @@
    "source": "الدروس الشرعية، فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": "shahada_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 7
   },
   {
    "id": 298,
@@ -3938,7 +4201,8 @@
    "source": "اللهوف ص67، الإرشاد ج2 ص67، بحار الأنوار ج44 ص368",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 5
   },
   {
    "id": 299,
@@ -3951,7 +4215,8 @@
    "source": "مقاتل الطالبيين",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 300,
@@ -3964,7 +4229,8 @@
    "source": "إقبال الأعمال ج2 ص61، مفاتيح الجنان ص449، بحار الأنوار ج94",
    "calendar": "hijri",
    "aamalTemplate": "arafah",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 301,
@@ -3977,7 +4243,8 @@
    "source": "الإرشاد ج2 ص62، تاريخ الطبري ج5، بحار الأنوار ج44 ص355",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 302,
@@ -3990,7 +4257,8 @@
    "source": "مقتل الطالبيين للأصفهاني، بحار الأنوار ج44 ص349، اللهوف ص58",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 20
   },
   {
    "id": 303,
@@ -3999,11 +4267,12 @@
    "title": "استشهاد هانئ بن عروة رضي الله عنه",
    "type": "wafat",
    "strength": "مشهورة",
-   "desc": "ذكرى استشهاد هانئ بن عروة رضي الله عنه سنة 60هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "مقاتل الطالبيين، الإرشاد",
+   "desc": "ذكرى استشهاد هانئ بن عروة رضي الله عنه سنة 60هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 304,
@@ -4016,7 +4285,8 @@
    "source": "الكافي ج4 ص207، من لا يحضره الفقيه ج2، وسائل الشيعة ج14",
    "calendar": "hijri",
    "aamalTemplate": "adha",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 305,
@@ -4029,7 +4299,8 @@
    "source": "الكافي، مسار الشيعة للشيخ المفيد",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 306,
@@ -4042,7 +4313,8 @@
    "source": "بحار الأنوار",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 307,
@@ -4055,7 +4327,8 @@
    "source": "رواية ليوم التصدق في بحار الأنوار ج35 ص183",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 339,
@@ -4064,11 +4337,12 @@
    "title": "وفاة هاجر عليها السلام",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة هاجر عليها السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة هاجر عليها السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 309,
@@ -4081,7 +4355,8 @@
    "source": "الكافي",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 12
   },
   {
    "id": 310,
@@ -4094,7 +4369,8 @@
    "source": "الكافي ج1 ص295، الغدير للأميني ج1، بحار الأنوار ج37 ص148",
    "calendar": "hijri",
    "aamalTemplate": "ghadir",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 312,
@@ -4107,7 +4383,8 @@
    "source": "الغدير للأميني ج1، بحار الأنوار ج37 ص170",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 313,
@@ -4120,7 +4397,8 @@
    "source": "بحار الأنوار ج22 ص414، اختيار معرفة الرجال ص14، رجال الكشي، الغدير ج8، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 359,
@@ -4129,11 +4407,12 @@
    "title": "ولادة الإمام موسى الكاظم عليه السلام",
    "type": "wilada",
    "strength": "رواية",
-   "desc": "ذكرى ولادة الإمام موسى الكاظم عليه السلام. الحدث متداول بهذا التاريخ.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى ولادة الإمام موسى الكاظم عليه السلام. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 9
   },
   {
    "id": 315,
@@ -4146,7 +4425,8 @@
    "source": "بحار الأنوار ج42 ص132، اختيار معرفة الرجال ص78، سفينة البحار، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 35
   },
   {
    "id": 316,
@@ -4159,7 +4439,8 @@
    "source": "بحار الأنوار ج21 ص279 و ج35 ص257، الكافي ج1 ص422 و ص187، تفسير الميزان ج3، الإرشاد ج1 ص77، إعلام الورى، تفسير القمي ج1 ص341",
    "calendar": "hijri",
    "aamalTemplate": "mubahala",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 317,
@@ -4172,7 +4453,8 @@
    "source": "الكافي ج1 ص422، بحار الأنوار ج35 ص183، تفسير القمي - آية الولاية",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 3
   },
   {
    "id": 318,
@@ -4185,7 +4467,8 @@
    "source": "الكافي ج1 وج2، بحار الأنوار ج35 ص245، تفسير القمي، شواهد التنزيل ج2، تفسير الميزان ج20، الإرشاد، إعلام الورى",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 319,
@@ -4198,7 +4481,8 @@
    "source": "بحار الأنوار ج46 ص185، مقاتل الطالبيين ص143، منتهى الآمال",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 36
   },
   {
    "id": 311,
@@ -4211,7 +4495,8 @@
    "source": "مسار الشيعة، فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 295,
@@ -4224,7 +4509,8 @@
    "source": "مسار الشيعة",
    "calendar": "hijri",
    "aamalTemplate": "milad_khas",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 12
   },
   {
    "id": 320,
@@ -4233,11 +4519,12 @@
    "title": "وفاة علي بن الإمام جعفر الصادق عليه السلام",
    "type": "wafat",
    "strength": "رواية",
-   "desc": "ذكرى وفاة علي بن الإمام جعفر الصادق عليه السلام سنة 210هـ. اليوم متداول، ولم يرد بنص قديم.",
-   "source": "الحدث متداول بهذا التاريخ",
+   "desc": "ذكرى وفاة علي بن الإمام جعفر الصادق عليه السلام سنة 210هـ. الحدث متداول في هذا التاريخ.",
+   "source": "الحدث متداول في هذا التاريخ",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 34
   },
   {
    "id": 321,
@@ -4250,7 +4537,8 @@
    "source": "حسابا من رواية لليلتين بقيتا من ذي الحجة",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 326,
@@ -4263,7 +4551,8 @@
    "source": "فيض العلام",
    "calendar": "hijri",
    "aamalTemplate": null,
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 360,
@@ -4276,7 +4565,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "rajab_awwal",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 361,
@@ -4289,7 +4579,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "bayd",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 362,
@@ -4302,7 +4593,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "nisf_rajab",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 363,
@@ -4315,7 +4607,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "nisf_rajab",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 364,
@@ -4328,7 +4621,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "bayd",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   },
   {
    "id": 365,
@@ -4341,7 +4635,8 @@
    "source": "إقبال الأعمال، مفاتيح الجنان",
    "calendar": "hijri",
    "aamalTemplate": "bayd",
-   "aamalExtra": []
+   "aamalExtra": [],
+   "ownerGroupId": 15
   }
  ],
  "workTemplates": {

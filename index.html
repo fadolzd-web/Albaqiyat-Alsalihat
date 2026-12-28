@@ -7924,7 +7924,7 @@ function Pa(n,e,r) {
       return s
     }),Ia(""),Ba("\uD83D\uDCC1"),T(`تمت إضافة القسم ${k.label} ✓`)
   },ld=async(o)=> {
-    if(o<=37) {
+    if(o<=38) {
       if(!await window.__taqConfirm("هذا قسم أساسي، هل تريد حذفه؟ سيتم نقل مناسباته إلى مناسبات عامة."))return
     }let k=Wl().filter((z)=>z.id!==o);
     St(k),Qe((z)=>z.map(($)=>$.ownerGroupId===o? {
@@ -10830,7 +10830,7 @@ function getTypeLabel(type){
   tabsContainer.appendChild(allTab);
   
   groups.forEach(g=>{
-   let count = events.filter(ev=> ev.ownerGroupId===g.id || (ev.title && ev.title.includes(g.label.split(' ')[0])) ).length;
+   let count = events.filter(ev=> ev.ownerGroupId===g.id).length;
    // طريقة أدق: فلترة حسب ownerGroupId فقط، إذا لا يوجد استخدم الكلمات المفتاحية
    let btn = document.createElement('button');
    btn.innerHTML = (g.icon||'📁')+' '+g.label+' <span style="opacity:0.7;font-size:10px;">('+count+')</span>';
@@ -10855,16 +10855,7 @@ function getTypeLabel(type){
   let filtered = events;
   if(section){
    // منطق قسم الروايات: ownerGroupId
-   filtered = events.filter(ev=>{
-    if(ev.ownerGroupId===section.id) return true;
-    // احتياطي: البحث في العنوان عن اسم صاحب المناسبة
-    let label = section.label;
-    let keywords = label.split(' ').filter(w=>w.length>3);
-    for(let kw of keywords){
-     if(ev.title && ev.title.includes(kw)) return true;
-    }
-    return false;
-   });
+   filtered = events.filter(ev=> ev.ownerGroupId===section.id);
   }
   
   // ترتيب حسب الشهر واليوم
