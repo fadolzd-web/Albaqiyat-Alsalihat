@@ -21364,6 +21364,16 @@ window.openMoonQPage=function(){
 };
 window.openSection_moonq=window.openMoonQPage;
 })();
+</script>
+<script id="taq-resume-repaint">/* عند الرجوع من الخلفية: اجبار رسم نظيف مرة وحدة حتى لا تعلق الخلفية او تتضاعف الطبقات. بلا مؤقتات. */
+(function(){
+function repaint(){
+ var r=document.getElementById('root');if(!r)return;
+ r.style.opacity='0.999';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.opacity='';});});
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')repaint();});
+window.addEventListener('pageshow',repaint);
 })();
 </script>
 </body></html>
