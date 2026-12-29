@@ -19080,7 +19080,8 @@ window.__taqLineLinked=function(o,ev){
  if(o.startsWith("قراءة زيارة"))return true;
  if(window.__taqZiyaraGid(o))return true;
  var tks=ev&&ev.aamalTemplate?(Array.isArray(ev.aamalTemplate)?ev.aamalTemplate:[ev.aamalTemplate]):[];
- return tks.length>0;
+ for(var i=0;i<tks.length;i++){if(tks[i]==="bayd")return true;var tp=((window.__TAQ_DATA__||{}).workTemplates||{})[tks[i]];if(tp&&tp.items.indexOf(o)>=0)return true;}
+ return false;
 };
 window.__taqOpenLine=function(o,ev){
  if(o.startsWith("قراءة زيارة")){window.__taqOpenZiyara(ev.ownerGroupId);return;}
@@ -19092,7 +19093,6 @@ window.__taqOpenLine=function(o,ev){
   var tp=((window.__TAQ_DATA__||{}).workTemplates||{})[tks[i]];
   if(tp&&tp.items.indexOf(o)>=0){window.__taqOpenAamal(tks[i],ev.id,o);return;}
  }
- if(tks.length)window.__taqOpenAamal(tks[0],ev.id,o);
 };
 window.__taqOpenAamal=function(tk,evId,rowText){
  var td=window.__TAQ_DATA__||{};
@@ -20245,7 +20245,7 @@ function makeImage(W,H){
  x.fillStyle=tit;x.font='900 54px sans-serif';
  x.fillText(mode==='a'?'آية اليوم':'حديث اليوم',W/2,190);
  x.save();x.translate(W/2,240);x.rotate(Math.PI/4);x.fillStyle=acc;x.fillRect(-11,-11,22,22);x.restore();
- var src=mode==='a'?(today.src||today.s||''):((today.s||'أمير المؤمنين (عليه السلام)')+' · '+(today.src||'نهج البلاغة، قصار الحكم')+(today.g?' · '+today.g:''));
+ var src=mode==='a'?(today.src||today.s||''):((today.s||'أمير المؤمنين (عليه السلام)')+' · '+(today.src||'نهج البلاغة، قصار الحكم'));
  var size=76,lines,lh;
  while(size>34){x.font='600 '+size+'px sans-serif';lines=wrapLines(x,today.t,W-260);lh=size*1.95;if(lines.length*lh<H-640)break;size-=6;}
  x.fillStyle=ink;
@@ -20302,7 +20302,7 @@ function openFull(){
  var title=mode==='a'?'آية اليوم':'حديث اليوم';
  var src;
  if(mode==='a'){src=esc(today.src||today.s||'');}
- else{var grade=today.g?' · '+esc(today.g):'';src=esc(today.s||'أمير المؤمنين (عليه السلام)')+'<br>'+esc(today.src||'نهج البلاغة، قصار الحكم')+grade;}
+ else{src=esc(today.s||'أمير المؤمنين (عليه السلام)')+'<br>'+esc(today.src||'نهج البلاغة، قصار الحكم');}
  o.innerHTML='<div class="th-card"><div class="th-head"><span class="th-title">'+title+'</span><button class="th-x" type="button">✕</button></div><div class="th-full">'+esc(today.t)+'</div><div class="th-src">'+src+'</div></div>';
  o.querySelector('.th-x').onclick=function(){o.remove();if(window.__taqRemoveLayer)window.__taqRemoveLayer('hadith',true);};
  o.onclick=function(e){if(e.target===o)o.querySelector('.th-x').onclick();};
@@ -20886,11 +20886,11 @@ function render(data,conj,target){
   for(const sec of SECTIONS)
     h+="<div class='card'><h2>"+sec.title+"</h2>"+sec.rows.map(r=>rowHTML(r,data,conj)).join("")+"</div>";
   h+="<div class='card'><button class='moreHead' data-mq='toggleMore'>المزيد ▾</button>"
-    +"<div id='more' style='display:none'>"+MORE.map(r=>rowHTML(r,data,conj)).join("")+"</div></div>";
+    +"<div class='moreBox' style='display:none'>"+MORE.map(r=>rowHTML(r,data,conj)).join("")+"</div></div>";
   $("out"===target?"out":target).innerHTML=h;
 }
 function toggleMore(btn){
-  const m=$("more"),open=m.style.display!=="none";
+  const m=btn.nextElementSibling,open=m.style.display!=="none";
   m.style.display=open?"none":"block";
   btn.textContent=open?"المزيد ▾":"المزيد ▴";
 }
