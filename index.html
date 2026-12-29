@@ -1625,38 +1625,31 @@ window.__taqPrompt=function(t){return new Promise(function(res){var p=card(),o=p
  <div id="root"></div>
  
  <script id="taq-data-loader">
-/* === taq-data.json هو المصدر الوحيد للمناسبات والأقسام — base v2 === */
+/* === taq-data.json هو المصدر الوحيد للمناسبات والأقسام — رسم فوري من المخزّن، تحديث بالخلفية بلا تجميد === */
 (function(){
   try{
     var CACHE_KEY='taq_data_cache_v1';
     var data=null;
     try{ var raw=localStorage.getItem(CACHE_KEY); if(raw){ var p=JSON.parse(raw); if(p && Array.isArray(p.events) && Array.isArray(p.sections)) data=p; } }catch(e){}
-    try{
-      var xhr=new XMLHttpRequest();
-      xhr.open('GET','./taq-data.json',false);
-      xhr.send(null);
-      if(xhr.status===200 || xhr.status===0){
-        var p2=JSON.parse(xhr.responseText||'{}');
-        if(p2 && Array.isArray(p2.events) && Array.isArray(p2.sections) && (!data || (p2.version||0)>(data.version||0))){ data=p2; try{ localStorage.setItem(CACHE_KEY, JSON.stringify(p2)); }catch(e){} }
-      }
-    }catch(e){}
     window.__TAQ_DATA__=data;
     window.getTaqData=function(){ try{ if(window.__TAQ_DATA__) return window.__TAQ_DATA__; var c=localStorage.getItem(CACHE_KEY); if(c) return JSON.parse(c); }catch(e){} return null; };
-    if(!data){
-      try{
-        if(!sessionStorage.getItem('taq_data_reload_done')){
-          fetch('./taq-data.json').then(function(r){ return r.json(); }).then(function(j){
-            if(j && Array.isArray(j.events)){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify(j)); }catch(e){} sessionStorage.setItem('taq_data_reload_done','1'); location.reload(); }
-          }).catch(function(){});
+    try{
+      fetch('./taq-data.json').then(function(r){ return r.json(); }).then(function(j){
+        if(!j || !Array.isArray(j.events) || !Array.isArray(j.sections)) return;
+        if(!data){
+          try{ localStorage.setItem(CACHE_KEY, JSON.stringify(j)); }catch(e){}
+          window.__TAQ_DATA__=j;
+          try{
+            if(!sessionStorage.getItem('taq_data_reload_done')){
+              sessionStorage.setItem('taq_data_reload_done','1');
+              location.reload();
+            }
+          }catch(e){}
+        } else if((j.version||0)>(data.version||0) || JSON.stringify(j)!==JSON.stringify(data)){
+          try{ localStorage.setItem(CACHE_KEY, JSON.stringify(j)); }catch(e){}
         }
-      }catch(e){}
-    } else {
-      try{
-        fetch('./taq-data.json').then(function(r){ return r.json(); }).then(function(j){
-          if(j && Array.isArray(j.events) && JSON.stringify(j)!==JSON.stringify(data)){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify(j)); }catch(e){} }
-        }).catch(function(){});
-      }catch(e){}
-    }
+      }).catch(function(){});
+    }catch(e){}
   }catch(e){ window.__TAQ_DATA__=null; }
 })();
 </script>
@@ -11174,33 +11167,6 @@ select:disabled{opacity:0.78;pointer-events:none}
 
 </div>
 
-<script id="unified-scheduler">
-(function(){
-  // مجدول موحد واحد: كل المهام الزمنية تسجل هنا، وفاصل واحد فقط يعمل
-  window._schedulerJobs = window._schedulerJobs || [];
-  window._unifiedInterval = window._unifiedInterval || null;
-  /* الخطوة 2: مجدول موحد مصلح - يحفظ intervalMs و nextRun، ويشغل المهمة بس لما يجي وقتها، من دون setTimeout للفوتة الأولى */
-  window._registerSchedulerJob = function(name, fn, intervalMs, initialDelayMs){
-    try{
-      if(typeof fn!=='function') return false;
-      for(var i=0;i<window._schedulerJobs.length;i++){ if(window._schedulerJobs[i].name===name) return true; }
-      var now = Date.now();
-      var interval = intervalMs||60000;
-      var delay = initialDelayMs||0;
-      var job = {name:name, fn:fn, intervalMs:interval, nextRun: now + delay, lastRun: 0};
-      window._schedulerJobs.push(job);
-      if(delay===0){ try{ fn(); }catch(e){} job.lastRun = Date.now(); job.nextRun = Date.now() + interval; }
-      if(!window._unifiedInterval){
-        window._unifiedInterval = setInterval(function(){
-          var tt = Date.now();
-          for(var k=0;k<window._schedulerJobs.length;k++){ var j=window._schedulerJobs[k]; if(tt>=j.nextRun){ j.lastRun=tt; j.nextRun=tt+j.intervalMs; try{ j.fn(); }catch(e){} } }
-        }, 5000);
-      }
-      return true;
-    }catch(e){ return false; }
-  };
-})();
-</script>
 <script id="city-najaf-unified-logic-fixed">
 (function(){
 window._boxState=window._boxState||{active:null,boxesMuted:{madina:false,najaf:false},connecting:false};
@@ -12437,12 +12403,25 @@ document.addEventListener('click', function(e){ try{ var b=e.target && e.target.
   }catch(e){  }
  }
 
- // v16: مجدول استهلال فقط - فحص كل 5 دقائق، أول فحص بعد 5 ثوان
- // لا مجدول عام، لا فحص كل دقيقة
+ var istihlalArmed=false;
+ function armIstihlal(){
+  var now=new Date(),best=null;
+  for(var d=0;d<2;d++){
+   for(var h=16;h<=23;h++){
+    [0,30].forEach(function(m){
+     var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m,0);
+     if(t>now&&(!best||t<best))best=t;
+    });
+   }
+   var mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d+1,0,0,0);
+   if(mid>now&&(!best||mid<best))best=mid;
+  }
+  setTimeout(function(){ dailyAndIstihlalCheck(); armIstihlal(); },best-now);
+ }
  function startScheduler(){
   cleanupOldFetchKeys();
-  /* الخطوة 2: لا ساعة بديلة - المجدول الموحد موجود من أول الملف */
-  if(window._registerSchedulerJob) window._registerSchedulerJob('istihlal', dailyAndIstihlalCheck, 300000, 5000);
+  if(istihlalArmed)return; istihlalArmed=true;
+  setTimeout(function(){ dailyAndIstihlalCheck(); armIstihlal(); },5000);
  }
 
  /* الخطوة 3: الفتح فورا عند DOMContentLoaded، من دون انتظار 1000 */
@@ -14609,8 +14588,14 @@ async function njP_getTimes(force){
    }
   }catch(e){}
  }
- /* الخطوة 2: لا ساعة بديلة للصلاة - المجدول الموحد هو الوحيد */
- function startGMTScheduler(){ if(window._registerSchedulerJob) window._registerSchedulerJob('prayer', checkAndFetch, 60000, 0); }
+ var gmtArmed=false;
+ function armGMT(){
+  var now=new Date();
+  var next=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),0,5,0);
+  if(next<=now.getTime())next+=86400000;
+  setTimeout(function(){ checkAndFetch(); armGMT(); },next-now.getTime());
+ }
+ function startGMTScheduler(){ if(gmtArmed)return; gmtArmed=true; checkAndFetch(); armGMT(); }
  function initAuto(){ if(window.fetchSayeghBridge){ startGMTScheduler(); return; } if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ if(window.fetchSayeghBridge) startGMTScheduler(); }); } }
  // Expose for APK background
  window.fetchPrayersAuto = fetchPrayersAuto;
@@ -16407,8 +16392,13 @@ async function fetchCityJson(code){
 
         
 
-        /* الخطوة 2: مهمة كل ساعة داخل المجدول الموحد، مش ساعة لحالها */
-        if(window._registerSchedulerJob) window._registerSchedulerJob('bg-interval', async function(){ try{ let newInterval = isIntensiveDay() ? INTENSIVE_INTERVAL : IDLE_INTERVAL; await BackgroundFetch.configure({minimumFetchInterval: newInterval});  }catch(e){} }, 60*60*1000, 0);
+        async function configureBgInterval(){ try{ let newInterval = isIntensiveDay() ? INTENSIVE_INTERVAL : IDLE_INTERVAL; await BackgroundFetch.configure({minimumFetchInterval: newInterval}); }catch(e){} }
+        configureBgInterval();
+        (function armBg(){
+          let now=new Date();
+          let next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,5);
+          setTimeout(function(){ configureBgInterval(); armBg(); },next-now);
+        })();
 
       }
       // 2- Capacitor Background Task (fallback)
