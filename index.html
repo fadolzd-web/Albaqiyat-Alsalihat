@@ -16885,37 +16885,65 @@ function posRestore(it){
  });});
 }
 function attachDrag(row,list,onDone){
- var timer=null,active=false,sx=0,sy=0;
+ /* نفس نمط ترتيب الأقسام: منع التمرير من أول اللمسة، تمرير يدوي قبل التفعيل،
+    وقفل تمرير الحاوية بعد التفعيل. */
+ row.style.touchAction='none';row.style.userSelect='none';row.style.webkitUserSelect='none';
+ var drag=null;
+ function scroller(){return list.closest('.prayer-body')||list.parentNode;}
+ function blockTouch(e){if(drag&&drag.active)e.preventDefault();}
+ function lockScroll(on){
+  var sc=scroller();
+  if(on){drag.sc=sc;drag.scOv=sc.style.overflow;sc.style.overflow='hidden';document.addEventListener('touchmove',blockTouch,{passive:false});}
+  else{document.removeEventListener('touchmove',blockTouch,{passive:false});if(drag.sc)drag.sc.style.overflow=drag.scOv||'';}
+ }
+ function activate(){
+  if(!drag||drag.active)return;
+  drag.active=true;drag.oy=row.offsetTop;lockScroll(true);
+  try{row.setPointerCapture(drag.id);}catch(err){}
+  row.style.position='relative';row.style.zIndex='50';
+  row.style.opacity='.96';row.style.boxShadow='0 14px 34px rgba(0,0,0,.45)';
+  if(navigator.vibrate)navigator.vibrate(30);
+ }
  row.addEventListener('pointerdown',function(e){
   if(e.target.closest('button'))return;
-  sx=e.clientX;sy=e.clientY;active=false;
-  timer=setTimeout(function(){
-   active=true;row.style.opacity='.85';row.style.boxShadow='0 6px 18px rgba(0,0,0,.25)';row.style.touchAction='none';
-   try{row.setPointerCapture(e.pointerId);}catch(err){}
-   if(navigator.vibrate)navigator.vibrate(15);
-  },350);
+  drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,ly:e.clientY,active:false,scrolling:false,timer:setTimeout(activate,320)};
  });
  row.addEventListener('pointermove',function(e){
-  if(timer&&!active&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(timer);timer=null;}
-  if(!active)return;
-  e.preventDefault();
-  var sibs=Array.prototype.slice.call(list.querySelectorAll('[data-fid]'));
-  for(var i=0;i<sibs.length;i++){
-   var r=sibs[i];if(r===row)continue;
-   var b=r.getBoundingClientRect();
-   if(e.clientY<b.top+b.height/2){if(row.nextSibling!==r)list.insertBefore(row,r);return;}
+  if(!drag||e.pointerId!==drag.id)return;
+  var dy=e.clientY-drag.y0;
+  if(!drag.active){
+   if(drag.scrolling){var sc=scroller();sc.scrollTop-=e.clientY-drag.ly;drag.ly=e.clientY;return;}
+   if(Math.abs(dy)>12||Math.abs(e.clientX-drag.x0)>12){clearTimeout(drag.timer);drag.scrolling=true;drag.ly=e.clientY;}
+   return;
   }
-  list.appendChild(row);
+  e.preventDefault();
+  row.style.transform='translateY('+dy+'px) scale(1.02)';
+  row.style.pointerEvents='none';
+  var under=document.elementFromPoint(e.clientX,e.clientY);
+  row.style.pointerEvents='';
+  var other=under?under.closest('[data-fid]'):null;
+  if(other&&other!==row&&other.parentNode===list){
+   var rows=Array.prototype.slice.call(list.querySelectorAll('[data-fid]'));
+   var from=rows.indexOf(row),to=rows.indexOf(other);
+   if(from<to)list.insertBefore(row,other.nextSibling);else list.insertBefore(row,other);
+   drag.y0+=row.offsetTop-drag.oy;drag.oy=row.offsetTop;
+   row.style.transform='translateY('+(e.clientY-drag.y0)+'px) scale(1.02)';
+  }
  });
- function end(){
-  if(timer){clearTimeout(timer);timer=null;}
-  if(!active)return;
-  active=false;row.style.opacity='';row.style.boxShadow='';row.style.touchAction='';
-  row.dataset.dragged='1';
-  var ids=Array.prototype.slice.call(list.querySelectorAll('[data-fid]')).map(function(r){return r.dataset.fid;});
-  onDone(ids);
+ function end(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  clearTimeout(drag.timer);
+  var wasActive=drag.active;
+  if(wasActive){
+   lockScroll(false);
+   row.style.transform='';row.style.position='';row.style.zIndex='';
+   row.style.opacity='';row.style.boxShadow='';
+   row.dataset.dragged='1';
+   var ids=Array.prototype.slice.call(list.querySelectorAll('[data-fid]')).map(function(r){return r.dataset.fid;});
+   drag=null;onDone(ids);return;
+  }
+  drag=null;
  }
- row.addEventListener('touchmove',function(e){if(active)e.preventDefault();},{passive:false});
  row.addEventListener('pointerup',end);
  row.addEventListener('pointercancel',end);
 }
@@ -17008,7 +17036,15 @@ function renderAwrad(list,rerender){
   row.appendChild(small('↑',function(){if(i>0){var a2=aload();var tmp=a2[i-1];a2[i-1]=a2[i];a2[i]=tmp;asave(a2);rerender();}}));
   row.appendChild(small('↓',function(){var a2=aload();if(i<a2.length-1){var tmp=a2[i+1];a2[i+1]=a2[i];a2[i]=tmp;asave(a2);rerender();}}));
   row.appendChild(small('✕',function(){var a2=aload();a2.splice(i,1);asave(a2);rerender();}));
-  row.onclick=function(){startWird(list,w,rerender);};
+  row.dataset.fid=w.id;
+  attachDrag(row,list,function(ids){
+   var a2=aload(),byId={};
+   a2.forEach(function(y){byId[y.id]=y;});
+   var out=ids.map(function(id){return byId[id];}).filter(Boolean);
+   a2.forEach(function(y){if(ids.indexOf(y.id)===-1)out.push(y);});
+   asave(out);rerender();
+  });
+  row.onclick=function(){if(row.dataset.dragged){delete row.dataset.dragged;return;}startWird(list,w,rerender);};
   list.appendChild(row);
  });
 }
@@ -17227,6 +17263,13 @@ window.openFavPage=function(){
 })();
 </script>
 <script id="taq-back-history">(function(){var stack=[];var ignorePops=0;
+/* سجل الرجوع بالهاش: كل طبقة خطوة هاش، فزر الرجوع يرجع خطوة بدل الخروج.
+   pushState لا يصنع خطوة داخل غلاف التطبيق، فكان الباك يطفئ التطبيق. */
+var seq=0,expectedHash='';
+try{var hm=/^#tq(\d+)$/.exec(location.hash||'');if(hm){seq=parseInt(hm[1],10);expectedHash=location.hash;}
+else{location.replace('#tq0');expectedHash='#tq0';}}catch(e){}
+function histPush(){seq++;expectedHash='#tq'+seq;try{location.hash='tq'+seq;}catch(e){}}
+function histBack(n){ignorePops++;try{history.go(-n);}catch(e){ignorePops--;}}
 function isKhiraOpen(){var p=document.getElementById('taq-khira-page');return !!(p&&p.style.display!=='none'&&p.style.display!=='');}
 function closeDirect(name){try{
  if(name==='settings'){if(window.__taqCloseSettings)window.__taqCloseSettings();} else if(name==='day'){if(window.__taqCloseDay)window.__taqCloseDay();} else if(name==='network-day'){if(window.__taqCloseNetworkDay)window.__taqCloseNetworkDay();} else if(name==='all-events'){if(window.__taqCloseAllEvents)window.__taqCloseAllEvents();} else if(name==='aamal'){if(window.__taqCloseAamal)window.__taqCloseAamal();} else if(name==='aamal-work'){if(window.__taqCloseAamalWork)window.__taqCloseAamalWork();} else if(name==='event-edit'){if(window.__taqCloseEventEdit)window.__taqCloseEventEdit();} else if(name==='search'){if(window.__taqCloseSearch)window.__taqCloseSearch();} else if(name==='sections-modal'){if(window.__taqCloseSectionsModal)window.__taqCloseSectionsModal();}
@@ -17281,7 +17324,7 @@ window.__taqShareChoice=function(title,cb){
 function pushLayer(name){
  for(var pi=stack.length-1;pi>=0;pi--){if((stack[pi]==='sections'&&!document.getElementById('taq-sections-overlay'))||(stack[pi]==='manage'&&!document.getElementById('taq-manage-overlay')))stack.splice(pi,1);}
  if(stack.length&&stack[stack.length-1]===name)return;
- try{history.pushState({page:name},'');}catch(e){}
+ histPush();
  stack.push(name);
  raiseLayer(name);
 }
@@ -17289,7 +17332,7 @@ function removeLayer(name,popHistory){
  var i=stack.lastIndexOf(name);if(i===-1)return false;
  var wasTop=(i===stack.length-1);
  stack.splice(i,1);
- if(popHistory&&wasTop){ignorePops++;try{history.back();}catch(e){ignorePops--;}}
+ if(popHistory&&wasTop)histBack(1);
  return true;
 }
 /* صفحة الكتاب والأقسام لها طبقاتها فقط: الفهرس طبقة، وصفحة العمل طبقتان.
@@ -17301,15 +17344,13 @@ window.__taqSetBookLayers=function(names){
  for(var i=stack.length-1;i>=0;i--){if(BOOKLAYER.test(stack[i])){stack.splice(i,1);removed++;}}
  for(var k=0;k<names.length;k++)stack.push(names[k]);
  var delta=names.length-removed;
- try{
-  if(delta>0){for(var d=0;d<delta;d++)history.pushState({page:names[names.length-1]},'');}
-  else if(delta<0){ignorePops+=(-delta);history.go(delta);}
- }catch(e){if(delta<0)ignorePops-=(-delta);}
+ if(delta>0){for(var d=0;d<delta;d++)histPush();}
+ else if(delta<0)histBack(-delta);
  if(names.length)raiseLayer(names[names.length-1]);
 };
-try{var st=history.state;if(st&&st.page==='khira'&&!isKhiraOpen()){history.replaceState({page:'calendar'},'');}else if(!st){try{history.replaceState({page:'calendar'},'');}catch(e){}}}catch(e){}
+
 try{var origKhira=window.openKhiraPage;if(origKhira){var wrappedKhira=function(){origKhira();if(isKhiraOpen())pushLayer('khira');};wrappedKhira._taqOrig=origKhira;window.openKhiraPage=wrappedKhira;}
-var origCloseKhira=window.closeKhiraPage;if(origCloseKhira){var wrappedCloseKhira=function(){origCloseKhira();var i=stack.lastIndexOf('khira');if(i!==-1){var n=stack.length-i;stack.splice(i,n);ignorePops++;try{history.go(-n);}catch(e){ignorePops--;}}};wrappedCloseKhira._taqOrig=origCloseKhira;wrappedCloseKhira._taqWrapped=true;window.closeKhiraPage=wrappedCloseKhira;}}catch(e){}
+var origCloseKhira=window.closeKhiraPage;if(origCloseKhira){var wrappedCloseKhira=function(){origCloseKhira();var i=stack.lastIndexOf('khira');if(i!==-1){var n=stack.length-i;stack.splice(i,n);histBack(n);}};wrappedCloseKhira._taqOrig=origCloseKhira;wrappedCloseKhira._taqWrapped=true;window.closeKhiraPage=wrappedCloseKhira;}}catch(e){}
 try{var origToLanding=window._taqKhiraToLanding;if(origToLanding){window.__taqKhiraToLandingOrig=origToLanding;window._taqKhiraToLanding=function(){origToLanding();removeLayer('khira-result',true);};}
 [' _taqKhiraDo','_taqKhiraOpenPage','_taqKhiraLoadHistory'].forEach(function(k){k=k.trim();var o=window[k];if(o){window[k]=function(){var r=o.apply(this,arguments);var rs=document.getElementById('taq-khira-result');if(rs&&rs.style.display==='block')pushLayer('khira-result');return r;};}});}catch(e){}
 try{var origPrayer=window.openPrayerSystem;if(origPrayer){window.openPrayerSystem=function(){origPrayer();if(document.getElementById('prayer-main-overlay'))pushLayer('prayer');if(document.getElementById('p-city-sel-overlay'))pushLayer('city');};}}catch(e){}
@@ -17328,13 +17369,15 @@ function closeTopLayer(){
   var name=stack[stack.length-1];
   var alive=(name==='manage'&&document.getElementById('taq-manage-overlay'))||(name==='sections'&&document.getElementById('taq-sections-overlay'))||(name==='khira'&&isKhiraOpen())||(name==='khira-result'&&isKhiraOpen()&&document.getElementById('taq-khira-result')&&document.getElementById('taq-khira-result').style.display==='block')||(name==='moon'&&document.getElementById('moon-main-overlay'))||(name==='moonq'&&document.getElementById('taq-moonq-overlay'))||(name==='fav'&&document.getElementById('taq-fav-overlay'))||(name==='qada'&&document.getElementById('taq-qada-overlay'))||(name==='fav-sub'&&document.getElementById('taq-fav-overlay'))||(name==='moonq-city'&&document.getElementById('mqModal')&&document.getElementById('mqModal').style.display==='flex')||(name==='city'&&document.getElementById('p-city-sel-overlay'))||(name==='prayer'&&document.getElementById('prayer-main-overlay'))||(name==='tasbih'&&document.getElementById('taq-tasbih-page')&&document.getElementById('taq-tasbih-page').style.display==='block')||(name==='rakah'&&document.getElementById('taq-rakah-page')&&document.getElementById('taq-rakah-page').style.display==='block')||(name==='taqibat'&&document.getElementById('taq-taqibat-page')&&document.getElementById('taq-taqibat-page').style.display==='block')||(name==='taqibat-chapter'&&document.getElementById('taq-taqibat-chapter')&&document.getElementById('taq-taqibat-chapter').style.display==='block')||(/^(mafatih|baqiyat|sahifa|days|ziyarat|months|munajat|famous|sabah|salawat|rizq|awdhat|jumuah)(-read)?$/.test(name)&&document.getElementById('taq-book-page')&&document.getElementById('taq-book-page').style.display==='block')||(name==='settings'&&document.querySelector('[data-settings="1"].prayer-overlay'))||(name==='rakah-count'&&document.getElementById('taq-rakah-page')&&document.getElementById('taq-rakah-page').style.display==='block')||(name==='rakah-open'&&document.getElementById('taq-rakah-page')&&document.getElementById('taq-rakah-page').style.display==='block')||(name==='day'&&document.querySelector('[data-taq-layer="day"]'))||(name==='network-day'&&document.querySelector('[data-taq-layer="network-day"]'))||(name==='all-events'&&document.querySelector('[data-taq-layer="all-events"]'))||(name==='aamal'&&document.querySelector('[data-taq-layer="aamal"]'))||(name==='aamal-work'&&document.getElementById('taq-book-page')&&document.getElementById('taq-book-page').style.display==='block')||(name==='wird-read'&&document.getElementById('taq-book-page')&&document.getElementById('taq-book-page').style.display==='block')||(name==='event-edit'&&document.querySelector('[data-taq-layer="event-edit"]'))||(name==='search'&&document.querySelector('[data-taq-layer="search"]'))||(name==='sections-modal'&&document.querySelector('[data-taq-layer="sections-modal"]'));
   stack.pop();
-  ignorePops++;try{history.back();}catch(e){ignorePops--;}
+  histBack(1);
   if(alive){closeDirect(name);return true;}
  }
  return false;
 }
 window.__taqCloseTopLayer=closeTopLayer;window.__taqPushLayer=pushLayer;window.__taqRemoveLayer=removeLayer;window.__taqRenameTopLayer=function(a,b){if(stack.length&&stack[stack.length-1]===a){stack[stack.length-1]=b;return true;}return false;};
-window.addEventListener('popstate',function(ev){
+window.addEventListener('hashchange',function(){
+ if(location.hash===expectedHash)return;
+ expectedHash=location.hash;
  if(ignorePops>0){ignorePops--;return;}
  if(stack.length){closeDirect(stack.pop());}
 });
@@ -20058,8 +20101,8 @@ var bar=document.createElement('div');bar.id='tqBar';
 bar.innerHTML=
 '<button id="tqBarHandle" aria-label="أدوات القراءة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg><span id="tqHandleTxt">أدوات القراءة</span></button>'+
 '<div id="tqBarPanel">'+
-'<div class="tqRow"><button class="tqBarBtn" id="tqFontUp" style="font-size:24px">م</button><button class="tqBarBtn" id="tqFontDown" style="font-size:14px">م</button><button class="tqBarBtn" id="tqBold" aria-label="خط عريض" style="font-size:20px;font-weight:300">م</button><button class="tqBarBtn" id="tqFamily" aria-label="نوع الخط" style="font-size:20px">خ</button><button class="tqBarBtn" id="tqLineH" aria-label="تباعد الأسطر"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button class="tqBarBtn" id="tqComfort" aria-label="قراءة مريحة" style="font-size:13px;width:auto;padding:0 12px">راحة</button></div>'+
-'<div class="tqRow"><button id="tqCount">0</button>'+
+'<div class="tqRow" id="tqTools" style="display:none"><button class="tqBarBtn" id="tqFontUp" style="font-size:24px">م</button><button class="tqBarBtn" id="tqFontDown" style="font-size:14px">م</button><button class="tqBarBtn" id="tqBold" aria-label="خط عريض" style="font-size:20px;font-weight:300">م</button><button class="tqBarBtn" id="tqFamily" aria-label="نوع الخط" style="font-size:20px">خ</button><button class="tqBarBtn" id="tqLineH" aria-label="تباعد الأسطر"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>'+
+'<div class="tqRow"><button class="tqBarBtn" id="tqGear" aria-label="أدوات الخط">⚙</button><button class="tqBarBtn" id="tqComfort" aria-label="قراءة مريحة" style="font-size:13px;width:auto;padding:0 12px">راحة</button><button id="tqCount">0</button>'+
 '<button class="tqBarBtn" id="tqScrollBtn"></button><input id="tqSpeed" type="range" min="5" max="80" step="5" style="display:none">'+
 '<button id="tqBarClose" aria-label="طي الشريط">✕</button></div>'+
 '</div>'+
@@ -20068,6 +20111,7 @@ bar.innerHTML=
 '<button class="tqMini" id="tqBigClose" aria-label="إغلاق العدّاد">✕</button></div>';
 page.appendChild(bar);
 var $=function(id){return document.getElementById(id);};
+$('tqGear').onclick=function(){var t=$('tqTools');var open=t.style.display!=='none';t.style.display=open?'none':'flex';$('tqGear').classList.toggle('on',!open);};
 
 /* يظهر داخل التعقيب فقط، لا في قائمة الأقسام: تُبلِّغه دوال الفتح والرجوع نفسها */
 function bindPage(el){if(!el||el.__tqBound)return;el.__tqBound=true;
