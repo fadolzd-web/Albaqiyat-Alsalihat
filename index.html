@@ -21461,7 +21461,7 @@ window.openQadaPage=function(){
  if(window.__taqPushLayer)window.__taqPushLayer('qada');
  document.getElementById('taq-qada-x').onclick=function(){if(window.__taqCloseTopLayer)window.__taqCloseTopLayer();};
  var root=document.getElementById('taq-qada-root');
- function act(label,fn,profileId,scope){var pid=profileId||curProfile;var s=load();fn(s.profiles[pid]);s.profiles[pid].log.unshift({date:today(),label:label,tab:curTab,scope:scope||null});if(s.profiles[pid].log.length>300)s.profiles[pid].log.length=300;save(s);render();}
+ function act(label,fn,profileId,scope){var pid=profileId||curProfile;var s=load();if(s.tabPersons[curTab].indexOf(pid)<0)s.tabPersons[curTab].push(pid);fn(s.profiles[pid]);s.profiles[pid].log.unshift({date:today(),label:label,tab:curTab,scope:scope||null});if(s.profiles[pid].log.length>300)s.profiles[pid].log.length=300;save(s);render();}
  function modal(title,build){
   var back=el('div','position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.45);box-sizing:border-box');
   var box=el('div','width:100%;max-width:430px;max-height:88dvh;overflow:auto;border-radius:18px;padding:18px;background:var(--c-0a1f14);color:var(--c-e8d9a3);border:1px solid var(--c-d4af37);box-sizing:border-box');
@@ -21506,12 +21506,37 @@ window.openQadaPage=function(){
    entries.slice(0,60).forEach(function(x){var r=el('div','display:flex;gap:8px;padding:6px 0;font-size:14px');r.appendChild(el('span','flex:1',x.label));r.appendChild(el('span','opacity:.65',x.date));body.appendChild(r);});
   });
  }
+ function pressable(btn,onTap,onLong){
+  var start=0,x0=0,y0=0,fired=false,cancelled=false,raf=0;
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function tick(){
+   raf=0;
+   if(cancelled||fired)return;
+   if(Date.now()-start>=500){fired=true;if(navigator.vibrate)navigator.vibrate(10);onLong();return;}
+   raf=requestAnimationFrame(tick);
+  }
+  btn.addEventListener('pointerdown',function(e){
+   start=Date.now();x0=e.clientX;y0=e.clientY;fired=false;cancelled=false;stop();
+   raf=requestAnimationFrame(tick);
+  });
+  btn.addEventListener('pointermove',function(e){
+   if(!start||fired)return;
+   if(Math.abs(e.clientX-x0)>12||Math.abs(e.clientY-y0)>12){cancelled=true;stop();}
+  });
+  btn.addEventListener('pointerup',function(){
+   stop();
+   if(start&&!fired&&!cancelled)onTap();
+   start=0;
+  });
+  btn.addEventListener('pointercancel',function(){stop();start=0;});
+ }
  function openPersonEdit(pid){
   var tab=curTab,tabName=tab==='prayer'?'الصلاة':(tab==='fast'?'الصوم':'الكفارات');
   var name=personNameOf(load(),pid);
   modal(name,function(body,close){
    function stepEdit(){
     body.innerHTML='';
+    if(pid!=='me'){
     var r=el('div','display:flex;gap:8px;align-items:center');
     var inp=el('input',INPUT);inp.type='text';inp.maxLength=20;inp.value=name;inp.style.cssText+=';flex:1;width:auto;text-align:right';
     var b=el('button',BTN_ON,'حفظ الاسم');b.style.padding='10px 18px';
@@ -21523,8 +21548,9 @@ window.openQadaPage=function(){
      s.names[pid]=nv;name=nv;save(s);close();render();toast('حُفظ الاسم');
     };
     r.appendChild(inp);r.appendChild(b);body.appendChild(r);
+    }
     var del=el('button',BTN,'حذف بياناته في '+tabName);
-    del.style.cssText+=';width:100%;margin-top:14px;color:#c0392b;border-color:#c0392b';
+    del.style.cssText+=';width:100%;'+(pid==='me'?'':'margin-top:14px;')+'color:#c0392b;border-color:#c0392b';
     del.onclick=stepConfirm;body.appendChild(del);
    }
    function stepConfirm(){
@@ -21542,8 +21568,8 @@ window.openQadaPage=function(){
      p.events=p.events.filter(function(e){return e.kind!==tab;});
      p.log=p.log.filter(function(x){return logTab(x)!==tab;});
      s.tabPersons[tab]=s.tabPersons[tab].filter(function(id){return id!==pid;});
-     if(!['prayer','fast','kaff'].some(function(t){return s.tabPersons[t].indexOf(pid)>=0;})){delete s.profiles[pid];delete s.names[pid];}
-     if(curProfile===pid)curProfile='me';
+     if(pid!=='me'&&!['prayer','fast','kaff'].some(function(t){return s.tabPersons[t].indexOf(pid)>=0;})){delete s.profiles[pid];delete s.names[pid];}
+     if(curProfile===pid){var rest=personsOf(s);curProfile=rest.length?rest[0].id:'me';}
      save(s);close();render();toast('حُذفت بيانات '+name+' في '+tabName);
     };
     r.appendChild(yes);r.appendChild(no);body.appendChild(r);
@@ -21553,7 +21579,7 @@ window.openQadaPage=function(){
  }
  function render(){
   var s=load(),persons=personsOf(s);
-  if(!persons.some(function(pr){return pr.id===curProfile;}))curProfile='me';
+  if(persons.length&&!persons.some(function(pr){return pr.id===curProfile;}))curProfile=persons[0].id;
   var p=s.profiles[curProfile];
   root.innerHTML='';
   var strip=el('div','display:flex;align-items:center;gap:6px;margin-bottom:6px');
@@ -21561,12 +21587,7 @@ window.openQadaPage=function(){
   persons.forEach(function(pr){
    var b=el('button',curProfile===pr.id?BTN_ON:BTN,pr.name);
    b.style.cssText+=';padding:7px 16px;font-size:13.5px;flex:none;touch-action:manipulation';
-   var downAt=0,long=false;
-   b.addEventListener('pointerdown',function(){downAt=Date.now();long=false;});
-   b.addEventListener('pointerup',function(){
-    if(pr.id!=='me'&&Date.now()-downAt>=500){long=true;openPersonEdit(pr.id);}
-   });
-   b.onclick=function(){if(long){long=false;return;}curProfile=pr.id;render();};
+   pressable(b,function(){curProfile=pr.id;render();},function(){openPersonEdit(pr.id);});
    names.appendChild(b);
   });
   strip.appendChild(names);
@@ -21577,8 +21598,8 @@ window.openQadaPage=function(){
   [['prayer','الصلاة'],['fast','الصوم'],['kaff','الكفارات']].forEach(function(t){var b=el('button',curTab===t[0]?BTN_ON:BTN,t[1]);b.style.cssText+=';flex:1;padding:8px;font-size:13.5px';b.onclick=function(){curTab=t[0];render();};tabRow.appendChild(b);});
   root.appendChild(tabRow);
   root.appendChild(strip);
-  if(persons.length>1)root.appendChild(el('div','opacity:.7;font-size:12.5px;margin-bottom:10px','اضغط مطولاً على الاسم لتعديله أو حذف بياناته'));
-  if(curTab==='prayer')renderPrayer(p);else if(curTab==='fast')renderFast(p);else renderKaff(p);
+  if(persons.length)root.appendChild(el('div','opacity:.7;font-size:12.5px;margin-bottom:10px','اضغط مطولاً على الاسم لتعديله أو حذف بياناته'));
+  if(persons.length){if(curTab==='prayer')renderPrayer(p);else if(curTab==='fast')renderFast(p);else renderKaff(p);}
  }
  function openAdd(){
   modal('أضف ما عليك',function(body,close){
@@ -21588,6 +21609,7 @@ window.openQadaPage=function(){
    function stepPerson(){
     body.innerHTML='';
     var persons=personsOf(load());
+    if(!persons.some(function(pr){return pr.id==='me';}))persons=[{id:'me',name:'عن نفسي'}].concat(persons);
     var r=el('div','display:flex;gap:8px;align-items:center');
     var sel=makeSelect(persons.map(function(pr){return [pr.id,pr.id==='me'?pr.name:'عن '+pr.name];}).concat([['__new','شخص آخر...']]));
     sel.value=persons.some(function(pr){return pr.id===person;})?person:'me';sel.style.flex='1';
@@ -21765,18 +21787,15 @@ window.openQadaPage=function(){
    var done=el('button',BTN,'قضيتُ');done.style.padding='9px 18px';done.style.touchAction='manipulation';
    if(count<=0){done.disabled=true;done.style.opacity='.4';}
    if(pr.id===turnId)done.className='taq-qada-turn';
-   var downAt=0;
-   done.addEventListener('pointerdown',function(){downAt=Date.now();});
-   done.addEventListener('pointerup',function(){
+   pressable(done,function(){
     if(count<=0)return;
-    if(Date.now()-downAt>=500){
-     openCount('قضيتَ كم '+pr.name+'؟',count,function(n){
-      act('قضاء '+(kind==='tamam'?'تمام':'قصر')+' '+pr.name+' '+n,function(q){var cc=q[kind];cc.counts[pr.id]=Math.max(0,(cc.counts[pr.id]||0)-n);q.events.push({t:Date.now(),kind:'prayer',n:n});},null,kind);
-     });
-    }else{
-     act('قضاء '+(kind==='tamam'?'تمام':'قصر')+' '+pr.name,function(q){var cc=q[kind];cc.counts[pr.id]=Math.max(0,(cc.counts[pr.id]||0)-1);q.events.push({t:Date.now(),kind:'prayer',n:1});
-      if(cc.hasDays&&turnId===pr.id){var list=cadrePrayers(kind);cc.turn=(list.map(function(x){return x.id;}).indexOf(pr.id)+1)%list.length;}},null,kind);
-    }
+    act('قضاء '+(kind==='tamam'?'تمام':'قصر')+' '+pr.name,function(q){var cc=q[kind];cc.counts[pr.id]=Math.max(0,(cc.counts[pr.id]||0)-1);q.events.push({t:Date.now(),kind:'prayer',n:1});
+     if(cc.hasDays&&turnId===pr.id){var list=cadrePrayers(kind);cc.turn=(list.map(function(x){return x.id;}).indexOf(pr.id)+1)%list.length;}},null,kind);
+   },function(){
+    if(count<=0)return;
+    openCount('قضيتَ كم '+pr.name+'؟',count,function(n){
+     act('قضاء '+(kind==='tamam'?'تمام':'قصر')+' '+pr.name+' '+n,function(q){var cc=q[kind];cc.counts[pr.id]=Math.max(0,(cc.counts[pr.id]||0)-n);q.events.push({t:Date.now(),kind:'prayer',n:n});},null,kind);
+    });
    });
    row.appendChild(done);card.appendChild(row);
   });
@@ -21825,13 +21844,10 @@ window.openQadaPage=function(){
   row.appendChild(el('span','font-weight:900;min-width:40px;text-align:center;font-size:16px',String(count)));
   var done=el('button',BTN,opt.btn);done.style.padding='9px 18px';done.style.touchAction='manipulation';
   if(count<=0){done.disabled=true;done.style.opacity='.4';}
-  var downAt=0;
-  done.addEventListener('pointerdown',function(){downAt=Date.now();});
-  done.addEventListener('pointerup',function(){
-   if(count<=0)return;
-   if(Date.now()-downAt>=500){
-    openCount(opt.countTitle,count,function(n){opt.give(n);},opt.countBtn);
-   }else opt.give(1);
+  pressable(done,function(){
+   if(count>0)opt.give(1);
+  },function(){
+   if(count>0)openCount(opt.countTitle,count,function(n){opt.give(n);},opt.countBtn);
   });
   row.appendChild(done);card.appendChild(row);
   if(opt.bulk){
