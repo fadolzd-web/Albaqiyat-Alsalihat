@@ -1388,6 +1388,27 @@ try{
   }
   /* يوم ميلادي واحد -> اليوم الهجري من القاعدة: سنة الصائغ من الصائغ، غيرها من نجومي. لا شيء غير القاعدة.
      V109: إذا وقع اليوم داخل شهر درزة مختلف عليه، يُقدَّم يوم الشهر المحلول بقاعدة الدرزة. */
+  /* خريطة أبراج نجومي لسنة الصايغ: تُبنى مرة وحدة وتُقرأ من الذاكرة، وتتجدد عند اكتمال تعبئة. */
+  function njBorjMap(){
+    var sy=sayeghYear();
+    if(window._njBorjCache && window._njBorjCache.y===sy) return window._njBorjCache.map;
+    var map={};
+    try{
+      var exp=nojumiTarget();
+      var list=window._taqwimDB ? (window._taqwimDB.list()||[]) : [];
+      for(var i=0;i<list.length;i++){
+        var tb=list[i];
+        if(exp && Number(tb.lat)===Number(parseFloat(exp.lat)) && Number(tb.lng)===Number(parseFloat(exp.lng))){
+          var days=(((tb.years||{})[String(sy)]||{}).days)||{};
+          Object.keys(days).forEach(function(k){ if(days[k]&&days[k].borj) map[k]=days[k].borj; });
+          break;
+        }
+      }
+    }catch(e){}
+    window._njBorjCache={y:sy,map:map};
+    return map;
+  }
+  window.addEventListener('nojumi-fill-ready',function(){ window._njBorjCache=null; });
   window._taqwimGridDay=function(gy,gm,gd){
     try{
       var y=parseInt(gy,10), m=parseInt(gm,10), d=parseInt(gd,10);
@@ -1396,7 +1417,7 @@ try{
       var raw=(y===sy) ? sayeghDay(y,m,d) : nojumiDay(y,m,d);
       var base=normDay(raw, y===sy?'sayegh':'nojumi');
       if(!base) return null;
-      if(!base.borj && y===sy){ try{ var _njB=nojumiDay(y,m,d); if(_njB&&_njB.borj) base.borj=_njB.borj; }catch(e){} }
+      if(!base.borj && y===sy){ try{ var _bm=njBorjMap(); var _bk=y+'-'+pad2(m)+'-'+pad2(d); if(_bm[_bk]) base.borj=_bm[_bk]; }catch(e){} }
       /* V155: برج الخلية من صف اليوم المنزاح، فقط داخل شهر قفل التصحيح */
       try{ var _off=window._taqDayOffset?window._taqDayOffset():0; var _fin=window.FINAL_HIJRI;
         if(_off&&_fin&&Number(base.hy)===Number(_fin.hy)&&Number(base.hm)===Number(_fin.hm)){
@@ -22832,25 +22853,27 @@ window.openSection_qada=window.openQadaPage;
   };
   window.addEventListener('nojumi-fill-ready',function(){window._logFill('نجومي','تعبئة نجومي',true,'اكتملت تعبئة سنة/سنوات نجومي');});
   function isAdmin(){ try{var u=window.__taqCurUser&&window.__taqCurUser(); return !!(u&&(u.role==='admin'||u.isMain));}catch(e){return false;} }
-  function yearsOf(db){
+  function yearsOf(list){
     var out=[];
-    try{ (db&&db.list?db.list():[]).forEach(function(tb){
+    try{ (list||[]).forEach(function(tb){
       var ys=tb&&tb.years?Object.keys(tb.years):[];
       out.push((tb.name||tb.code||'')+': '+(ys.length?ys.sort().join('، '):'فاضي'));
     }); }catch(e){}
     return out;
   }
-  function hasYear(db,y){
-    try{ return (db&&db.list?db.list():[]).some(function(tb){return tb&&tb.years&&tb.years[y]&&tb.years[y].days&&Object.keys(tb.years[y].days).length>300;}); }catch(e){return false;}
+  function hasYear(list,y){
+    try{ return (list||[]).some(function(tb){return tb&&tb.years&&tb.years[y]&&tb.years[y].days&&Object.keys(tb.years[y].days).length>300;}); }catch(e){return false;}
   }
   function summary(){
     var cy=new Date().getFullYear(), lines=[];
-    var sg=hasYear(window._sayeghDB,cy), nj=hasYear(window._taqwimDB,cy);
+    var sgList=[]; try{sgList=window._sayeghDB?window._sayeghDB.list():[];}catch(e){}
+    var njList=[]; try{njList=window._taqwimDB?window._taqwimDB.list():[];}catch(e){}
+    var sg=hasYear(sgList,cy), nj=hasYear(njList,cy);
     var borjY=[]; try{var m=window._sayeghMoonBorjMap||{}; var set={}; Object.keys(m).forEach(function(k){var y=k.slice(0,4); if(/^\d{4}$/.test(y))set[y]=1;}); borjY=Object.keys(set).sort();}catch(e){}
     lines.push('الشبكة هلّق عم تعرض: '+(sg?'الصائغ (هجري ومواقيت '+cy+')':(nj?'نجومي (الصائغ '+cy+' ناقص)':'لا صائغ ولا نجومي لسنة '+cy)));
     lines.push('أبراج الشبكة: '+(borjY.indexOf(String(cy))!==-1?'من الصائغ':'من نجومي (الصائغ بعده '+(borjY.join('، ')||'ما رجع')+')'));
-    lines.push('قاعدة الصائغ: '+(yearsOf(window._sayeghDB).join(' | ')||'فاضية'));
-    lines.push('قاعدة نجومي: '+(yearsOf(window._taqwimDB).join(' | ')||'فاضية'));
+    lines.push('قاعدة الصائغ: '+(yearsOf(sgList).join(' | ')||'فاضية'));
+    lines.push('قاعدة نجومي: '+(yearsOf(njList).join(' | ')||'فاضية'));
     if(!sg) lines.push('الناقص: سنة '+cy+' من الصائغ');
     return lines;
   }
@@ -22858,7 +22881,7 @@ window.openSection_qada=window.openQadaPage;
     var old=document.getElementById('fill-log-overlay'); if(old) old.remove();
     var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
     var ov=document.createElement('div'); ov.id='fill-log-overlay';
-    ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+    ov.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
     var box=document.createElement('div');
     box.style.cssText='background:var(--card-bg,#10241a);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px;font-size:13px;line-height:1.9';
     var html='<div style="display:flex;justify-content:space-between;align-items:center"><b>سجل التعبئة</b><button id="fill-log-close" style="background:none;border:none;color:#e5484d;font-size:18px;cursor:pointer">✕</button></div>';
