@@ -15914,7 +15914,7 @@ async function fetchCityJson(code){
     try{ await LN.createChannel({id:"taqweem-reminders",name:"تذكيرات",importance:5,visibility:1,sound:"default",vibration:true}); }catch(e){}
     var nid=parseInt(String(ev.id).slice(-6))||Math.floor(Math.random()*800000)+100000;
     if(isNaN(nid)) nid=Math.floor(Math.random()*800000)+100000;
-    var res=await LN.schedule({notifications:[{title:"تذكير: "+ev.title, body:label+" - "+(ev.desc||'').slice(0,70), id:nid, schedule:{at:when.toISOString()}, smallIcon:"ic_stat_baqiyat", channelId:"taqweem-reminders"}]});
+    var res=await LN.schedule({notifications:[{title:"تذكير: "+ev.title, body:label+" - "+(ev.desc||'').slice(0,70), id:nid, schedule:{allowWhileIdle:true,at:when.toISOString()}, smallIcon:"ic_stat_baqiyat", channelId:"taqweem-reminders"}]});
     
    } else {
     // ويب fallback
@@ -22127,13 +22127,22 @@ window.__taqRemindSync=function(ask){
     perm=await LN.requestPermissions();
     if(perm.display!=='granted'){if(window.T)window.T('لم يُمنح إذن التنبيهات');return;}
    }
+   if(ask&&LN.checkExactNotificationSetting){
+    try{
+     var ex=await LN.checkExactNotificationSetting();
+     if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted'){
+      if(window.T)window.T('فعّل «المنبهات والتذكيرات» حتى يصلك التنبيه والتطبيق مغلق');
+      if(LN.changeExactNotificationSetting)await LN.changeExactNotificationSetting();
+     }
+    }catch(e){}
+   }
    try{await LN.createChannel({id:'taqweem-reminders',name:'تذكيرات الباقيات الصالحات',description:'المناسبات والأوراد والقضاء',importance:5,visibility:1,sound:'default',vibration:true,lights:true});}catch(e){}
    var pending=await LN.getPending();
    var mine=(pending.notifications||[]).filter(function(n){return n.id>=BASE&&n.id<BASE+SPAN;});
    if(mine.length)await LN.cancel({notifications:mine.map(function(n){return{id:n.id};})});
    var items=collect();
    if(items.length)await LN.schedule({notifications:items.map(function(x,i){
-    return{id:BASE+i,title:x.title,body:x.body,schedule:{at:x.at.toISOString()},smallIcon:'ic_stat_baqiyat',channelId:'taqweem-reminders',sound:'default'};
+    return{id:BASE+i,title:x.title,body:x.body,schedule:{allowWhileIdle:true,at:x.at.toISOString()},smallIcon:'ic_stat_baqiyat',channelId:'taqweem-reminders',sound:'default'};
    })});
   }catch(e){}
   finally{busy=false;if(again){again=false;window.__taqRemindSync(false);}}
