@@ -15755,9 +15755,9 @@ async function fetchCityJson(code){
     }catch(e){ return {}; }
   }
   async function fillYearInternal(tb, gy){
-    var j=await fetchCityJson(tb.code);
+    var _both=await Promise.all([fetchCityJson(tb.code), fetchBorjMap()]);
+    var j=_both[0]; var borjMap=_both[1]||{};
     if(!j || !Array.isArray(j.months) || j.months.length===0) return {ok:false, reason:'تعذر جلب مدينة تقويم الصائغ.'+(window._sayeghLastFetchError?(' ('+window._sayeghLastFetchError+')'):'')};
-    var borjMap=await fetchBorjMap();
     var days={}; var count=0;
     for(var i=0;i<j.months.length;i++){
       var mObj=j.months[i]||{}; var gm=parseInt(mObj.month,10); if(isNaN(gm)||gm<1||gm>12) continue;
