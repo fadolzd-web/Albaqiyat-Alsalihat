@@ -1396,6 +1396,7 @@ try{
       var raw=(y===sy) ? sayeghDay(y,m,d) : nojumiDay(y,m,d);
       var base=normDay(raw, y===sy?'sayegh':'nojumi');
       if(!base) return null;
+      if(!base.borj && y===sy){ try{ var _njB=nojumiDay(y,m,d); if(_njB&&_njB.borj) base.borj=_njB.borj; }catch(e){} }
       /* V155: برج الخلية من صف اليوم المنزاح، فقط داخل شهر قفل التصحيح */
       try{ var _off=window._taqDayOffset?window._taqDayOffset():0; var _fin=window.FINAL_HIJRI;
         if(_off&&_fin&&Number(base.hy)===Number(_fin.hy)&&Number(base.hm)===Number(_fin.hm)){
@@ -1427,7 +1428,7 @@ try{
   function seamMonthDays(hm, hy){
     var m=parseInt(hm,10), y=parseInt(hy,10);
     if(!m||!y) return {days:[], seam:false};
-    var njMap={}, sgMap={};
+    var njMap={}, sgMap={}, njBorj={};
     try{
       var exp=nojumiTarget();
       var nlist=window._taqwimDB ? (window._taqwimDB.list()||[]) : [];
@@ -1436,11 +1437,11 @@ try{
         if(exp && Number(tb.lat)===Number(parseFloat(exp.lat)) && Number(tb.lng)===Number(parseFloat(exp.lng))){
           var years=tb.years||{};
           Object.keys(years).forEach(function(yk){
-            if(parseInt(yk,10)===sayeghYear()) return;
             var days=(years[yk]||{}).days||{};
             Object.keys(days).forEach(function(k){
               var d=days[k]||{};
-              if(parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
+              if(d.borj && (parseInt(yk,10)===sayeghYear() || (parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m))) njBorj[k]=d.borj;
+              if(parseInt(yk,10)!==sayeghYear() && parseInt(d.hijriYear,10)===y && parseInt(d.hijriMonth,10)===m){
                 var parts=k.split('-');
                 njMap[k]={gy:parseInt(parts[0],10), gm:parseInt(parts[1],10), gd:parseInt(parts[2],10), hd:parseInt(d.hijriDay,10), hm:m, hy:y, src:'nojumi', borj:d.borj||''};
               }
@@ -1471,7 +1472,7 @@ try{
     var merged={};
     Object.keys(njMap).forEach(function(k){ merged[k]=njMap[k]; });
     Object.keys(sgMap).forEach(function(k){ merged[k]=sgMap[k]; });
-    var mergedDays=Object.keys(merged).sort().map(function(k){ return merged[k]; });
+    var mergedDays=Object.keys(merged).sort().map(function(k){ var _d=merged[k]; if(!_d.borj && njBorj[k]) _d.borj=njBorj[k]; return _d; });
     var njKeys=Object.keys(njMap).sort(), sgKeys=Object.keys(sgMap).sort();
     if(!njKeys.length || !sgKeys.length) return {days:mergedDays, seam:false};
     function toTime(dd){ return Date.UTC(dd.gy, dd.gm-1, dd.gd); }
@@ -1514,6 +1515,7 @@ try{
       var borj='';
       if(njMap[k] && njMap[k].borj) borj=njMap[k].borj;
       else if(sgMap[k] && sgMap[k].borj) borj=sgMap[k].borj;
+      else if(njBorj[k]) borj=njBorj[k];
       out.push({gy:dt.getUTCFullYear(), gm:dt.getUTCMonth()+1, gd:dt.getUTCDate(), hd:h, hm:m, hy:y, src:'sayegh', borj:borj, seam:'sayegh30'});
     }
     return {days:out, seam:true};
@@ -19570,73 +19572,6 @@ function cycleTheme(e){
   clearTimeout(tn._h);tn._h=setTimeout(function(){tn.style.display='none'},1400);
 }
 <\/script>
-
-<script>
-/* V188: سجل التعبئة — كبسة في نطاق مدينتك للأدمن فقط */
-(function(){
-  var KEY='_fill_log_v1';
-  window._logFill=function(src,what,ok,detail){
-    try{
-      var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
-      arr.push({t:new Date().toLocaleString('en-GB'),src:src,what:what,ok:!!ok,detail:detail||''});
-      if(arr.length>200) arr=arr.slice(arr.length-200);
-      localStorage.setItem(KEY,JSON.stringify(arr));
-    }catch(e){}
-  };
-  window.addEventListener('nojumi-fill-ready',function(){window._logFill('نجومي','تعبئة نجومي',true,'اكتملت تعبئة سنة/سنوات نجومي');});
-  function isAdmin(){ try{var u=window.__taqCurUser&&window.__taqCurUser(); return !!(u&&(u.role==='admin'||u.isMain));}catch(e){return false;} }
-  function yearsOf(db){
-    var out=[];
-    try{ (db&&db.list?db.list():[]).forEach(function(tb){
-      var ys=tb&&tb.years?Object.keys(tb.years):[];
-      out.push((tb.name||tb.code||'')+': '+(ys.length?ys.sort().join('، '):'فاضي'));
-    }); }catch(e){}
-    return out;
-  }
-  function hasYear(db,y){
-    try{ return (db&&db.list?db.list():[]).some(function(tb){return tb&&tb.years&&tb.years[y]&&tb.years[y].days&&Object.keys(tb.years[y].days).length>300;}); }catch(e){return false;}
-  }
-  function summary(){
-    var cy=new Date().getFullYear(), lines=[];
-    var sg=hasYear(window._sayeghDB,cy), nj=hasYear(window._taqwimDB,cy);
-    var borjY=[]; try{var m=window._sayeghMoonBorjMap||{}; var set={}; Object.keys(m).forEach(function(k){var y=k.slice(0,4); if(/^\d{4}$/.test(y))set[y]=1;}); borjY=Object.keys(set).sort();}catch(e){}
-    lines.push('الشبكة هلّق عم تعرض: '+(sg?'الصائغ (هجري ومواقيت '+cy+')':(nj?'نجومي (الصائغ '+cy+' ناقص)':'لا صائغ ولا نجومي لسنة '+cy)));
-    lines.push('أبراج الشبكة: '+(borjY.indexOf(String(cy))!==-1?'من الصائغ':'من نجومي (الصائغ بعده '+(borjY.join('، ')||'ما رجع')+')'));
-    lines.push('قاعدة الصائغ: '+(yearsOf(window._sayeghDB).join(' | ')||'فاضية'));
-    lines.push('قاعدة نجومي: '+(yearsOf(window._taqwimDB).join(' | ')||'فاضية'));
-    if(!sg) lines.push('الناقص: سنة '+cy+' من الصائغ');
-    return lines;
-  }
-  function openLog(){
-    var old=document.getElementById('fill-log-overlay'); if(old) old.remove();
-    var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
-    var ov=document.createElement('div'); ov.id='fill-log-overlay';
-    ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
-    var box=document.createElement('div');
-    box.style.cssText='background:var(--card-bg,#10241a);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px;font-size:13px;line-height:1.9';
-    var html='<div style="display:flex;justify-content:space-between;align-items:center"><b>سجل التعبئة</b><button id="fill-log-close" style="background:none;border:none;color:#e5484d;font-size:18px;cursor:pointer">✕</button></div>';
-    html+='<div style="margin:8px 0;padding:10px;border:1px solid rgba(212,175,55,.35);border-radius:10px">'+summary().join('<br>')+'</div>';
-    if(!arr.length) html+='<div>السجل فاضي بعد. أعد الدخول أو غيّر المدينة وبيرجع يتعبّى.</div>';
-    arr.slice().reverse().forEach(function(e){
-      html+='<div>'+(e.ok?'✅':'❌')+' <b>'+e.src+'</b> — '+e.what+(e.detail?'<br><span style="opacity:.75">'+e.detail+'</span>':'')+'<br><span style="opacity:.5;font-size:11px">'+e.t+'</span></div><hr style="opacity:.15">';
-    });
-    box.innerHTML=html; ov.appendChild(box); document.body.appendChild(ov);
-    ov.addEventListener('click',function(ev){ if(ev.target===ov||ev.target.id==='fill-log-close') ov.remove(); });
-  }
-  function mount(){
-    var title=document.querySelector('#box-city .live-box-title'); if(!title) return;
-    var btn=document.getElementById('btn-fill-log');
-    if(!btn){
-      btn=document.createElement('button'); btn.id='btn-fill-log'; btn.textContent='سجل';
-      btn.style.cssText='float:left;background:none;border:1px solid rgba(212,175,55,.5);border-radius:8px;padding:2px 12px;font-size:12px;cursor:pointer;color:inherit';
-      btn.addEventListener('click',openLog); title.appendChild(btn);
-    }
-    btn.style.display=isAdmin()?'':'none';
-  }
-  window.addEventListener('taq_auth_changed',mount);
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
-})();
-</script>
 </body>
 </html>
 </script>
@@ -22883,4 +22818,70 @@ window.openQadaPage=function(){
 };
 window.openSection_qada=window.openQadaPage;
 })();</script>
+<script>
+/* V188: سجل التعبئة — كبسة في نطاق مدينتك للأدمن فقط */
+(function(){
+  var KEY='_fill_log_v1';
+  window._logFill=function(src,what,ok,detail){
+    try{
+      var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
+      arr.push({t:new Date().toLocaleString('en-GB'),src:src,what:what,ok:!!ok,detail:detail||''});
+      if(arr.length>200) arr=arr.slice(arr.length-200);
+      localStorage.setItem(KEY,JSON.stringify(arr));
+    }catch(e){}
+  };
+  window.addEventListener('nojumi-fill-ready',function(){window._logFill('نجومي','تعبئة نجومي',true,'اكتملت تعبئة سنة/سنوات نجومي');});
+  function isAdmin(){ try{var u=window.__taqCurUser&&window.__taqCurUser(); return !!(u&&(u.role==='admin'||u.isMain));}catch(e){return false;} }
+  function yearsOf(db){
+    var out=[];
+    try{ (db&&db.list?db.list():[]).forEach(function(tb){
+      var ys=tb&&tb.years?Object.keys(tb.years):[];
+      out.push((tb.name||tb.code||'')+': '+(ys.length?ys.sort().join('، '):'فاضي'));
+    }); }catch(e){}
+    return out;
+  }
+  function hasYear(db,y){
+    try{ return (db&&db.list?db.list():[]).some(function(tb){return tb&&tb.years&&tb.years[y]&&tb.years[y].days&&Object.keys(tb.years[y].days).length>300;}); }catch(e){return false;}
+  }
+  function summary(){
+    var cy=new Date().getFullYear(), lines=[];
+    var sg=hasYear(window._sayeghDB,cy), nj=hasYear(window._taqwimDB,cy);
+    var borjY=[]; try{var m=window._sayeghMoonBorjMap||{}; var set={}; Object.keys(m).forEach(function(k){var y=k.slice(0,4); if(/^\d{4}$/.test(y))set[y]=1;}); borjY=Object.keys(set).sort();}catch(e){}
+    lines.push('الشبكة هلّق عم تعرض: '+(sg?'الصائغ (هجري ومواقيت '+cy+')':(nj?'نجومي (الصائغ '+cy+' ناقص)':'لا صائغ ولا نجومي لسنة '+cy)));
+    lines.push('أبراج الشبكة: '+(borjY.indexOf(String(cy))!==-1?'من الصائغ':'من نجومي (الصائغ بعده '+(borjY.join('، ')||'ما رجع')+')'));
+    lines.push('قاعدة الصائغ: '+(yearsOf(window._sayeghDB).join(' | ')||'فاضية'));
+    lines.push('قاعدة نجومي: '+(yearsOf(window._taqwimDB).join(' | ')||'فاضية'));
+    if(!sg) lines.push('الناقص: سنة '+cy+' من الصائغ');
+    return lines;
+  }
+  function openLog(){
+    var old=document.getElementById('fill-log-overlay'); if(old) old.remove();
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
+    var ov=document.createElement('div'); ov.id='fill-log-overlay';
+    ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+    var box=document.createElement('div');
+    box.style.cssText='background:var(--card-bg,#10241a);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px;font-size:13px;line-height:1.9';
+    var html='<div style="display:flex;justify-content:space-between;align-items:center"><b>سجل التعبئة</b><button id="fill-log-close" style="background:none;border:none;color:#e5484d;font-size:18px;cursor:pointer">✕</button></div>';
+    html+='<div style="margin:8px 0;padding:10px;border:1px solid rgba(212,175,55,.35);border-radius:10px">'+summary().join('<br>')+'</div>';
+    if(!arr.length) html+='<div>السجل فاضي بعد. أعد الدخول أو غيّر المدينة وبيرجع يتعبّى.</div>';
+    arr.slice().reverse().forEach(function(e){
+      html+='<div>'+(e.ok?'✅':'❌')+' <b>'+e.src+'</b> — '+e.what+(e.detail?'<br><span style="opacity:.75">'+e.detail+'</span>':'')+'<br><span style="opacity:.5;font-size:11px">'+e.t+'</span></div><hr style="opacity:.15">';
+    });
+    box.innerHTML=html; ov.appendChild(box); document.body.appendChild(ov);
+    ov.addEventListener('click',function(ev){ if(ev.target===ov||ev.target.id==='fill-log-close') ov.remove(); });
+  }
+  function mount(){
+    var title=document.querySelector('#box-city .live-box-title'); if(!title) return;
+    var btn=document.getElementById('btn-fill-log');
+    if(!btn){
+      btn=document.createElement('button'); btn.id='btn-fill-log'; btn.textContent='سجل';
+      btn.style.cssText='float:left;background:none;border:1px solid rgba(212,175,55,.5);border-radius:8px;padding:2px 12px;font-size:12px;cursor:pointer;color:inherit';
+      btn.addEventListener('click',openLog); title.appendChild(btn);
+    }
+    btn.style.display=isAdmin()?'':'none';
+  }
+  window.addEventListener('taq_auth_changed',mount);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
 </body></html>
