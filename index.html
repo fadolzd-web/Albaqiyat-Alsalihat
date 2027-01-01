@@ -1004,15 +1004,15 @@ window._getActiveBox = function(){ return 'city'; }; // لا تفعيل: بوك�
         let arr = JSON.parse(raw);
         if(Array.isArray(arr)){
           // الخطوة 5 - الكويت 1 مدينة حقيقية، لا تحذفها. الافتراضي النجف 107 أولا، والكويت تبقى.
-          if(!arr.some(c=>String(c.code)===NAJAF_CODE)){
+          if(!arr.some(c=>String(c.name||'').indexOf('نجف')!==-1)){ /* V186: النجف بالهوية لا برقم قديم */
             // أضف النجف أولاً، وحافظ على الكويت وباقي المدن
             arr.unshift(NAJAF_CITY);
             localStorage.setItem(ck, JSON.stringify(arr));
           } else {
             // V89: النجف موجودة - وحّد إحداثياتها على رقم الصائغ من cities.json، ثم انقلها أولا، وحافظ على الكويت والباقي
-            var _n = arr.filter(function(c){return String(c.code)===NAJAF_CODE;})[0];
+            var _n = arr.filter(function(c){return String(c.name||'').indexOf('نجف')!==-1;})[0];
             _n.lat=32.026; _n.lng=44.346;
-            var _rest = arr.filter(function(c){return String(c.code)!==NAJAF_CODE;});
+            var _rest = arr.filter(function(c){return c!==_n;});
             localStorage.setItem(ck, JSON.stringify([_n].concat(_rest)));
           }
         }
@@ -11304,7 +11304,146 @@ function applyMuteStateForAll(){
 
 
 // ===== نظام المدن الموحد - 1444 مدينة - موحد للنافذتين =====
-const MASTER_CITIES_URL='./cities.json';
+const MASTER_CITIES_URL='https://api.sayeghcalendar.com/cities';
+/* V186: قائمة المدن تُنزَّل من الصائغ مباشرة، بلا ملف مدن في الريبو.
+   الفحص بالهوية: مدينتنا مقابل نفس المدينة عنده بالاسم والبلد والإحداثيات.
+   إن غيّر الترقيم، تُحذف قائمتنا وتُعتمد قائمته وتُصحَّح الأكواد المحفوظة. */
+window._normalizeSayeghCities=function(data){
+ try{
+  if(typeof data==='string') data=JSON.parse(data);
+  var list=Array.isArray(data)?data:(data&&(data.data||data.cities||data.results));
+  if(typeof list==='string') list=JSON.parse(list);
+  if(!Array.isArray(list)||list.length<=100) return null;
+  var seen={},out=[],withCoords=0,invalid=false;
+  list.forEach(function(c){
+   if(!c||invalid) return;
+   var code=String(c.code!=null?c.code:(c.id!=null?c.id:(c.city_id!=null?c.city_id:''))).trim();
+   var name=String(c.name||c.city_ar||c.name_ar||c.city||'').trim();
+   if(!/^\d+$/.test(code)||!name||seen[code]) return;
+   seen[code]=1;
+   var lat=parseFloat(c.lat!=null?c.lat:c.latitude);
+   var lng=parseFloat(c.lng!=null?c.lng:(c.longitude!=null?c.longitude:c.lon));
+   var o={name:((name.indexOf('نجف')!==-1&&(c.country_ar||c.country||'')==='العراق')?'النجف الأشرف':name),code:code};
+   if(isFinite(lat)&&isFinite(lng)){ o.lat=lat; o.lng=lng; withCoords++; }
+   var tz=parseFloat(c.tz!=null?c.tz:c.timezone);
+   if(isFinite(tz)) o.tz=tz;
+   var country=c.country_ar||c.country||'';
+   if(country) o.country_ar=String(country);
+   out.push(o);
+  });
+  if(out.length<=100||withCoords<out.length*0.9) return null;
+  var najaf=null;
+  out.forEach(function(c){ if(!najaf&&c.name.indexOf('نجف')!==-1&&(c.country_ar||'')==='العراق') najaf=c; });
+  if(!najaf) return [STRIPPED]
+  return [najaf].concat(out.filter(function(c){ return c!==najaf; }));
+ }catch(e){ return null; }
+};
+window._downloadSayeghCities=async function(){
+ var urls=['https://api.sayeghcalendar.com/cities','https://api.sayeghcalendar.com/calendar-cities'];
+ for(var i=0;i<urls.length;i++){
+  var data=null;
+  try{
+   if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
+    var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:urls[i],headers:{Accept:'application/json'},connectTimeout:20000,readTimeout:20000,responseType:'json'});
+    if(r&&r.status>=200&&r.status<300&&r.data) data=(typeof r.data==='string')?JSON.parse(r.data):r.data;
+   }
+  }catch(e){}
+  if(!data){
+   try{
+    var res=await fetch(urls[i],{headers:{'Accept':'application/json'},cache:'no-store'});
+    if(res&&res.ok) data=await res.json();
+   }catch(e){}
+  }
+  var arr=window._normalizeSayeghCities(data);
+  if(arr&&arr.length>100) return arr;
+ }
+ return null;
+};
+
+window._adoptSayeghCities=function(newList){
+ try{
+  if(!newList||newList.length<=100) return newList;
+  var oldList=null;
+  try{ var _c=getCachedMaster(); if(_c&&_c.length>100) oldList=_c; }catch(e){}
+  if(!oldList&&window._masterCities&&window._masterCities.length>100) oldList=window._masterCities;
+  if(!oldList) oldList=window.MASTER_CITIES_FALLBACK||[];
+  function normName(n){ return String(n||'').replace(/الأشرف/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^0-9a-zA-Z\u0600-\u06FF]/g,'').toLowerCase(); }
+  function countryOf(c){ return String(c.country_ar||c.country||'').trim(); }
+  function coordKey(c){ var la=parseFloat(c.lat),ln=parseFloat(c.lng); return (isFinite(la)&&isFinite(ln))?(la.toFixed(3)+','+ln.toFixed(3)):''; }
+  var byCoord={},byNameCountry={},byName={},newByCode={};
+  newList.forEach(function(c){
+   newByCode[String(c.code)]=c;
+   var ck=coordKey(c); if(ck){ (byCoord[ck]=byCoord[ck]||[]).push(c); }
+   var nk=normName(c.name)+'|'+countryOf(c);
+   byNameCountry[nk]=(byNameCountry[nk]==null)?c:null;
+   var nn=normName(c.name);
+   byName[nn]=(byName[nn]==null)?c:null;
+  });
+  var map={},renumbered=0;
+  oldList.forEach(function(o){
+   if(!o||o.code==null) return;
+   var match=null,ck=coordKey(o);
+   if(ck&&byCoord[ck]){
+    var cand=byCoord[ck].filter(function(c){ return normName(c.name)===normName(o.name)||countryOf(c)===countryOf(o); });
+    if(cand.length===1) match=cand[0];
+   }
+   if(!match) match=byNameCountry[normName(o.name)+'|'+countryOf(o)]||null;
+   if(!match) match=byName[normName(o.name)]||null;
+   if(match){ map[String(o.code)]=String(match.code); if(String(o.code)!==String(match.code)) renumbered++; }
+  });
+  window._sayeghCitiesRenumbered=renumbered;
+  function remap(code){ var c=String(code==null?'':code).trim(); return map[c]||c; }
+  var najafNew=null;
+  newList.forEach(function(c){ if(!najafNew&&String(c.name||'').indexOf('نجف')!==-1&&countryOf(c)==='العراق') najafNew=c; });
+  try{
+   var sel=localStorage.getItem('_selectedSayeghCode');
+   var selNew=sel?remap(sel):(najafNew?String(najafNew.code):sel);
+   if(selNew){ localStorage.setItem('_selectedSayeghCode',selNew); window._selectedSayeghCode=selNew; }
+  }catch(e){}
+  try{
+   var def=localStorage.getItem('_prayer_default_city_v3');
+   var defNew=def?remap(def):(najafNew?String(najafNew.code):def);
+   if(defNew) localStorage.setItem('_prayer_default_city_v3',defNew);
+  }catch(e){}
+  try{
+   var po=JSON.parse(localStorage.getItem('_prayer_city_v4')||'null');
+   if(po&&po.code){ po.code=remap(po.code); if(newByCode[po.code]) po.name=newByCode[po.code].name; localStorage.setItem('_prayer_city_v4',JSON.stringify(po)); }
+  }catch(e){}
+  ['_unified_user_cities_v1','sayegh_dynamic_cities_v3','_prayer_cities_v3'].forEach(function(k){
+   try{
+    var arr=JSON.parse(localStorage.getItem(k)||'null');
+    if(!Array.isArray(arr)) return;
+    var seen={},out=[];
+    arr.forEach(function(c){
+     if(!c||c.code==null) return;
+     var nc=remap(c.code),ne=newByCode[nc];
+     var o=ne?{name:ne.name,code:nc,lat:ne.lat,lng:ne.lng,tz:ne.tz,country_ar:ne.country_ar}:c;
+     if(seen[nc]) return; seen[nc]=1; out.push(o);
+    });
+    localStorage.setItem(k,JSON.stringify(out));
+   }catch(e){}
+  });
+  try{
+   var db=JSON.parse(localStorage.getItem('sayegh_db_v1')||'null');
+   if(db&&Array.isArray(db.tables)){
+    db.tables.forEach(function(t){ if(t&&t.code!=null) t.code=remap(t.code); });
+    localStorage.setItem('sayegh_db_v1',JSON.stringify(db));
+   }
+  }catch(e){}
+  try{
+   var keys=[]; for(var i=0;i<localStorage.length;i++) keys.push(localStorage.key(i));
+   keys.forEach(function(k){
+    var m=String(k||'').match(/^_prayer_cache_v3_(\d+)_(.*)$/);
+    if(m&&map[m[1]]&&map[m[1]]!==m[1]){
+     var nk='_prayer_cache_v3_'+map[m[1]]+'_'+m[2];
+     if(localStorage.getItem(nk)==null) localStorage.setItem(nk,localStorage.getItem(k));
+     localStorage.removeItem(k);
+    }
+   });
+  }catch(e){}
+  return newList;
+ }catch(e){ return newList; }
+};
 const MASTER_CACHE_KEY='_cities_master_cache_v2';
 const USER_CITIES_KEY='sayegh_dynamic_cities_v3';
 const PRAYER_CITIES_KEY='_prayer_cities_v3';
@@ -11616,9 +11755,9 @@ async function fetchMasterCities(){
   var cached=getCachedMaster();
    if(cached && cached.length>=1000){
     var _cf=cached.slice(); // v19: نحافظ على كل المدن، حتى الكويت 1، ما منشيلها
-    var _ex2=null; for(var _i2=0;_i2<_cf.length;_i2++){ if(String(_cf[_i2].code)==='107'){ _ex2=_cf[_i2]; break; } }
+    var _ex2=null; for(var _i2=0;_i2<_cf.length;_i2++){ if(String(_cf[_i2].name||'').indexOf('نجف')!==-1){ _ex2=_cf[_i2]; break; } }
     if(!_ex2){ _ex2={name:'النجف الأشرف',code:'107'}; _cf.unshift(_ex2); }
-    else _cf=[_ex2].concat(_cf.filter(function(c){ return String(c.code)!=='107'; }));
+    else _cf=[_ex2].concat(_cf.filter(function(c){ return c!==_ex2; }));
     /* V90: النجف تحتفظ بإحداثياتها من القاعدة؛ إن كانت مفقودة أو غير رقمية، الرقم الموحد من cities.json. لا كائن بلا إحداثيات أبداً. */
     if(!isFinite(parseFloat(_ex2.lat)) || !isFinite(parseFloat(_ex2.lng))){ _ex2.lat=32.026; _ex2.lng=44.346; }
     cached=_cf;
@@ -11630,30 +11769,22 @@ async function fetchMasterCities(){
    if(window.renderSayeghCities) window.renderSayeghCities();
    /* V183: الكاش للعرض الفوري فقط، ولا يمنع قراءة cities.json الجديد أبداً. */
   }
-  var res=await fetch(MASTER_CITIES_URL+'?v='+Date.now());
-  if(!res.ok) throw new Error('fetch failed');
-  var data=await res.json();
+  var data=await window._downloadSayeghCities();
    if(data&&data.length>100){
-    var _norm = (function(arr){
-      var f=arr.slice(); // v19: نحافظ على كل المدن
-      var _ex=null; for(var _i=0;_i<f.length;_i++){ if(String(f[_i].code)==='107'){ _ex=f[_i]; break; } }
-      if(!_ex){ _ex={name:'النجف الأشرف',code:'107'}; f.unshift(_ex); }
-      else f=[_ex].concat(f.filter(function(c){ return String(c.code)!=='107'; }));
-      /* V90: النجف تحتفظ بإحداثياتها من cities.json؛ إن كانت مفقودة أو غير رقمية، الرقم الموحد. لا كائن بلا إحداثيات أبداً. */
-      if(!isFinite(parseFloat(_ex.lat)) || !isFinite(parseFloat(_ex.lng))){ _ex.lat=32.026; _ex.lng=44.346; }
-      return f;
-    })(data);
-    data=_norm;
-    localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify(data));
+    data=window._adoptSayeghCities(data);
+    /* V184: القائمة تُسلَّم أولاً، والكاش محاولة مستقلة؛ امتلاء التخزين لا يُسقط التحميل. */
     window.MASTER_CITIES=data;
     window._masterCitiesCache=data;
     window._masterCities=data;
     window._sayeghCities=data;
    if(window._prayerNotifyMaster) window._prayerNotifyMaster(data);
    if(window.renderSayeghCities) window.renderSayeghCities();
+    try{ localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify(data)); }catch(e){}
    
    return data;
   }
+  var _st185=document.getElementById('sayegh-beirut-status');
+  if(_st185) _st185.textContent='⚠️ تعذر تنزيل قائمة المدن من الصائغ';
  }catch(e){
   
  }
@@ -11781,6 +11912,8 @@ window.renderSayeghCities=function(){
  if(statusEl && window._masterCities && window._masterCities.length>100){
   if(!/^تم التحديث:|^فشل التحديث:/.test(statusEl.textContent||'')) statusEl.textContent='✅ جاهز - '+window._masterCities.length+' مدينة - اكتب حرفين للبحث';
  }
+ var _si=document.getElementById('sayegh-scope-search');
+ if(_si) _si.placeholder='ابحث عن مدينة... ('+((window._sayeghCities||[]).length)+')';
 };
 
 window.updateSayeghPreview=function(){var code=window._selectedSayeghCode||'236';var disp=document.getElementById('sayegh-city-name-display');if(disp){var cur=(window._sayeghCities||[]).find(function(c){return c.code===code;});if(cur) disp.textContent=cur.name;}};
@@ -12854,7 +12987,7 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
  const LS_DEFAULT='_prayer_default_city_v3';
  const LS_CACHE='_prayer_cache_v3_';
  const MASTER_CACHE_KEY_PRAYER='_cities_master_cache_v2';
- const MASTER_URL_PRAYER='./cities.json';
+ const MASTER_URL_PRAYER='https://api.sayeghcalendar.com/calendar-cities';
  const UNIFIED_USER_KEY_PRAYER='_unified_user_cities_v1';
  const SAYEGH_USER_KEY='_prayer_compat_sayegh_v3';
 
@@ -12897,14 +13030,15 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
     if(window._masterCities && window._masterCities.length>=1000){ if(window._prayerNotifyMaster) window._prayerNotifyMaster(window._masterCities); return; }
     var cached=localStorage.getItem(MASTER_CACHE_KEY_PRAYER);
     if(cached){var arr=JSON.parse(cached);if(arr&&arr.length>=1000){ window._masterCities=arr; window._sayeghCities=arr; window.MASTER_CITIES=arr; if(window._prayerNotifyMaster) window._prayerNotifyMaster(arr); return; }}
-    var res=await fetch(MASTER_URL_PRAYER+'?v='+Date.now());
-    if(!res.ok) return;
-    var data=await res.json();
-    if(data&&data.length>0){
-     localStorage.setItem(MASTER_CACHE_KEY_PRAYER, JSON.stringify(data));
+    var data=window._downloadSayeghCities?await window._downloadSayeghCities():null;
+    if(data&&window._adoptSayeghCities) data=window._adoptSayeghCities(data);
+    if(data&&data.length>100){
      window._masterCities=data;
      window._sayeghCities=data;
-     if(window.getUnifiedCities) window._prayerNotifyMaster(data);
+     window.MASTER_CITIES=data;
+     if(window._prayerNotifyMaster) window._prayerNotifyMaster(data);
+     if(window.renderSayeghCities) window.renderSayeghCities();
+     try{ localStorage.setItem(MASTER_CACHE_KEY_PRAYER, JSON.stringify(data)); }catch(e){}
      
     }
    }catch(e){}
