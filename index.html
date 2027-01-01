@@ -11494,7 +11494,8 @@ function saveCities(arr){
  }catch(e){}
 }
 window./* V74: تعبئة مدينة واحدة — القاعدتان موجودتان بلا قسم إدارة. القاعدة: عبّئ الجديدة أولاً، وإذا نجحت احذف القديمة. */
-window._refillSingleCityDatabases = async function(kind, target){
+window._refillSingleCityDatabases = function(kind, target){ if(window._refillInFlight) return window._refillInFlight; window._refillInFlight=_refillOnce(kind,target).then(function(r){window._refillInFlight=null;return r;},function(e){window._refillInFlight=null;throw e;}); return window._refillInFlight; };
+async function _refillOnce(kind, target){
   try{
     /* V163: الصائغ ونجومي ينطلقان بالتوازي لنفس السنة الحالية — لا ينتظر أحدهما الآخر، وباقي سنوات نجومي تُعبَّأ بالخلفية. */
     var _sgP = (async function(){
@@ -11508,7 +11509,7 @@ window._refillSingleCityDatabases = async function(kind, target){
        if(sgExisting){
          /* V90: جدول 0 ، 0 قديم + هدف بإحداثيات صحيحة = تحديث الإحداثيات في مكانه بلا حذف، ثم التعبئة. */
          try{ if(Number(sgExisting.lat)===0 && Number(sgExisting.lng)===0 && isFinite(target.lat) && isFinite(target.lng) && (target.lat!==0 || target.lng!==0) && api.updateCoords) api.updateCoords(sgExisting.id, target.lat, target.lng); }catch(e){}
-         try{ var r0 = await api.fillCurrentYear(sgExisting.id); sgOk = !!(r0 && r0.ok); if(!sgOk) sgReason = (r0 && r0.reason) || ''; }catch(e){ sgOk=false; }
+         try{ var _cyS=String(new Date().getFullYear()); var _yS=(sgExisting.years||{})[_cyS]; if(_yS&&_yS.days&&Object.keys(_yS.days).length>300){ sgOk=true; try{window._logFill&&window._logFill('الصائغ','سنة '+_cyS,true,'موجودة، ما انجلبت من جديد');}catch(e){} } else { var r0 = await api.fillCurrentYear(sgExisting.id); sgOk = !!(r0 && r0.ok); if(!sgOk) sgReason = (r0 && r0.reason) || ''; } }catch(e){ sgOk=false; }
        } else if(!isFinite(target.lat) || !isFinite(target.lng) || (Number(target.lat)===0 && Number(target.lng)===0)){
          /* V90: هدف بلا إحداثيات صالحة = لا يُنشأ جدول 0 ، 0 أبداً. فشل صريح، والمدينة القديمة تبقى. */
          sgReason = 'إحداثيات المدينة مفقودة — لم يُنشأ جدول جديد.';
@@ -11569,7 +11570,7 @@ window._refillSingleCityDatabases = async function(kind, target){
     await Promise.all([_sgP, _njP]);
     try{ if(window._syncFinalFromGrid) window._syncFinalFromGrid(); }catch(e){}
   }catch(e){}
-};
+}
 /* V79 — الخطوة 4: التحقق من القاعدتين مع السيرفرين. بلا مؤقتات: يُستدعى عند الفتح/العودة/الزر، والاستحقاق يُحسب من طابع زمني: يوم هجري 28/29/30 ← كل 30 دقيقة، غيرها ← كل 24 ساعة. يجلب السنة كاملة (السيرفر لا يعطي يوماً واحداً)، يقارن يوماً بيوم، ويكتب فقط الأيام المتغيرة. الفشل لا يمسّ السليم ولا يحدّث الطابع. */
   window._verifyDatabases = async function(opts){
     try{
@@ -15753,7 +15754,7 @@ async function fetchCityJson(code, gy){
     try{
       var m=window[BORJ_MAP_KEY];
       /* V77: التعبئة تجلب برجًا جديدًا من السيرفر دائمًا — لا تستعمل خريطة العرض (من القاعدة) كأنها بيانات سيرفر. */
-      if(typeof window._sayeghFetchMoonBorj==='function'){ try{ await window._sayeghFetchMoonBorj(); }catch(e){} }
+      if(!window._sayeghMoonBorjTried && typeof window._sayeghFetchMoonBorj==='function'){ try{ await window._sayeghFetchMoonBorj(); }catch(e){} }
       return window[BORJ_MAP_KEY]||{};
     }catch(e){ return {}; }
   }
@@ -18963,7 +18964,7 @@ fillCurrentYearThenBackground:async function(tableId, onProgress){
           var st=document.getElementById('sayegh-beirut-status');
           if(st) st.textContent=(done.length>=total) ? 'اكتملت تعبئة نجومي: '+total+' سنوات.' : 'نجومي: تمت تعبئة سنة '+y+' ('+done.length+' من '+total+')…';
         }catch(e){}
-        try{ window.dispatchEvent(new Event('nojumi-fill-ready')); }catch(e){}
+        try{ window._logFill&&window._logFill('نجومي','سنة '+y,true,'تعبّت ('+done.length+' من '+total+')'); }catch(e){} try{ window.dispatchEvent(new Event('nojumi-fill-ready')); }catch(e){}
       };
       var markDone=function(y){
         if(done.indexOf(y)===-1) done.push(y);
@@ -19573,6 +19574,57 @@ function cycleTheme(e){
   clearTimeout(tn._h);tn._h=setTimeout(function(){tn.style.display='none'},1400);
 }
 <\/script>
+
+<script>
+/* V193: أول فتح — تحديد نطاق المدينة إلزامي، بلا مدينة افتراضية */
+(function(){
+  function code(){ try{return String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){return '';} }
+  if(code()) return;
+  var ov=document.createElement('div'); ov.id='first-city-overlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:2147483646;background:var(--card-bg,#0a1f14);display:flex;flex-direction:column;align-items:center;padding:24px 16px;overflow:auto';
+  ov.innerHTML='<div style="font-size:20px;font-weight:900;margin:24px 0 6px">حدّد نطاق مدينتك</div><div id="fc-status" style="opacity:.8;font-size:13px;margin-bottom:14px">جارٍ تحميل قائمة المدن…</div><input id="fc-search" placeholder="ابحث عن مدينتك" style="width:100%;max-width:480px;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:transparent;color:inherit;font-size:16px;display:none"><div id="fc-list" style="width:100%;max-width:480px;margin-top:10px"></div><button id="fc-retry" style="display:none;margin-top:16px;padding:12px 28px;border-radius:12px;border:1px solid rgba(212,175,55,.6);background:transparent;color:inherit;font-size:15px;cursor:pointer">إعادة المحاولة</button>';
+  function mount(){ if(!document.body){document.addEventListener('DOMContentLoaded',mount);return;} document.body.appendChild(ov); refresh(); }
+  function cities(){ var l=window._sayeghCities||window.MASTER_CITIES||[]; return (l&&l.length>100)?l:null; }
+  function refresh(){
+    var st=document.getElementById('fc-status'), inp=document.getElementById('fc-search'), rt=document.getElementById('fc-retry');
+    if(!st) return;
+    if(cities()){ st.textContent='اختر مدينتك للمتابعة'; inp.style.display=''; rt.style.display='none'; }
+    else { st.textContent='لا اتصال — ما وصلت قائمة المدن'; inp.style.display='none'; rt.style.display=''; }
+  }
+  var prevNotify=window._prayerNotifyMaster;
+  window._prayerNotifyMaster=function(arr){ try{if(prevNotify)prevNotify(arr);}catch(e){} refresh(); };
+  document.addEventListener('input',function(e){
+    if(e.target.id!=='fc-search') return;
+    var q=e.target.value.trim(), list=document.getElementById('fc-list'); list.innerHTML='';
+    if(q.length<2||!cities()) return;
+    cities().filter(function(c){return (c.name||'').indexOf(q)!==-1;}).slice(0,30).forEach(function(c){
+      var b=document.createElement('button');
+      b.textContent=(c.name||'')+(c.country_ar||c.country?' — '+(c.country_ar||c.country):'');
+      b.style.cssText='display:block;width:100%;text-align:right;padding:12px;margin:4px 0;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:transparent;color:inherit;font-size:15px;cursor:pointer';
+      b.onclick=function(){ choose(c); };
+      list.appendChild(b);
+    });
+  });
+  document.addEventListener('click',async function(e){
+    if(e.target.id!=='fc-retry') return;
+    document.getElementById('fc-status').textContent='جارٍ تحميل قائمة المدن…';
+    try{ var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
+      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
+    }catch(err){}
+    refresh();
+  });
+  async function choose(c){
+    var st=document.getElementById('fc-status');
+    st.textContent='جارٍ تحميل البيانات…';
+    document.getElementById('fc-list').innerHTML=''; document.getElementById('fc-search').style.display='none';
+    try{window._logFill&&window._logFill('أول فتح','اختيار المدينة',true,(c.name||'')+' ('+c.code+')');}catch(e){}
+    if(window._saveSayeghCityAtomic) window._saveSayeghCityAtomic(String(c.code));
+    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:String(c.code),name:c.name||'',country:c.country_ar||c.country||'',lat:parseFloat(c.lat)||0,lng:parseFloat(c.lng)||0}); }catch(e){}
+    ov.remove();
+  }
+  mount();
+})();
+</script>
 </body>
 </html>
 </script>
@@ -22831,7 +22883,7 @@ window.openSection_qada=window.openQadaPage;
       localStorage.setItem(KEY,JSON.stringify(arr));
     }catch(e){}
   };
-  window.addEventListener('nojumi-fill-ready',function(){window._logFill('نجومي','تعبئة نجومي',true,'اكتملت تعبئة سنة/سنوات نجومي');});
+  
   function isAdmin(){ try{var u=window.__taqCurUser&&window.__taqCurUser(); return !!(u&&(u.role==='admin'||u.isMain));}catch(e){return false;} }
   function yearsOf(list){
     var out=[];
@@ -22854,14 +22906,15 @@ window.openSection_qada=window.openQadaPage;
     lines.push('أبراج الشبكة: '+(borjY.indexOf(String(cy))!==-1?'من الصائغ':'من نجومي (الصائغ بعده '+(borjY.join('، ')||'ما رجع')+')'));
     lines.push('قاعدة الصائغ: '+(yearsOf(sgList).join(' | ')||'فاضية'));
     lines.push('قاعدة نجومي: '+(yearsOf(njList).join(' | ')||'فاضية'));
-    if(!sg) lines.push('الناقص: سنة '+cy+' من الصائغ');
+    if(!sg) lines.push('الناقص من الصائغ: سنة '+cy);
+    var njMiss=[]; for(var yy=cy-5;yy<=cy+5;yy++){ if(!hasYear(njList,yy)) njMiss.push(yy); } lines.push(njMiss.length?('الناقص من نجومي: '+njMiss.join('، ')):'نجومي كامل: '+(cy-5)+' إلى '+(cy+5));
     return lines;
   }
   function openLog(){
     var old=document.getElementById('fill-log-overlay'); if(old) old.remove();
     var arr=[]; try{arr=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
     var ov=document.createElement('div'); ov.id='fill-log-overlay';
-    ov.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+    ov.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
     var box=document.createElement('div');
     box.style.cssText='background:var(--card-bg,#10241a);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px;font-size:13px;line-height:1.9';
     var html='<div style="display:flex;justify-content:space-between;align-items:center"><b>سجل التعبئة</b><button id="fill-log-close" style="background:none;border:none;color:#e5484d;font-size:18px;cursor:pointer">✕</button></div>';
