@@ -19576,91 +19576,6 @@ function cycleTheme(e){
 }
 <\/script>
 
-<script>
-/* V193: أول فتح — تحديد نطاق المدينة إلزامي، بلا مدينة افتراضية */
-(function(){
-  function code(){ try{return String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){return '';} }
-  if(code()) return;
-  var ov=document.createElement('div'); ov.id='first-city-overlay';
-  ov.style.cssText='position:fixed;inset:0;z-index:2147483646;background:var(--card-bg,#0a1f14);display:flex;flex-direction:column;align-items:center;padding:24px 16px;overflow:auto';
-  ov.innerHTML='<div style="font-size:20px;font-weight:900;margin:24px 0 6px">حدّد نطاق مدينتك</div><div id="fc-status" style="opacity:.8;font-size:13px;margin-bottom:14px">جارٍ تحميل قائمة المدن…</div><input id="fc-search" placeholder="ابحث عن مدينتك" style="width:100%;max-width:480px;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:transparent;color:inherit;font-size:16px;display:none"><div id="fc-list" style="width:100%;max-width:480px;margin-top:10px"></div><button id="fc-retry" style="display:none;margin-top:16px;padding:12px 28px;border-radius:12px;border:1px solid rgba(212,175,55,.6);background:transparent;color:inherit;font-size:15px;cursor:pointer">إعادة المحاولة</button>';
-  function mount(){ if(!document.body){document.addEventListener('DOMContentLoaded',mount);return;} document.body.appendChild(ov); refresh(); }
-  function cities(){ var l=window._sayeghCities||window.MASTER_CITIES||[]; return (l&&l.length>100)?l:null; }
-  function refresh(){
-    var st=document.getElementById('fc-status'), inp=document.getElementById('fc-search'), rt=document.getElementById('fc-retry');
-    if(!st) return;
-    if(cities()){ st.textContent='اختر مدينتك للمتابعة'; inp.style.display=''; rt.style.display='none'; }
-    else { st.textContent='لا اتصال — ما وصلت قائمة المدن'; inp.style.display='none'; rt.style.display=''; }
-  }
-  var prevNotify=window._prayerNotifyMaster;
-  window._prayerNotifyMaster=function(arr){ try{if(prevNotify)prevNotify(arr);}catch(e){} refresh(); };
-  document.addEventListener('input',function(e){
-    if(e.target.id!=='fc-search') return;
-    var q=e.target.value.trim(), list=document.getElementById('fc-list'); list.innerHTML='';
-    if(q.length<2||!cities()) return;
-    cities().filter(function(c){return (c.name||'').indexOf(q)!==-1;}).slice(0,30).forEach(function(c){
-      var b=document.createElement('button');
-      b.textContent=(c.name||'')+(c.country_ar||c.country?' — '+(c.country_ar||c.country):'');
-      b.style.cssText='display:block;width:100%;text-align:right;padding:12px;margin:4px 0;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:transparent;color:inherit;font-size:15px;cursor:pointer';
-      b.onclick=function(){ choose(c); };
-      list.appendChild(b);
-    });
-  });
-  document.addEventListener('click',async function(e){
-    if(e.target.id!=='fc-retry') return;
-    document.getElementById('fc-status').textContent='جارٍ تحميل قائمة المدن…';
-    try{ var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
-      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
-    }catch(err){}
-    refresh();
-  });
-  async function choose(c){
-    var st=document.getElementById('fc-status');
-    st.textContent='جارٍ تحميل البيانات…';
-    document.getElementById('fc-list').innerHTML=''; document.getElementById('fc-search').style.display='none';
-    try{window._logFill&&window._logFill('أول فتح','اختيار المدينة',true,(c.name||'')+' ('+c.code+')');}catch(e){}
-    if(window._saveSayeghCityAtomic) window._saveSayeghCityAtomic(String(c.code));
-    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:String(c.code),name:c.name||'',country:c.country_ar||c.country||'',lat:parseFloat(c.lat)||0,lng:parseFloat(c.lng)||0}); }catch(e){}
-    ov.remove();
-  }
-  mount();
-})();
-</script>
-
-<script>
-/* V196: فحص تحديث الصايغ كل دخول — /signal */
-(function(){
-  async function check(){
-    var val=null;
-    try{
-      if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
-        var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:'https://api.sayeghcalendar.com/signal',headers:{accept:'*/*'}});
-        if(r&&r.status>=200&&r.status<300) val=String(r.data).trim();
-      } else {
-        var res=await fetch('https://api.sayeghcalendar.com/signal',{cache:'no-store'});
-        if(res&&res.ok) val=String(await res.text()).trim();
-      }
-    }catch(e){}
-    if(val===null||val===''){ try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',false,'ما وصل رد');}catch(e){} return; }
-    var old=null; try{old=localStorage.getItem('_sayegh_signal_val');}catch(e){}
-    try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',true,'الرد: '+val+(old===null?' (أول مرة)':(old===val?' — ما في تحديث':' — في تحديث، كان '+old)));}catch(e){}
-    try{localStorage.setItem('_sayegh_signal_val',val);}catch(e){}
-    if(old===null||old===val) return;
-    /* في تحديث: مدن جديدة، مطابقة بالهوية، وتعبئة قسرية للسنة */
-    try{
-      var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
-      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
-    }catch(e){}
-    var code=''; try{code=String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){}
-    if(!code) return;
-    var city=null; (window._sayeghCities||[]).forEach(function(c){ if(String(c.code)===code) city=c; });
-    window._sayeghForceRefill=true;
-    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:code,name:city?(city.name||''):'',country:city?(city.country_ar||city.country||''):'',lat:city?(parseFloat(city.lat)||0):0,lng:city?(parseFloat(city.lng)||0):0}); }catch(e){}
-    window._sayeghForceRefill=false;
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',check); else check();
-})();
-</script>
 </body>
 </html>
 </script>
@@ -22974,6 +22889,91 @@ window.openSection_qada=window.openQadaPage;
   }
   window.addEventListener('taq_auth_changed',mount);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<script>
+/* V193: أول فتح — تحديد نطاق المدينة إلزامي، بلا مدينة افتراضية */
+(function(){
+  function code(){ try{return String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){return '';} }
+  if(code()) return;
+  var ov=document.createElement('div'); ov.id='first-city-overlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:2147483646;background:var(--card-bg,#0a1f14);display:flex;flex-direction:column;align-items:center;padding:24px 16px;overflow:auto';
+  ov.innerHTML='<div style="font-size:20px;font-weight:900;margin:24px 0 6px">حدّد نطاق مدينتك</div><div id="fc-status" style="opacity:.8;font-size:13px;margin-bottom:14px">جارٍ تحميل قائمة المدن…</div><input id="fc-search" placeholder="ابحث عن مدينتك" style="width:100%;max-width:480px;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:transparent;color:inherit;font-size:16px;display:none"><div id="fc-list" style="width:100%;max-width:480px;margin-top:10px"></div><button id="fc-retry" style="display:none;margin-top:16px;padding:12px 28px;border-radius:12px;border:1px solid rgba(212,175,55,.6);background:transparent;color:inherit;font-size:15px;cursor:pointer">إعادة المحاولة</button>';
+  function mount(){ if(!document.body){document.addEventListener('DOMContentLoaded',mount);return;} document.body.appendChild(ov); refresh(); }
+  function cities(){ var l=window._sayeghCities||window.MASTER_CITIES||[]; return (l&&l.length>100)?l:null; }
+  function refresh(){
+    var st=document.getElementById('fc-status'), inp=document.getElementById('fc-search'), rt=document.getElementById('fc-retry');
+    if(!st) return;
+    if(cities()){ st.textContent='اختر مدينتك للمتابعة'; inp.style.display=''; rt.style.display='none'; }
+    else { st.textContent='لا اتصال — ما وصلت قائمة المدن'; inp.style.display='none'; rt.style.display=''; }
+  }
+  var prevNotify=window._prayerNotifyMaster;
+  window._prayerNotifyMaster=function(arr){ try{if(prevNotify)prevNotify(arr);}catch(e){} refresh(); };
+  document.addEventListener('input',function(e){
+    if(e.target.id!=='fc-search') return;
+    var q=e.target.value.trim(), list=document.getElementById('fc-list'); list.innerHTML='';
+    if(q.length<2||!cities()) return;
+    cities().filter(function(c){return (c.name||'').indexOf(q)!==-1;}).slice(0,30).forEach(function(c){
+      var b=document.createElement('button');
+      b.textContent=(c.name||'')+(c.country_ar||c.country?' — '+(c.country_ar||c.country):'');
+      b.style.cssText='display:block;width:100%;text-align:right;padding:12px;margin:4px 0;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:transparent;color:inherit;font-size:15px;cursor:pointer';
+      b.onclick=function(){ choose(c); };
+      list.appendChild(b);
+    });
+  });
+  document.addEventListener('click',async function(e){
+    if(e.target.id!=='fc-retry') return;
+    document.getElementById('fc-status').textContent='جارٍ تحميل قائمة المدن…';
+    try{ var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
+      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
+    }catch(err){}
+    refresh();
+  });
+  async function choose(c){
+    var st=document.getElementById('fc-status');
+    st.textContent='جارٍ تحميل البيانات…';
+    document.getElementById('fc-list').innerHTML=''; document.getElementById('fc-search').style.display='none';
+    try{window._logFill&&window._logFill('أول فتح','اختيار المدينة',true,(c.name||'')+' ('+c.code+')');}catch(e){}
+    if(window._saveSayeghCityAtomic) window._saveSayeghCityAtomic(String(c.code));
+    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:String(c.code),name:c.name||'',country:c.country_ar||c.country||'',lat:parseFloat(c.lat)||0,lng:parseFloat(c.lng)||0}); }catch(e){}
+    ov.remove();
+  }
+  mount();
+})();
+</script>
+
+<script>
+/* V196: فحص تحديث الصايغ كل دخول — /signal */
+(function(){
+  async function check(){
+    var val=null;
+    try{
+      if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
+        var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:'https://api.sayeghcalendar.com/signal',headers:{accept:'*/*'}});
+        if(r&&r.status>=200&&r.status<300) val=String(r.data).trim();
+      } else {
+        var res=await fetch('https://api.sayeghcalendar.com/signal',{cache:'no-store'});
+        if(res&&res.ok) val=String(await res.text()).trim();
+      }
+    }catch(e){}
+    if(val===null||val===''){ try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',false,'ما وصل رد');}catch(e){} return; }
+    var old=null; try{old=localStorage.getItem('_sayegh_signal_val');}catch(e){}
+    try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',true,'الرد: '+val+(old===null?' (أول مرة)':(old===val?' — ما في تحديث':' — في تحديث، كان '+old)));}catch(e){}
+    try{localStorage.setItem('_sayegh_signal_val',val);}catch(e){}
+    if(old===null||old===val) return;
+    /* في تحديث: مدن جديدة، مطابقة بالهوية، وتعبئة قسرية للسنة */
+    try{
+      var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
+      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
+    }catch(e){}
+    var code=''; try{code=String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){}
+    if(!code) return;
+    var city=null; (window._sayeghCities||[]).forEach(function(c){ if(String(c.code)===code) city=c; });
+    window._sayeghForceRefill=true;
+    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:code,name:city?(city.name||''):'',country:city?(city.country_ar||city.country||''):'',lat:city?(parseFloat(city.lat)||0):0,lng:city?(parseFloat(city.lng)||0):0}); }catch(e){}
+    window._sayeghForceRefill=false;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',check); else check();
 })();
 </script>
 </body></html>
