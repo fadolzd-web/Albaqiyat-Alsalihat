@@ -9917,7 +9917,7 @@ var __extra=[['qada','قضائي','data:image/webp;base64,UklGRmRjAABXRUJQVlA4WA
             className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
               onClick:()=>v22SetAcc(v22Acc==="acc"?null:"acc"),style: {
                 cursor:"pointer"
-              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات",a("span", {
+              },className:"font-bold text-white text-[14px]",children:["👤 الحسابات والإدارة",a("span", {
                 style: {
                   float:"left",opacity:.55
                 },children:v22Acc==="acc"?"▴":"▾"
@@ -9935,7 +9935,29 @@ var __extra=[['qada','قضائي','data:image/webp;base64,UklGRmRjAABXRUJQVlA4WA
                   if(window.openLogin)window.openLogin()
                 },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
                 children:"تسجيل دخول"
-              })]
+              }),fe?s("div", {
+                className:"grid grid-cols-2 gap-2",children:[a("button", {
+                  onClick:()=> {
+                    Pt(!0)
+                  },className:"w-full h-11 rounded-xl bg-purple-600 text-white font-bold text-[13px]",children:"🏷️ إدارة الأقسام"
+                }),a("button", {
+                  onClick:()=> {
+                    Za()
+                  },className:"w-full h-11 rounded-xl bg-emerald-600 text-white font-bold text-[13px]",children:"➕ إضافة مناسبة"
+                }),a("button", {
+                  onClick:()=> {
+                    if(window.openDataManager)window.openDataManager('events')
+                  },className:"w-full h-11 rounded-xl bg-[#1a3a2a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
+                  children:"🗂️ إدارة البيانات"
+                }),a("button", {
+                  onClick:()=> {
+                    if(window.openAcc)window.openAcc()
+                  },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
+                  children:"👤 إدارة الحسابات"
+                })]
+              }):s("div", {
+            className:"border border-white/10 rounded-xl p-3 text-center text-[12px] text-white/50 mt-auto",children:"🔒 إدارة الأقسام والمناسبات مقفولة - سجل دخول لفتحها"
+          })]
             })]
           }),s("div", {
             className:"border border-[#d4af37]/30 rounded-xl p-3 bg-black/20",children:[s("h3", {
@@ -10105,40 +10127,6 @@ var __extra=[['qada','قضائي','data:image/webp;base64,UklGRmRjAABXRUJQVlA4WA
                 children:"فحص الحسّاس المختار"
               })]
             })]
-          }),fe?s("div", {
-            className:"border border-purple-500/40 rounded-xl p-3 bg-purple-900/10",children:[s("h3", {
-              onClick:()=>v22SetAcc(v22Acc==="admin"?null:"admin"),style: {
-                cursor:"pointer"
-              },className:"font-bold text-white text-[14px]",children:["🛠️ إدارة",a("span", {
-                style: {
-                  float:"left",opacity:.55
-                },children:v22Acc==="admin"?"▴":"▾"
-              })]
-            }),v22Acc==="admin"&&s("div", {
-              className:"mt-2",children:[s("div", {
-                className:"grid grid-cols-2 gap-2",children:[a("button", {
-                  onClick:()=> {
-                    Pt(!0)
-                  },className:"w-full h-11 rounded-xl bg-purple-600 text-white font-bold text-[13px]",children:"🏷️ إدارة الأقسام"
-                }),a("button", {
-                  onClick:()=> {
-                    Za()
-                  },className:"w-full h-11 rounded-xl bg-emerald-600 text-white font-bold text-[13px]",children:"➕ إضافة مناسبة"
-                }),a("button", {
-                  onClick:()=> {
-                    if(window.openDataManager)window.openDataManager('events')
-                  },className:"w-full h-11 rounded-xl bg-[#1a3a2a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
-                  children:"🗂️ إدارة البيانات"
-                }),a("button", {
-                  onClick:()=> {
-                    if(window.openAcc)window.openAcc()
-                  },className:"w-full h-11 rounded-xl bg-[#132a1a] border border-[#d4af37]/40 text-[#d4af37] font-bold text-[13px]",
-                  children:"👤 إدارة الحسابات"
-                })]
-              })]
-            })]
-          }):s("div", {
-            className:"border border-white/10 rounded-xl p-3 text-center text-[12px] text-white/50 mt-auto",children:"🔒 إدارة الأقسام والمناسبات مقفولة - سجل دخول لفتحها"
           })]
         })]
       })]
@@ -12623,6 +12611,7 @@ document.addEventListener('click', function(e){ try{ var b=e.target && e.target.
   }
   setTimeout(function(){ dailyAndIstihlalCheck(); armIstihlal(); },best-now);
  }
+ window.dailyAndIstihlalCheck=dailyAndIstihlalCheck;
  function startScheduler(){
   cleanupOldFetchKeys();
   if(istihlalArmed)return; istihlalArmed=true;
@@ -12963,13 +12952,13 @@ document.addEventListener('click', function(e){ try{ if(e.target && e.target.clo
 <script id="sayegh-city-full-logic">
 (function(){
 const SOURCES_DIRECT = [];
-async function fetchDirect(targetUrl){try{let r;if(window._fetchUnified){r=await window._fetchUnified(targetUrl+"?_cb="+Date.now(),{cache:"no-store"},4500);}else{let c=new AbortController();let t=setTimeout(()=>c.abort(),4500);r=await fetch(targetUrl+"?_cb="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);}if(r&&r.ok){let h=await r.text();if(h.length>800)return{html:h};}}catch(e){}for(let p of SOURCES_DIRECT){try{let url=p.tmpl+(p.encode?encodeURIComponent(targetUrl):targetUrl);let r=await fetch(url,{cache:"no-store"});if(!r.ok)continue;let txt=p.type==="json"?(await r.json()).contents||"":await r.text();if(txt.length>800)return{html:txt};}catch(e){}}return null;}
+async function fetchDirect(targetUrl){try{if(window.fetchDirectName){let rr=await window.fetchDirectName(targetUrl);if(rr&&rr.html&&rr.html.length>800)return{html:rr.html};}}catch(e){}try{let r;if(window._fetchUnified){r=await window._fetchUnified(targetUrl+"?_cb="+Date.now(),{cache:"no-store"},12000);}else{let c=new AbortController();let t=setTimeout(()=>c.abort(),12000);r=await fetch(targetUrl+"?_cb="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);}if(r&&r.ok){let h=await r.text();if(h.length>800)return{html:h};}}catch(e){}for(let p of SOURCES_DIRECT){try{let url=p.tmpl+(p.encode?encodeURIComponent(targetUrl):targetUrl);let r=await fetch(url,{cache:"no-store"});if(!r.ok)continue;let txt=p.type==="json"?(await r.json()).contents||"":await r.text();if(txt.length>800)return{html:txt};}catch(e){}}return null;}
 function toWestern(s){ return window._toLat ? window._toLat(s) : (s||""); }
 function strip(s){ return window._normalizeArabic ? window._normalizeArabic(s) : (s||""); }
 function getHijriFinal(){try{let f=null;if(window.getFinalHijri)f=window.getFinalHijri();else if(window.FINAL_HIJRI)f=window.FINAL_HIJRI;else if(window.FINAL)f=window.FINAL;if(f&&f.hy&&f.hm){return{y:parseInt(f.hy),m:parseInt(f.hm)-1,hy:f.hy,hm:f.hm,hd:f.hd,hmName:f.hmName||"",finalStr:f.finalStr||""};}}catch(e){}try{let raw=localStorage.getItem('taqweem_final_unified');if(raw){let obj=JSON.parse(raw);if(obj&&obj.hy&&obj.hm)return{y:parseInt(obj.hy),m:parseInt(obj.hm)-1,hy:obj.hy,hm:obj.hm,hd:obj.hd,hmName:obj.hmName||"",finalStr:obj.finalStr||""};}}catch(e){}return{y:new Date().getFullYear(),m:0,hy:0,hm:1,hd:1,hmName:"",finalStr:"جارٍ الجلب…"};}
 const MONTHS={0:["محرم"],1:["صفر"],2:["ربيع الاول","ربيع الأول"],3:["ربيع الثاني","ربيع الاخر"],4:["جمادى الاولى","جمادى الأولى"],5:["جمادى الاخرة","جمادى الآخرة"],6:["رجب"],7:["شعبان"],8:["رمضان"],9:["شوال"],10:["ذو القعدة","ذو القعده"],11:["ذو الحجة","ذو الحجه"]};
 function parseMsgs(h){let msgs=[];let re=/<div class="tgme_widget_message_wrap[^>]*>[\s\S]*?data-post="[^"]*\/(\d+)"[\s\S]*?<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>[\s\S]*?<time[^>]*datetime="([^"]+)"[^>]*>([^<]+)<\/time>/gi,m;while((m=re.exec(h))!==null){let id=parseInt(m[1]);let txt=m[2].replace(/<br.*?>/gi,"\n").replace(/<[^>]+>/g,"").trim();if(txt.length>30)msgs.push({id,text:txt,displayDate:m[4]});}return msgs;}
-function is48(t){let c=strip(t);if(!c.includes("الموضوع"))return false;return c.includes("رصد هلال")||c.includes("رصد الهلال")||c.includes("تعذر رؤيه هلال")||c.includes("تعذر رؤيه الهلال");}
+function is48(t){let c=strip(t);let i=c.indexOf("الموضوع");if(i<0)return false;let seg=c.slice(i+7);let nl=seg.indexOf("\n");if(nl>=0)seg=seg.slice(0,nl);else seg=seg.slice(0,120);if(!seg.includes("هلال"))return false;return seg.includes("رصد")||seg.includes("تحري")||seg.includes("استهلال")||seg.includes("ثبوت")||seg.includes("رويه")||seg.includes("رؤيه");}
 function hasMonthYear(t,monthIdx,year){let c=strip(t);let hasM=(MONTHS[monthIdx]||[]).some(n=>c.includes(strip(n)));if(!hasM)return false;return toWestern(t).includes(year.toString());}
 function openBayanModal(){let old=document.getElementById("nojumi-bayan-modal");if(old)old.remove();let d=document.createElement("div");d.id="nojumi-bayan-modal";d.style.cssText="position:fixed;inset:0;z-index:999999;background:" + TK("c-rgba-0-0-0-0p88") + ";display:flex;align-items:center;justify-content:center;padding:12px;";d.innerHTML="<div id=\"nojumi-bayan-box\" style=\"background:" + TK("c-132a1a") + ";border:1px solid " + TK("c-rgba-212-175-55-0p25") + ";border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:0;box-shadow:0 20px 60px " + TK("c-rgba-0-0-0-0p8") + ";\"></div>";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d){d.remove();}});return document.getElementById("nojumi-bayan-box");}
 window.showSayeghBayanList=async function(){
@@ -15765,10 +15754,11 @@ async function njP_getTimes(force){
       var db=null;
       if(bridge){
         try{ db=loadFromFile(key); }catch(e){ db=null; }
+        if(db){ try{ localStorage.removeItem(key); }catch(e){} }
         if(!db){
           try{ var s=localStorage.getItem(key); if(s){ var o=JSON.parse(s); if(o&&Array.isArray(o.tables)) db=o; } }catch(e){}
           if(!db) db={version:1,tables:[],activeTableId:null};
-          try{ saveToFile(key,db); }catch(e){}
+          try{ saveToFile(key,db); try{ localStorage.removeItem(key); }catch(e){} }catch(e){}
           cache[key]=db; return db;
         }
       }else{
@@ -23007,7 +22997,7 @@ window.openSection_qada=window.openQadaPage;
 })();
 </script>
 <script>
-/* V204: أول فتح — نفس نافذة نطاق مدينتك شكلاً وبحثاً، إلزامية بلا مدينة افتراضية */
+/* V208: أول فتح — نفس نافذة نطاق مدينتك شكلاً وبحثاً، إلزامية بلا مدينة افتراضية */
 (function(){
   function code(){ try{return String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){return '';} }
   if(code()) return;
