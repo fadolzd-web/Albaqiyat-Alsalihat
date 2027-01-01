@@ -11487,6 +11487,7 @@ window._refillForCurrentSayeghCity = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
+    if(!city){ try{ var _dbl2=(window._sayeghDB?window._sayeghDB.list():[])||[]; for(var _dj=0;_dj<_dbl2.length;_dj++){ if(String(_dbl2[_dj].code)===String(code)){ city={name:_dbl2[_dj].name||'',country:_dbl2[_dj].country||'',lat:_dbl2[_dj].lat,lng:_dbl2[_dj].lng}; break; } } }catch(e){} }
     if(!city){ window._refillPending=true; return; }
     if(window._refillSingleCityDatabases) window._refillSingleCityDatabases('sayegh', {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0});
   }catch(e){}
@@ -11499,6 +11500,7 @@ window._fillSingleCityOnFirstOpen = function(){
     var list = (window._sayeghCities && window._sayeghCities.length ? window._sayeghCities : (window.MASTER_CITIES||[]));
     var city = null;
     for(var i=0;i<list.length;i++){ if(String(list[i].code)===String(code)){ city=list[i]; break; } }
+    if(!city){ try{ var _dbl=(window._sayeghDB?window._sayeghDB.list():[])||[]; for(var _di=0;_di<_dbl.length;_di++){ if(String(_dbl[_di].code)===String(code)){ city={name:_dbl[_di].name||'',country:_dbl[_di].country||'',lat:_dbl[_di].lat,lng:_dbl[_di].lng}; break; } } }catch(e){} }
     if(!city){ window._firstOpenPending=true; return; }
     var target = {code:String(code), name:city.name||'', country:city.country_ar||city.country||'', lat:parseFloat(city.lat)||0, lng:parseFloat(city.lng)||0};
     /* هل قاعدة الصائغ ناقصة مدينة اليوم؟ */
@@ -11626,17 +11628,12 @@ async function fetchMasterCities(){
     window._sayeghCities=cached;
    if(window._prayerNotifyMaster) window._prayerNotifyMaster(cached);
    if(window.renderSayeghCities) window.renderSayeghCities();
-   return cached;
+   /* V183: الكاش للعرض الفوري فقط، ولا يمنع قراءة cities.json الجديد أبداً. */
   }
-     // v19: المدن خارج الكود - إذا كنا على الاحتياطية فقط (7 مدن) نكمل لجلب cities.json
-   if(window.MASTER_CITIES && window.MASTER_CITIES.length>100){
-    
-    return window.MASTER_CITIES;
-   }
   var res=await fetch(MASTER_CITIES_URL+'?v='+Date.now());
   if(!res.ok) throw new Error('fetch failed');
   var data=await res.json();
-   if(data&&data.length>0){
+   if(data&&data.length>100){
     var _norm = (function(arr){
       var f=arr.slice(); // v19: نحافظ على كل المدن
       var _ex=null; for(var _i=0;_i<f.length;_i++){ if(String(f[_i].code)==='107'){ _ex=f[_i]; break; } }
@@ -12897,9 +12894,9 @@ var _origApply=window.applyMuteStateForAll;window.applyMuteStateForAll=function(
   async function loadMasterForPrayer(){
    try{
     // إذا الموحد حمّل، لا حاجة
-    if(window._masterCities && window._masterCities.length>=1000) return;
+    if(window._masterCities && window._masterCities.length>=1000){ if(window._prayerNotifyMaster) window._prayerNotifyMaster(window._masterCities); return; }
     var cached=localStorage.getItem(MASTER_CACHE_KEY_PRAYER);
-    if(cached){var arr=JSON.parse(cached);if(arr&&arr.length>=1000) return;}
+    if(cached){var arr=JSON.parse(cached);if(arr&&arr.length>=1000){ window._masterCities=arr; window._sayeghCities=arr; window.MASTER_CITIES=arr; if(window._prayerNotifyMaster) window._prayerNotifyMaster(arr); return; }}
     var res=await fetch(MASTER_URL_PRAYER+'?v='+Date.now());
     if(!res.ok) return;
     var data=await res.json();
@@ -17686,7 +17683,7 @@ window.addEventListener('hashchange',function(){
     }catch(e){
     }finally{
       window._sayeghMoonBorjFetching=false;
-      window._sayeghMoonBorjTried=true; try{window.dispatchEvent(new Event('sayegh-borj-ready'));}catch(e){}
+      try{ var _nd=new Date(); var _nk=_nd.getFullYear()+'-'+((_nd.getMonth()+1)<10?'0'+(_nd.getMonth()+1):''+(_nd.getMonth()+1))+'-'+(_nd.getDate()<10?'0'+_nd.getDate():''+_nd.getDate()); window._sayeghMoonBorjTried=!!(typeof map!=='undefined' && map && map[_nk]); }catch(e){ window._sayeghMoonBorjTried=false; } try{window.dispatchEvent(new Event('sayegh-borj-ready'));}catch(e){}
       try{ if(window._sayeghRenderDayExtras && document.getElementById('sg-day-extra')) window._sayeghRenderDayExtras(); }catch(e2){}
       try{ var _sel=document.getElementById('sg-month-sel'); var _cur=_sel && _sel.value ? _sel.value : ''; if(window._sayeghRenderMonth && document.getElementById('sg-month-list')) window._sayeghRenderMonth(_cur); }catch(e3){}
     }
