@@ -32,7 +32,6 @@ jobs:
         run: |
           npm install || true
           npm install @capacitor/local-notifications@^6.0.0 @capacitor/geolocation@^6.0.0 @capacitor/background-fetch || true
-          npm install @capacitor-community/sqlite@6.0.2
           pip install Pillow -q
       - name: Add android
         run: |
@@ -386,6 +385,62 @@ jobs:
              try{ getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(color)); }catch(Exception ignored){}
              try{ if(bridge!=null&&bridge.getWebView()!=null) bridge.getWebView().setBackgroundColor(color); }catch(Exception ignored){}
            }
+           public class BaqiyatDbBridge{
+             private android.database.sqlite.SQLiteDatabase db=null;
+             private synchronized android.database.sqlite.SQLiteDatabase open(){
+               if(db==null||!db.isOpen()) db=android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(new java.io.File(getFilesDir(),"baqiyat.db"),null);
+               return db;
+             }
+             private Object[] binds(String paramsJson) throws Exception{
+               org.json.JSONArray a=new org.json.JSONArray(paramsJson==null||paramsJson.isEmpty()?"[]":paramsJson);
+               Object[] out=new Object[a.length()];
+               for(int i=0;i<a.length();i++) out[i]=a.isNull(i)?null:String.valueOf(a.get(i));
+               return out;
+             }
+             private String[] bindStrings(String paramsJson) throws Exception{
+               Object[] b=binds(paramsJson); String[] out=new String[b.length];
+               for(int i=0;i<b.length;i++) out[i]=b[i]==null?null:String.valueOf(b[i]);
+               return out;
+             }
+             @JavascriptInterface public synchronized String query(String sql,String paramsJson){
+               android.database.Cursor c=null;
+               try{
+                 c=open().rawQuery(sql,bindStrings(paramsJson));
+                 org.json.JSONArray rows=new org.json.JSONArray();
+                 while(c.moveToNext()){
+                   org.json.JSONObject row=new org.json.JSONObject();
+                   for(int i=0;i<c.getColumnCount();i++){
+                     int t=c.getType(i);
+                     if(t==android.database.Cursor.FIELD_TYPE_NULL) row.put(c.getColumnName(i),org.json.JSONObject.NULL);
+                     else if(t==android.database.Cursor.FIELD_TYPE_INTEGER) row.put(c.getColumnName(i),c.getLong(i));
+                     else if(t==android.database.Cursor.FIELD_TYPE_FLOAT) row.put(c.getColumnName(i),c.getDouble(i));
+                     else row.put(c.getColumnName(i),c.getString(i));
+                   }
+                   rows.put(row);
+                 }
+                 return rows.toString();
+               }catch(Exception e){ return "{\"error\":\""+String.valueOf(e.getMessage()).replace("\\"," ").replace("\""," ")+"\"}"; }
+               finally{ if(c!=null) c.close(); }
+             }
+             @JavascriptInterface public synchronized String run(String sql,String paramsJson){
+               try{ open().execSQL(sql,binds(paramsJson)); return "{\"ok\":true}"; }
+               catch(Exception e){ return "{\"error\":\""+String.valueOf(e.getMessage()).replace("\\"," ").replace("\""," ")+"\"}"; }
+             }
+             @JavascriptInterface public synchronized String batch(String json){
+               android.database.sqlite.SQLiteDatabase d=open();
+               try{
+                 org.json.JSONArray arr=new org.json.JSONArray(json);
+                 d.beginTransaction();
+                 for(int i=0;i<arr.length();i++){
+                   org.json.JSONArray st=arr.getJSONArray(i);
+                   d.execSQL(st.getString(0),binds(st.length()>1?st.getJSONArray(1).toString():"[]"));
+                 }
+                 d.setTransactionSuccessful();
+                 return "{\"ok\":true,\"count\":"+arr.length()+"}";
+               }catch(Exception e){ return "{\"error\":\""+String.valueOf(e.getMessage()).replace("\\"," ").replace("\""," ")+"\"}"; }
+               finally{ try{ d.endTransaction(); }catch(Exception ignored){} }
+             }
+           }
            public class BarsBridge{
              @JavascriptInterface public void setLight(final boolean light){
                runOnUiThread(()->{ try{ if(android.os.Build.VERSION.SDK_INT>=30){ android.view.WindowInsetsController c=getWindow().getInsetsController(); if(c!=null){ int m=android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; c.setSystemBarsAppearance(light?m:0,m); } } }catch(Exception ignored){} });
@@ -395,7 +450,7 @@ jobs:
              }
            }
            private void setupLocationBridge(){
-             try{ if(bridge!=null&&bridge.getWebView()!=null){ try{ bridge.getWebView().removeJavascriptInterface("QiblaLocation"); }catch(Exception ignored){} bridge.getWebView().addJavascriptInterface(new QiblaLocationBridge(),"QiblaLocation"); bridge.getWebView().addJavascriptInterface(new ShareBridge(),"AndroidShare"); bridge.getWebView().addJavascriptInterface(new ProximityBridge(),"TaqProximity"); bridge.getWebView().removeJavascriptInterface("AndroidUpdate"); bridge.getWebView().addJavascriptInterface(new UpdateBridge(),"AndroidUpdate"); bridge.getWebView().removeJavascriptInterface("AndroidBars"); bridge.getWebView().addJavascriptInterface(new BarsBridge(),"AndroidBars"); } }catch(Exception ignored){}
+             try{ if(bridge!=null&&bridge.getWebView()!=null){ try{ bridge.getWebView().removeJavascriptInterface("QiblaLocation"); }catch(Exception ignored){} bridge.getWebView().addJavascriptInterface(new QiblaLocationBridge(),"QiblaLocation"); bridge.getWebView().addJavascriptInterface(new ShareBridge(),"AndroidShare"); bridge.getWebView().addJavascriptInterface(new ProximityBridge(),"TaqProximity"); bridge.getWebView().removeJavascriptInterface("AndroidUpdate"); bridge.getWebView().addJavascriptInterface(new UpdateBridge(),"AndroidUpdate"); bridge.getWebView().removeJavascriptInterface("AndroidBars"); bridge.getWebView().addJavascriptInterface(new BarsBridge(),"AndroidBars"); bridge.getWebView().removeJavascriptInterface("BaqiyatDB"); bridge.getWebView().addJavascriptInterface(new BaqiyatDbBridge(),"BaqiyatDB"); } }catch(Exception ignored){}
            }
            @Override public void onCreate(Bundle b){
              super.onCreate(b);
