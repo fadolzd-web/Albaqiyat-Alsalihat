@@ -11397,12 +11397,12 @@ window._adoptSayeghCities=function(newList){
   newList.forEach(function(c){ if(!najafNew&&String(c.name||'').indexOf('نجف')!==-1&&countryOf(c)==='العراق') najafNew=c; });
   try{
    var sel=localStorage.getItem('_selectedSayeghCode');
-   var selNew=sel?remap(sel):(najafNew?String(najafNew.code):sel);
+   var selNew=sel?remap(sel):sel;
    if(selNew){ localStorage.setItem('_selectedSayeghCode',selNew); window._selectedSayeghCode=selNew; }
   }catch(e){}
   try{
    var def=localStorage.getItem('_prayer_default_city_v3');
-   var defNew=def?remap(def):(najafNew?String(najafNew.code):def);
+   var defNew=def?remap(def):def;
    if(defNew) localStorage.setItem('_prayer_default_city_v3',defNew);
   }catch(e){}
   try{
@@ -17822,7 +17822,7 @@ window.addEventListener('hashchange',function(){
     }finally{
       window._sayeghMoonBorjFetching=false;
       try{ var _ys={}; if(typeof map!=='undefined'&&map){Object.keys(map).forEach(function(k){var y=k.slice(0,4); if(/^\d{4}$/.test(y))_ys[y]=1;});} var _yl=Object.keys(_ys).sort(); var _cy=String(new Date().getFullYear()); window._logFill&&window._logFill('الصائغ','فحص أبراج /moon/zod',_yl.indexOf(_cy)!==-1,_yl.length?('السنوات الراجعة: '+_yl.join('، ')+(_yl.indexOf(_cy)===-1?' — بعده ما حدّث، الأبراج من نجومي':'')):'ما رجع شي'); }catch(e){}
-      try{ var _nd=new Date(); var _nk=_nd.getFullYear()+'-'+((_nd.getMonth()+1)<10?'0'+(_nd.getMonth()+1):''+(_nd.getMonth()+1))+'-'+(_nd.getDate()<10?'0'+_nd.getDate():''+_nd.getDate()); window._sayeghMoonBorjTried=!!(typeof map!=='undefined' && map && map[_nk]); }catch(e){ window._sayeghMoonBorjTried=false; } try{window.dispatchEvent(new Event('sayegh-borj-ready'));}catch(e){}
+      try{ var _nd=new Date(); var _nk=_nd.getFullYear()+'-'+((_nd.getMonth()+1)<10?'0'+(_nd.getMonth()+1):''+(_nd.getMonth()+1))+'-'+(_nd.getDate()<10?'0'+_nd.getDate():''+_nd.getDate()); window._sayeghMoonBorjTried=true; }catch(e){ window._sayeghMoonBorjTried=false; } try{window.dispatchEvent(new Event('sayegh-borj-ready'));}catch(e){}
       try{ if(window._sayeghRenderDayExtras && document.getElementById('sg-day-extra')) window._sayeghRenderDayExtras(); }catch(e2){}
       try{ var _sel=document.getElementById('sg-month-sel'); var _cur=_sel && _sel.value ? _sel.value : ''; if(window._sayeghRenderMonth && document.getElementById('sg-month-list')) window._sayeghRenderMonth(_cur); }catch(e3){}
     }
@@ -18877,6 +18877,7 @@ window._sayeghRenderMoon = function(){
       var db=loadDB();
       var tb=null; for(var i=0;i<db.tables.length;i++){ if(db.tables[i].id===tableId) tb=db.tables[i]; }
       if(!tb) return {ok:false, reason:'الجدول غير موجود.'};
+      var _ex=(tb.years||{})[String(year)]; if(_ex&&_ex.days&&Object.keys(_ex.days).length>300&&!window._sayeghForceRefill){ try{window._logFill&&window._logFill('الصائغ','سنة '+year,true,'موجودة، ما انجلبت من جديد');}catch(e){} return {ok:true, skipped:true, count:Object.keys(_ex.days).length}; }
       var r=await fillYearInternal(tb, year);
       if(!r.ok) return r;
       var saved=await enqueueSave(function(){
@@ -19623,6 +19624,41 @@ function cycleTheme(e){
     ov.remove();
   }
   mount();
+})();
+</script>
+
+<script>
+/* V196: فحص تحديث الصايغ كل دخول — /signal */
+(function(){
+  async function check(){
+    var val=null;
+    try{
+      if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
+        var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:'https://api.sayeghcalendar.com/signal',headers:{accept:'*/*'}});
+        if(r&&r.status>=200&&r.status<300) val=String(r.data).trim();
+      } else {
+        var res=await fetch('https://api.sayeghcalendar.com/signal',{cache:'no-store'});
+        if(res&&res.ok) val=String(await res.text()).trim();
+      }
+    }catch(e){}
+    if(val===null||val===''){ try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',false,'ما وصل رد');}catch(e){} return; }
+    var old=null; try{old=localStorage.getItem('_sayegh_signal_val');}catch(e){}
+    try{window._logFill&&window._logFill('الصائغ','فحص التحديث /signal',true,'الرد: '+val+(old===null?' (أول مرة)':(old===val?' — ما في تحديث':' — في تحديث، كان '+old)));}catch(e){}
+    try{localStorage.setItem('_sayegh_signal_val',val);}catch(e){}
+    if(old===null||old===val) return;
+    /* في تحديث: مدن جديدة، مطابقة بالهوية، وتعبئة قسرية للسنة */
+    try{
+      var d=window._downloadSayeghCities?await window._downloadSayeghCities():null;
+      if(d&&d.length>100){ d=window._adoptSayeghCities?window._adoptSayeghCities(d):d; window.MASTER_CITIES=d; window._masterCities=d; window._sayeghCities=d; if(window._prayerNotifyMaster)window._prayerNotifyMaster(d); }
+    }catch(e){}
+    var code=''; try{code=String(window._selectedSayeghCode||localStorage.getItem('_selectedSayeghCode')||'').trim();}catch(e){}
+    if(!code) return;
+    var city=null; (window._sayeghCities||[]).forEach(function(c){ if(String(c.code)===code) city=c; });
+    window._sayeghForceRefill=true;
+    try{ if(window._refillSingleCityDatabases) await window._refillSingleCityDatabases('sayegh',{code:code,name:city?(city.name||''):'',country:city?(city.country_ar||city.country||''):'',lat:city?(parseFloat(city.lat)||0):0,lng:city?(parseFloat(city.lng)||0):0}); }catch(e){}
+    window._sayeghForceRefill=false;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',check); else check();
 })();
 </script>
 </body>
